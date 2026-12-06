@@ -614,7 +614,7 @@ When creating open answer questions, choose the appropriate input restriction:
 
 The input restriction affects:
 - What the student can type (numbers only for Integer/Decimal, fraction format for Fraction)
-- How the AI evaluates the answer (fractions are checked for equivalence, e.g. 2/6 = 1/3)
+- How the AI evaluates the answer (fractions are checked for equivalence, e.g. 2/6 = 1/3, unless **Simplest form only** is on)
 - The placeholder text shown to students
 - Whether an on-screen keypad or fraction input is displayed
 
@@ -715,7 +715,7 @@ Evaluation Criteria: Accept equivalent fractions (e.g. 4/6, 8/12)
 **Tips for open answer questions:**
 - Use Integer restriction for whole number answers
 - Use Decimal restriction for calculations that may have decimals
-- Use Fraction restriction for fraction answers (e.g. 1/3, 2/5) - the system checks equivalence automatically
+- Use Fraction restriction for fraction answers (e.g. 1/3, 2/5) - the system checks equivalence automatically. When the answer must be in its simplest form, turn on **Simplest form only** (MCP: `exactMatch: true`): 2/6 is then marked wrong for 1/3, and the student is asked to simplify
 - Set Min/Max values to constrain numeric ranges when appropriate
 - Disable "Allow Negative" for questions where negative answers don't make sense
 - Write expected answers that capture the core correct response

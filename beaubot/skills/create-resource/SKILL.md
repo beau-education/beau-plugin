@@ -698,6 +698,8 @@ update_resource(
 }
 ```
 
+A fraction question accepts **any equivalent fraction** (4/6 for 2/3) automatically. When the answer must be in its **simplest form**, set `"exactMatch": true`: then only the lowest-terms value is right, and a student who gives an equivalent fraction is told to simplify it. Say so in the question ("Give your answer in its simplest form").
+
 ### Ordered List
 Students drag and drop items into the correct sequence. The answers array order defines the correct sequence — students see items shuffled.
 ```json
