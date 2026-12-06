@@ -698,7 +698,9 @@ update_resource(
 }
 ```
 
-A fraction question accepts **any equivalent fraction** (4/6 for 2/3) automatically. When the answer must be in its **simplest form**, set `"exactMatch": true`: then only the lowest-terms value is right, and a student who gives an equivalent fraction is told to simplify it. Say so in the question ("Give your answer in its simplest form").
+For a **mixed number** answer use `"inputRestriction": "mixed_number"` with `"expectedAnswer": "2 3/4"` (whole number, space, fraction): the student gets the fraction box with a whole-number box in front.
+
+A fraction or mixed-number question accepts **any equal value** (4/6 for 2/3; 11/4 for 2 3/4) automatically. When the answer must be in its **simplest form**, set `"exactMatch": true`: then only the lowest-terms value is right (for a mixed number: a whole number and a proper fraction), and a student who gives an equivalent fraction is told to simplify it. Say so in the question ("Give your answer in its simplest form").
 
 ### Ordered List
 Students drag and drop items into the correct sequence. The answers array order defines the correct sequence — students see items shuffled.

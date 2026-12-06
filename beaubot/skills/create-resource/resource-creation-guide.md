@@ -572,7 +572,7 @@ The student then hears the clip with a play button and types what they hear — 
    - **Question Type**: Single choice, Multiple choice, Open answer, Ordered list, Matching, or Fill in the Blank
    - **Answers** (for choice questions): The answer options
    - **Expected Answer** (for open answer): The correct answer to evaluate against
-   - **Input Restriction** (for open answer): Text, Integer, Decimal, Fraction, or Voice
+   - **Input Restriction** (for open answer): Text, Integer, Decimal, Fraction, Mixed number, or Voice
    - **Min/Max Value** (for numeric types): Optional range constraints
    - **Allow Negative** (for numeric types): Whether negative values are accepted
    - **Evaluation Criteria** (for open answer): Optional guidance for AI grading
@@ -592,7 +592,7 @@ The quiz appears as a directive in your content (e.g., `::quiz{#123}`). Don't ed
 | **Question Type** | "Single" for one answer, "Multiple" for selecting all correct answers, "Open answer" for typed responses, "Ordered list" for drag-and-drop sequencing, "Matching" for pairing items. |
 | **Answers** | List of options with correct answers marked. (Single/Multiple choice only) |
 | **Expected Answer** | The correct answer the AI evaluates against. (Open answer only) |
-| **Input Restriction** | What type of input is allowed: "Text" (any text), "Integer" (whole numbers), "Decimal" (numbers with decimals), "Fraction" (e.g. 1/3), or "Voice" (the student speaks their answer). (Open answer only) |
+| **Input Restriction** | What type of input is allowed: "Text" (any text), "Integer" (whole numbers), "Decimal" (numbers with decimals), "Fraction" (e.g. 1/3), "Mixed number" (e.g. 2 3/4), or "Voice" (the student speaks their answer). (Open answer only) |
 | **Min/Max Value** | Optional range constraints for numeric input types (Integer, Decimal, Fraction). For fractions, the range applies to the evaluated decimal value. (Open answer only) |
 | **Allow Negative** | Whether negative values are accepted. Default: yes. (Open answer with numeric input types only) |
 | **Evaluation Criteria** | Optional guidance for the AI on how strictly to evaluate answers. (Open answer only) |
@@ -610,6 +610,7 @@ When creating open answer questions, choose the appropriate input restriction:
 | **Integer** | Whole number calculations, counts | "42", "100", "-5" |
 | **Decimal** | Calculations with decimals, measurements | "3.14", "98.6", "0.5" |
 | **Fraction** | Fraction answers, ratios, proportions | "1/3", "2/5", "-3/4" |
+| **Mixed number** | A whole number and a fraction: the fraction box with a whole-number box in front | "2 3/4", "1 1/2" |
 | **Voice** | Spoken answers — reading aloud, language practice, oral recall, explaining reasoning | The student *says* "because the Earth's axis is tilted" |
 
 The input restriction affects:
