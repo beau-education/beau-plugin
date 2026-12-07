@@ -37,6 +37,8 @@ Resources are the building blocks of your curriculum. Each resource is a self-co
 - Course progression can be flexible (any order), sequential (fixed order), or random
 - Students are enrolled in courses, which gives them access to all resources in that course
 
+**Programmes** group courses for a year and subject, such as "Year 6 Maths": its courses in teaching order, each a block (a topic), practice done alongside, or a review of an earlier year. Families choose a programme, and subscriptions pay for programmes. A course built as one block of a series belongs in its programme.
+
 When creating resources, design them to be:
 - **Self-contained**: Each resource should make sense on its own
 - **Focused**: Cover one topic or concept per resource

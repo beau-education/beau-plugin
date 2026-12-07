@@ -636,6 +636,19 @@ The system supports 10 currencies: GBP (default), USD, EUR, CAD, AUD, JPY, CHF, 
 
 **Important**: Paid courses require open enrollment to be enabled. Students purchase access under **Join a course** on their home page.
 
+### Programmes and subscriptions
+
+A **programme** is a year and subject, such as **Year 6 Maths**, made of courses in teaching order. Manage them under **Teaching › Programmes**:
+
+1. **New programme**: its name, year (or a label such as "11+"), subject and a description for parents.
+2. **Courses**: add the programme's courses and put them in order. Each is a **block** (a topic, numbered in order), **practice** done alongside the blocks, or a **review** of an earlier year.
+3. **Free lessons** and **lessons a day**: when a subscription pays for the programme, students get this many lessons with the tutor free before subscribing, and can start at most this many in a day. Worksheets are always free.
+4. **Published**: whether families see it.
+
+A **subscription plan** is a monthly price per student for one or more programmes (**Settings › Subscriptions**). A plan can pay for several programmes, such as a Year 6 bundle of Maths and English. A course in a programme a plan pays for has no price of its own.
+
+Subscriptions are only available to organizations paid through Beau's own Stripe account.
+
 ### How Students Purchase Courses
 
 When a student browses **Join a course**:

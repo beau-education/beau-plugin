@@ -106,6 +106,10 @@ Use the `beaubot` MCP server tools:
 | `add_resource_to_course` | Add a resource to a class course (optional `dueAt`) |
 | `assign_homework` | Set a resource as ONE student's homework, with an optional due date |
 | `list_course_resources` | List resources already in a course (with details) |
+| `list_programmes` | List programmes (a year and subject, e.g. "Year 6 Maths") with their courses in order and the plans that pay for them |
+| `create_programme` | Create a programme (admins) |
+| `add_course_to_programme` | Add a course to a programme as a block, practice or review (admins) |
+| `set_programme_courses` | Reorder or remove a programme's courses (admins) |
 
 ### Choosing how to show something visual
 
@@ -557,6 +561,17 @@ If the organization has Stripe Connect configured:
 - Set `priceCents` and `currency` to create a paid course
 - Open enrollment must be enabled for paid courses
 - Students go through Stripe checkout and are automatically enrolled after payment
+- A course in a programme that a subscription plan pays for has **no price of its own**: the plan is what families pay
+
+## Programmes: courses for a year and subject
+
+A **programme** is what a family chooses: a year and subject such as "Year 6 Maths", made of courses in teaching order. Each course is one **block** (a topic, taught in order), **practice** done alongside the blocks (e.g. arithmetic practice), or a **review** of an earlier year.
+
+- **Building a series of courses for one year and subject** (e.g. the blocks of Year 6 Maths): call `list_programmes` first. Add each new course to the matching programme with `add_course_to_programme` (role and position), rather than leaving it loose.
+- **No programme yet?** Ask the teacher before creating one with `create_programme` (admins only): name, subject, `yearGroup` (school year, e.g. 6) and a description for parents. A new programme stays hidden from families until it's published.
+- **Order matters:** blocks are numbered by their position. Use `set_programme_courses` to reorder the whole list; it removes any course you leave out (the course itself stays).
+- **Subscriptions pay for programmes**, not courses. Free lessons and the daily lesson limit are the programme's. An admin chooses which programmes a plan pays for in Settings › Subscriptions.
+- Programmes hold AI-lesson courses only (not in-person tutoring, homework or the sandbox).
 
 ## CRITICAL: Embedding Media and Quizzes in Resource Content
 
