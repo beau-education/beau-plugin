@@ -386,7 +386,7 @@ A spelling/dictation quiz = the student **hears** a word or sentence and **types
 
 Notes:
 - **Words vs sentences** both work — for a sentence, include the exact capital letter + full stop in both `text` and `expectedAnswer`; the deterministic feedback calls out "Check your capital letters" / "You forgot the full stop" / "You got N letters wrong".
-- **Accent:** pass `instructions` to `generate_audio`, e.g. `"Standard British English (Received Pronunciation), clear and calm; say each word naturally, without stressing its spelling."` for UK spelling. Without it the voice uses its default accent, which is not British. Listen to every clip before publishing.
+- **Accent:** pass `instructions` to `generate_audio`, e.g. `"Standard British English (Received Pronunciation), clear and calm; say each word naturally, without stressing its spelling."` for UK spelling. Without it, clips are spoken in standard British English; pass instructions for any other language or accent. Listen to every clip before publishing.
 - **Test-style dictation** (as in the KS2 spelling paper): the clip says "The word is *necessary*. *It isn't necessary to bring a coat.* The word is *necessary*." and the question shows the sentence with a gap ("It isn't ______ to bring a coat."); `expectedAnswer` is the word alone.
 - `exactMatch` only applies to `inputRestriction: "text"` (not numeric inputs).
 - Use `retryLimit: null` (unlimited) for practice; a number to cap attempts.
