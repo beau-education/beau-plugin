@@ -654,6 +654,8 @@ Each plan has:
 
 A new price applies to new subscribers only: current subscribers keep the price they joined at. You can also give a student free access to a plan (for example a pilot family), from the plan's list of subscribers.
 
+**How families choose.** When a student's free lessons run out, the family is shown that programme's cheapest plan and every bigger plan that includes it (for example Year 6 English, then Year 6 Complete). They can also choose a plan any time from **Account › Subscription › Add or change a plan**. A plan that includes one the student already pays for is an **upgrade**: the same subscription moves to the new plan and the difference is charged straight away, so nobody pays twice for a subject. Any other plan of theirs the new one covers ends, with its unused days credited.
+
 **A course is paid for one way only.** A course in a programme a subscription pays for can't have its own price, and a programme with a priced course can't be added to a plan: remove the course price first. Keep **Open Enrollment** on for a programme's courses so families can join them; joining is free, and the subscription is asked for once the free lessons are used.
 
 **Pricing so you don't make a loss.** Each tutor lesson costs your organization roughly £0.40 to £0.50 in AI usage on your OpenAI key (a long lesson more); worksheets cost almost nothing. Free lessons are each programme's, so a student in three programmes gets all three allowances. As a rule of thumb, set **tutor lessons a month** to no more than the monthly price divided by about £0.43 (a typical lesson plus card fees): £12.99 a month covers about 30 lessons. A sibling price covers fewer, so an active brother or sister at the limit may cost a little more than they pay.

@@ -590,7 +590,7 @@ A **programme** is what a family chooses: a year and subject such as "Year 6 Mat
 
 ## Subscription plans (admins)
 
-A **plan** is a monthly price per student for one or more programmes, e.g. "Year 6 Maths" or a "Year 6 Complete" bundle. Families subscribe, change card and cancel themselves; there are no tools for that.
+A **plan** is a monthly price per student for one or more programmes, e.g. "Year 6 Maths" or a "Year 6 Complete" bundle. Families subscribe, upgrade (e.g. Maths → Complete, from Account › Subscription or the subscribe page), change card and cancel themselves; there are no tools for that. When there's a bundle, make sure it costs less than its parts: families moving up to it pay only the difference.
 
 - **Prices are real.** `create_subscription_plan`, and a price change with `update_subscription_plan`, make live Stripe prices. State the prices back to the user and get a yes before calling. Prices are in pence (1299 = £12.99).
 - **A new price is for new subscribers only.** Current subscribers keep the price they joined at. To stop selling a plan without affecting anyone, set `active: false`.
