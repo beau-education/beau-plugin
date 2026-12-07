@@ -647,6 +647,17 @@ A **programme** is a year and subject, such as **Year 6 Maths**, made of courses
 
 A **subscription plan** is a monthly price per student for one or more programmes (**Settings › Subscriptions**). A plan can pay for several programmes, such as a Year 6 bundle of Maths and English. A course in a programme a plan pays for has no price of its own.
 
+Each plan has:
+- a **monthly price**, and optionally a lower **sibling price** for each further student on the same account;
+- **tutor lessons a month**: the most lessons with the tutor a subscriber can start in 30 days, across all the plan's programmes. Worksheets don't count. Set it so your busiest student still covers what their lessons cost you;
+- **taking new subscribers**: switch it off to stop selling a plan. Current subscribers carry on.
+
+A new price applies to new subscribers only: current subscribers keep the price they joined at. You can also give a student free access to a plan (for example a pilot family), from the plan's list of subscribers.
+
+**A course is paid for one way only.** A course in a programme a subscription pays for can't have its own price, and a programme with a priced course can't be added to a plan: remove the course price first. Keep **Open Enrollment** on for a programme's courses so families can join them; joining is free, and the subscription is asked for once the free lessons are used.
+
+**Pricing so you don't make a loss.** Each tutor lesson costs your organization roughly £0.40 to £0.50 in AI usage on your OpenAI key (a long lesson more); worksheets cost almost nothing. Free lessons are each programme's, so a student in three programmes gets all three allowances. As a rule of thumb, set **tutor lessons a month** to no more than the monthly price divided by about £0.43 (a typical lesson plus card fees): £12.99 a month covers about 30 lessons. A sibling price covers fewer, so an active brother or sister at the limit may cost a little more than they pay.
+
 Subscriptions are only available to organizations paid through Beau's own Stripe account.
 
 ### How Students Purchase Courses

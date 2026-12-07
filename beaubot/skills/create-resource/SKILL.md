@@ -110,6 +110,12 @@ Use the `beaubot` MCP server tools:
 | `create_programme` | Create a programme (admins) |
 | `add_course_to_programme` | Add a course to a programme as a block, practice or review (admins) |
 | `set_programme_courses` | Reorder or remove a programme's courses (admins) |
+| `update_programme` | Change a programme: name, description, published, free lessons, daily limit (admins) |
+| `list_subscription_plans` | List subscription plans: prices, monthly lesson limit, programmes they pay for, live subscriptions (admins) |
+| `create_subscription_plan` | Create a plan: a monthly price per student for one or more programmes (admins; makes real Stripe prices) |
+| `update_subscription_plan` | Change a plan's price, sibling price, monthly limit, programmes, or stop new subscribers (admins) |
+| `list_plan_subscriptions` | A plan's live subscriptions (admins) |
+| `grant_complimentary_subscription` / `end_complimentary_subscription` | Free access to a plan for a student, and ending it (admins) |
 
 ### Choosing how to show something visual
 
@@ -575,8 +581,18 @@ A **programme** is what a family chooses: a year and subject such as "Year 6 Mat
 - **Building a series of courses for one year and subject** (e.g. the blocks of Year 6 Maths): call `list_programmes` first. Add each new course to the matching programme with `add_course_to_programme` (role and position), rather than leaving it loose.
 - **No programme yet?** Ask the teacher before creating one with `create_programme` (admins only): name, subject, `yearGroup` (school year, e.g. 6) and a description for parents. A new programme stays hidden from families until it's published.
 - **Order matters:** blocks are numbered by their position. Use `set_programme_courses` to reorder the whole list; it removes any course you leave out (the course itself stays).
-- **Subscriptions pay for programmes**, not courses. Free lessons and the daily lesson limit are the programme's. An admin chooses which programmes a plan pays for in Settings › Subscriptions.
+- **Subscriptions pay for programmes**, not courses. Free lessons and the daily lesson limit are the programme's (`update_programme`). The monthly lesson limit is the plan's, counted across all its programmes.
 - Programmes hold AI-lesson courses only (not in-person tutoring, homework or the sandbox).
+
+## Subscription plans (admins)
+
+A **plan** is a monthly price per student for one or more programmes, e.g. "Year 6 Maths" or a "Year 6 Complete" bundle. Families subscribe, change card and cancel themselves; there are no tools for that.
+
+- **Prices are real.** `create_subscription_plan`, and a price change with `update_subscription_plan`, make live Stripe prices. State the prices back to the user and get a yes before calling. Prices are in pence (1299 = £12.99).
+- **A new price is for new subscribers only.** Current subscribers keep the price they joined at. To stop selling a plan without affecting anyone, set `active: false`.
+- **Cover the cost of lessons.** A tutor lesson costs the organization roughly £0.40–£0.50 in AI usage (more for long ones); worksheets cost almost nothing. Set `monthlyLessonCap` so a student at the limit still covers their lessons at the plan's price, and at its sibling price. Free lessons are each programme's, so a student in three programmes gets all three allowances.
+- **A course in a programme a plan pays for has no price of its own**, and a programme with a priced course can't be added to a plan. Remove the course price first.
+- `grant_complimentary_subscription` gives free access (pilot families, staff); the monthly limit still applies.
 
 ## CRITICAL: Embedding Media and Quizzes in Resource Content
 

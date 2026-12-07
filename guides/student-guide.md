@@ -98,6 +98,21 @@ Some courses require payment:
 
 **Note:** Some courses have enrollment limits. If a course shows "Course Full," you'll need to wait for a spot to open or contact your administrator.
 
+#### Subscriptions
+
+Some courses are part of a **programme**, such as **Year 6 Maths**, that a monthly subscription pays for. These courses show how many lessons are free, for example **5 lessons free**.
+
+1. Join the course and start learning: the first lessons with the tutor are free. **Worksheets are always free**, with or without a subscription.
+2. When the free lessons are used up, the lesson screen says so. Choose **See the subscription** to subscribe.
+3. The subscription page shows the monthly price, which student it's for, and every course it covers. A bundle can cover several programmes, for example Maths and English together.
+4. Pay by card on the secure Stripe checkout page. The subscription starts straight away.
+
+Each student has their own subscription. A brother or sister on the same account may have a lower price, shown on the subscription page.
+
+**Limits on lessons.** To keep lessons fair for everyone, a student can start a few lessons with the tutor each day (usually 3), and a plan may also have a monthly number of lessons. When a limit is reached, the lesson screen says so, and lessons come back the next day or over the next few days. Worksheets are never limited.
+
+**Managing a subscription.** Go to **Account › Subscription** to see each student's subscription. Choose **Manage** to change your card, see invoices or cancel. If you cancel, lessons carry on until the end of the month you've paid for. If a payment fails, lessons carry on for a few days while you update your card. Your progress is always kept.
+
 ### Resource Details
 
 When you expand a course, you'll see each resource with:
