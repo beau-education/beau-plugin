@@ -104,6 +104,7 @@ Use the `beaubot` MCP server tools:
 | `create_course` | Create a new course (collection of resources) |
 | `list_courses` | List existing courses |
 | `update_course` | Change a course's settings: open it to families (`openEnrollment: true`, `teacherOnly: false`), teacher, bot, card picture, order (only the fields given) |
+| `generate_course_image` | Make a picture for a course card with AI and set it on the course (no words in the picture) |
 | `add_resource_to_course` | Add a resource to a class course (optional `dueAt`) |
 | `assign_homework` | Set a resource as ONE student's homework, with an optional due date |
 | `list_course_resources` | List resources already in a course (with details) |
@@ -581,7 +582,7 @@ A **programme** is what a family chooses: a year and subject such as "Year 6 Mat
 
 - **Building a series of courses for one year and subject** (e.g. the blocks of Year 6 Maths): call `list_programmes` first. Add each new course to the matching programme with `add_course_to_programme` (role and position), rather than leaving it loose.
 - **No programme yet?** Ask the teacher before creating one with `create_programme` (admins only): name, subject, `yearGroup` (school year, e.g. 6) and a description for parents. A new programme stays hidden from families until it's published.
-- **Showing a programme to families:** it must be published, and its courses open: `update_course` with `openEnrollment: true` and `teacherOnly: false` on each. Give the first course a card picture (`image`): the programme card uses it.
+- **Showing a programme to families:** it must be published, and its courses open: `update_course` with `openEnrollment: true` and `teacherOnly: false` on each. Give the first course a card picture with `generate_course_image`: the programme card uses it.
 - **Order matters:** blocks are numbered by their position. Use `set_programme_courses` to reorder the whole list; it removes any course you leave out (the course itself stays).
 - **Subscriptions pay for programmes**, not courses. Free lessons and the daily lesson limit are the programme's (`update_programme`). The monthly lesson limit is the plan's, counted across all its programmes.
 - Programmes hold AI-lesson courses only (not in-person tutoring, homework or the sandbox).
