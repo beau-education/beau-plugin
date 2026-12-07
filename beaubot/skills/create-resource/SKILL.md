@@ -258,7 +258,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -316,6 +316,9 @@ Per-`kind` `config` shapes:
 { "onset": "str", "rime": "ing" }
 // writing_area — WORKSHEET blank answer space (size: "sentence" | "paragraph" | "multi_paragraph"; label optional). Print-first.
 { "size": "paragraph", "label": "Your answer" }
+// passage — a READING PASSAGE: numbered paragraphs as in a SATS booklet (1-30, each up to 2000 chars); [highlight] _underline_ *italic*.
+// firstNumber shows one paragraph with its number in the whole text; caption is a line underneath.
+{ "title": "The Lighthouse", "paragraphs": ["First paragraph…", "Second…"], "numbered": true, "firstNumber": 1, "caption": "Text 1" }
 ```
 
 **update_visual:**
@@ -383,6 +386,8 @@ A spelling/dictation quiz = the student **hears** a word or sentence and **types
 
 Notes:
 - **Words vs sentences** both work — for a sentence, include the exact capital letter + full stop in both `text` and `expectedAnswer`; the deterministic feedback calls out "Check your capital letters" / "You forgot the full stop" / "You got N letters wrong".
+- **Accent:** pass `instructions` to `generate_audio`, e.g. `"Standard British English (Received Pronunciation), clear and calm; say each word naturally, without stressing its spelling."` for UK spelling. Without it the voice uses its default accent, which is not British. Listen to every clip before publishing.
+- **Test-style dictation** (as in the KS2 spelling paper): the clip says "The word is *necessary*. *It isn't necessary to bring a coat.* The word is *necessary*." and the question shows the sentence with a gap ("It isn't ______ to bring a coat."); `expectedAnswer` is the word alone.
 - `exactMatch` only applies to `inputRestriction: "text"` (not numeric inputs).
 - Use `retryLimit: null` (unlimited) for practice; a number to cap attempts.
 - To make a whole **dictation lesson**, repeat steps 1–3 per phrase (one audio + one quiz each), under headings like `## Phrase 1`, and the bot reads the instruction, plays each clip, and checks the typed answer.
@@ -866,6 +871,7 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `syllable_split` | Word split into syllables with arcs | Phonics — syllable counting |
 | `onset_rime` | Word split into onset + rime | Phonics — rhyming, word families |
 | `writing_area` | Blank ruled lines for a written answer (size: sentence/paragraph/multi_paragraph) | Worksheets — space for the student to write; print-first |
+| `passage` | A reading passage: title and numbered paragraphs, with highlighting | Reading comprehension: show the text (or one paragraph, `firstNumber` set) while the student answers. The tutor gets it verbatim and must never read a whole passage aloud. Original writing only |
 
 Workflow: `create_visual(resourceId, kind, config)` → get an `id` → put `::visual{#id}` where it belongs in the content → `update_resource`. See **create_visual** under *Tool Parameters* for the per-`kind` `config` shapes and the `"logo": true` option. A visual id can also serve as a quiz illustration (`create_quiz` `image`) or a resource `coverImage`.
 

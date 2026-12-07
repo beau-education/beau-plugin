@@ -533,7 +533,7 @@ You don't need to include identity ("you are a voice tutor for Bright Minds Lear
 
 Bots can show **visual tools** — number lines, fractions, grids, timelines, math equations, styled word cards, and counters — but these are now **authored into resources by teachers**, not configured per bot. A teacher inserts a visual into a lesson (it becomes a `::visual{#id}` block) and any bot displays it at the right point in the lesson. There are no per-bot toggles to manage: every bot can show every kind of visual.
 
-There is nothing for an admin to enable here. If you want guidance on the twenty-five visual kinds and when to use them, see the **Working with Visual Tools** section of the Resource Creation Guide (Teaching).
+There is nothing for an admin to enable here. If you want guidance on the twenty-six visual kinds and when to use them, see the **Working with Visual Tools** section of the Resource Creation Guide (Teaching).
 
 ### Bot Usage
 
