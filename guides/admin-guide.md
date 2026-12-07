@@ -333,6 +333,10 @@ Your organization can sell in-person lessons a half term at a time, alongside AI
 
 **Not yet available**: parents moving or cancelling a lesson themselves, paid extra lessons, automatic refunds for cancelled lessons, and reminders before each lesson.
 
+## Reviewing lessons with comments
+
+Before a course goes to families, a reviewer (an admin or teacher) can check each lesson and leave **comments**, as in Google Docs: on some words, a question, a visual or the whole lesson. Comments are only for staff and never reach the AI tutor or students. **Comments** in the menu lists every open comment by programme and course, so a reviewer can work through a course, and a mention or assignment emails the person asked. See the teacher guide, "Comments: reviewing a resource with colleagues".
+
 ## User Management
 
 Navigate to **Admin > Users** to manage all users in your organization.

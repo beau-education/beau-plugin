@@ -599,6 +599,14 @@ A **plan** is a monthly price per student for one or more programmes, e.g. "Year
 - **Keep the homepage true.** Its intro and FAQs are written text: after a price, free-lesson or limit change, or a new programme, update them with `update_homepage` (`faqs` replaces the whole list).
 - `grant_complimentary_subscription` gives free access (pilot families, staff); the monthly limit still applies.
 
+## Comments (staff review)
+
+Teachers and admins review lessons with comments, Google Docs style: a thread on some words of a lesson, a question, a visual or the whole lesson, with replies, @mentions, an assignee, and resolve. Comments are for staff only and **never reach the AI tutor or students**.
+
+- `list_comments` (by `resourceId`, `courseId` or `programmeId`; `status` open/resolved/all; `forMe`) shows what reviewers asked for. Each thread's `anchorStatus` says whether its words are still there (`found`), were edited (`changed`) or were deleted (`gone`).
+- When asked to work through review comments: read the thread, make the change, then `reply_to_comment` with what you changed and `resolve: true`. Leave a thread open, with a reply, when it needs the reviewer's decision.
+- `add_comment` leaves a note for a person to check beside the lesson (e.g. a fact you couldn't confirm). For `quote`, copy the words exactly from the lesson text, without markdown symbols. **Mentioning or assigning emails people once per comment**: don't mention or assign when adding many comments; tell the user instead.
+
 ## CRITICAL: Embedding Media and Quizzes in Resource Content
 
 After creating images and quizzes, you **MUST** update the resource content to include references to them. Without these references, the bot will NOT display the media or quizzes during delivery.

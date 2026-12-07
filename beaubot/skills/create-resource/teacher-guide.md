@@ -160,6 +160,20 @@ In the dialog you can:
 
 **Good to know:** auto-saves track your *text* edits — they don't snapshot quizzes or media (those are separate and can change independently). When you want a complete, faithful checkpoint of a resource (content + quizzes + media together), **save a snapshot**.
 
+### Comments: reviewing a resource with colleagues
+
+Teachers and admins can comment on a resource, much as in Google Docs. Comments are only for staff: students never see them, and the AI tutor never reads them.
+
+- **Comment on some words:** select them in the editor and click the comment button that appears beside them (or press ⌘⌥M, Ctrl+Alt+M on Windows). The words are highlighted while the comment is open.
+- **Comment on a question or visual:** select it, then click **Comment on this question** above its settings.
+- **Comment on the whole resource:** open **Comments** (the speech-bubble button at the top of the editor, with the number of open comments) and click **Comment on the lesson**.
+- **Mention someone:** type **@** and choose a teacher or admin. They're emailed a link to the comment. Tick **Assign to …** to make it their task: it shows under **For you** until it's resolved.
+- **Reply, resolve and reopen:** click a comment to reply. The **✓** resolves it (marks it done and hides it); find it again under **Resolved** and reopen it there.
+- **Edit or delete** your own comments from the **⋮** menu (admins can delete anyone's). Deleting the first comment deletes its replies too. **Copy link** gives a link that opens the resource with the comment showing.
+- **If the words change:** a comment follows its words through edits. If they're deleted or rewritten, the comment stays, showing the original words crossed out.
+
+**Comments** in the menu lists every open comment across your resources. Choose a programme or course to review one at a time, and **For you** for what's assigned to you.
+
 ### Printing a Resource (Take-Home Worksheet)
 
 Click **Print** in the editor toolbar to produce a clean, printable version of the resource — useful for take-home exercises or a paper backup. The printout includes the cover image, your text and headings, all images and visual tools (number lines, fractions, charts, etc.), and a header with the lesson title plus Name/Date lines.

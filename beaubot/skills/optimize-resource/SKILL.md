@@ -24,6 +24,7 @@ Ask which resource to optimize (name, or let them pick from `list_resources`). R
 
 ### 2. Gather the evidence
 - **`get_resource(resourceId)`** — the current content (markdown, quizzes, media). You need this to ground every suggestion in what's actually there.
+- **`list_comments(resourceId)`**: what staff reviewers have already said about the lesson (open threads). Don't suggest a fix a comment already asks for without saying so; you may reply to a thread with your evidence (`reply_to_comment`).
 - **`get_resource_insights(resourceId)`** — aggregate signals across all attempts:
   - completion + score (avg/median),
   - per-quiz **first-attempt pass rate**, **ever-correct rate**, **avg attempts**, and **most common wrong answers**,
