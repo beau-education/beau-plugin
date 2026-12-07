@@ -118,6 +118,7 @@ Use the `beaubot` MCP server tools:
 | `update_subscription_plan` | Change a plan's price, sibling price, monthly limit, programmes, or stop new subscribers (admins) |
 | `list_plan_subscriptions` | A plan's live subscriptions (admins) |
 | `grant_complimentary_subscription` / `end_complimentary_subscription` | Free access to a plan for a student, and ending it (admins) |
+| `get_homepage` / `update_homepage` | Read and change the public homepage: headline, intro, FAQs (admins) |
 
 ### Choosing how to show something visual
 
@@ -595,6 +596,7 @@ A **plan** is a monthly price per student for one or more programmes, e.g. "Year
 - **A new price is for new subscribers only.** Current subscribers keep the price they joined at. To stop selling a plan without affecting anyone, set `active: false`.
 - **Cover the cost of lessons.** A tutor lesson costs the organization roughly £0.40–£0.50 in AI usage (more for long ones); worksheets cost almost nothing. Set `monthlyLessonCap` so a student at the limit still covers their lessons at the plan's price, and at its sibling price. Free lessons are each programme's, so a student in three programmes gets all three allowances.
 - **A course in a programme a plan pays for has no price of its own**, and a programme with a priced course can't be added to a plan. Remove the course price first.
+- **Keep the homepage true.** Its intro and FAQs are written text: after a price, free-lesson or limit change, or a new programme, update them with `update_homepage` (`faqs` replaces the whole list).
 - `grant_complimentary_subscription` gives free access (pilot families, staff); the monthly limit still applies.
 
 ## CRITICAL: Embedding Media and Quizzes in Resource Content
