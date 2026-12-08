@@ -360,11 +360,11 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 
 **Visual tools** are sharp, lightweight graphics you author directly into a lesson — number lines, fractions, grids, timelines, math equations, styled word cards, and counters. Unlike uploaded or AI images, they're drawn from a few values (no file, no API key) and render as crisp vector graphics at any size in the player and the editor.
 
-### The twenty-seven kinds
+### The twenty-nine kinds
 
 | Kind | What it shows | Typical use |
 |------|---------------|-------------|
-| **Number line** | A labelled axis; highlight up to 4 points (auto-coloured red, blue, green, pink) | Position, ordering, decimals, distance, comparing points |
+| **Number line** | A labelled axis; fractions and mixed numbers (2 3/4) are written stacked, as in the SATS; highlight up to 4 points (auto-coloured red, blue, green, pink) | Position, ordering, decimals, distance, comparing points |
 | **Fraction** | A bar or pie split into parts; turn off the value label to make a "name the fraction" quiz | Introducing or comparing fractions |
 | **Grid / table** | Rows and columns with optional highlighted cells | Multiplication grids, periodic tables, conjugation |
 | **Timeline** | Events on a horizontal time axis | History, story arcs, chronology |
@@ -377,11 +377,13 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Base ten blocks** | Hundreds/tens/ones Dienes blocks | Place value, partitioning |
 | **Money** | Coins and notes to count; hide the total for an adding-up quiz | Counting money, change, money problems |
 | **Phoneme frame** | Sound buttons under each grapheme | Phonics — segmenting words into sounds |
-| **Place value chart** | Digits in labelled place columns | Place value, reading large numbers |
+| **Place value chart** | Digits in labelled place columns, with up to 3 decimal places after the point | Place value, reading large numbers, decimals |
 | **Written method** | A calculation set out on squared paper: column addition and subtraction, short and long multiplication, short and long division, with the carries, exchanges and remainders worked out for you | Show a method fully worked as an example, then the same method with the answer left in boxes, or just the numbers set out for the student to do |
 | **Chart (advanced)** | Any chart from a pasted Chart.js JSON spec | Richer data viz (line/pie/scatter…), for power users & AI |
 | **Function graph** | Plot y = f(x) on Cartesian axes | Graphing functions (KS3–A-level) |
-| **Geometry** | Labelled polygon (angles, sides, right angles) | Pythagoras, trig, angle rules |
+| **Geometry** | A labelled shape: sides, right angles, angles labelled inside the corner, heights drawn dashed at right angles to a side, diagonals, rays from a point, and circles with a radius or diameter | Angles on a line and at a point, area of triangles and parallelograms, circles, Pythagoras |
+| **Bar model** | Bars split into labelled parts, all to one scale, with a brace for the whole and dashed parts for what is unknown | Part–whole and comparison problems, fractions of amounts, ratio |
+| **Pie chart** | Slices with their label and their value, percentage, fraction or angle written on them (or just the labels, for a question) | Reading and interpreting pie charts |
 | **Coordinate grid** | Plot points and lines on x/y axes | Coordinates, plotting |
 | **Box plot** | Box-and-whisker on a number scale | GCSE statistics |
 | **Probability tree** | Branching tree with probabilities | GCSE probability |
@@ -411,7 +413,7 @@ A visual can also be a resource's **cover image** or a **quiz's illustration**:
 ### Visual tools vs. images
 
 - Use a **visual tool** when the content is structured data the platform can draw (a fraction, a number line, an equation, a labelled word, a count of objects). They stay crisp at any size and need no upload or API key.
-- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the twenty-seven kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
+- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the twenty-nine kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
 
 ## Working with Videos
 

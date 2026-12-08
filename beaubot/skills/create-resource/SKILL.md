@@ -124,7 +124,7 @@ Use the `beaubot` MCP server tools:
 
 When a lesson needs a picture or diagram, pick the **most specific** option — in this order. Going higher up the list gives crisper, more responsive, more editable results, so don't drop to a raster image out of habit.
 
-1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value, **Chart.js chart**, function graph, geometry, coordinate grid, box plot, probability tree, atom (Bohr), pH scale, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
+1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
 2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image.**
 3. **A raster image (last resort).** Only when you truly need a *photograph* or a richly detailed picture that can't be vector-drawn: `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
 
@@ -267,7 +267,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -300,15 +300,29 @@ Per-`kind` `config` shapes:
 { "coins": [200, 200, 20, 20, 5], "currency": "GBP", "showTotal": true }
 // phoneme_frame — one grapheme per sound (phonics sound buttons)
 { "graphemes": ["sh", "i", "p"] }
-// place_value — digits in place columns; columns optional (derived if omitted)
+// place_value — digits in place columns; up to 3 decimal places (t, h, th columns after the point);
+// decimals 0-3 pads (2.5 with 2 → 2.50); columns optional, for the whole-number places (derived if omitted).
+// Use it, never a grid, for a decimal place value chart.
+{ "value": 2.735 }
 { "value": 3406, "columns": ["Th", "H", "T", "O"] }
 // chart — a full Chart.js spec (the most flexible kind). type one of
 //   bar|line|pie|doughnut|radar|polarArea|scatter|bubble. Pure data only: no URLs, max 50KB.
 { "spec": { "type": "bar", "data": { "labels": ["Jan", "Feb"], "datasets": [{ "label": "Rain", "data": [42, 35] }] }, "options": {} } }
 // function_graph — plot y=f(x); explicit * (2*x); funcs sin cos tan sqrt abs exp ln log; consts pi e
 { "functions": ["x^2", "2*x+1"], "xMin": -5, "xMax": 5 }
-// geometry — labelled polygon; coords auto-scale; rightAngles = vertex indices
+// geometry — labelled polygon; coords auto-scale (give TRUE proportions); vertices indexed from 0; side i = vertex i → i+1.
+// rightAngles: vertex indices. angles: an arc with the label INSIDE the corner; from/to (vertex indices) pick the arms,
+// default its neighbours (a dent gets its reflex angle). heights: a dashed perpendicular from vertex `from` to side `side`,
+// with a right-angle mark; the side is extended dashed when the foot is outside (obtuse triangle, parallelogram). Use it for
+// every area height, never a labelled extra edge. segments: extra lines between vertices (diagonals, rays), label/dashed.
+// outline:false draws only the segments (angles on a straight line, at a point, vertically opposite).
+// circles: in the same coordinates, with a radius or diameter drawn and labelled; vertices may be [] for a circle alone.
+// Use geometry, not create_svg, for angle, area and circle diagrams.
 { "vertices": [{ "x": 0, "y": 0, "label": "A" }, { "x": 4, "y": 0, "label": "B" }, { "x": 0, "y": 3, "label": "C" }], "sideLabels": ["4 cm", "5 cm", "3 cm"], "rightAngles": [0] }
+{ "vertices": [{ "x": 0, "y": 0 }, { "x": 9, "y": 0 }, { "x": 12, "y": 5 }, { "x": 3, "y": 5 }], "sideLabels": ["9 cm"], "heights": [{ "from": 3, "side": 0, "label": "5 cm" }] }
+{ "vertices": [{ "x": 0, "y": 0, "label": "A" }, { "x": 7, "y": 0, "label": "B" }, { "x": 2, "y": 4, "label": "C" }], "angles": [{ "at": 0, "label": "63°" }, { "at": 2, "label": "x" }] }
+{ "outline": false, "vertices": [{ "x": -5, "y": 0 }, { "x": 5, "y": 0 }, { "x": 0, "y": 0 }, { "x": -2, "y": 4.5 }], "segments": [{ "from": 0, "to": 1 }, { "from": 2, "to": 3 }], "angles": [{ "at": 2, "label": "x", "from": 1, "to": 3 }, { "at": 2, "label": "68°", "from": 3, "to": 0 }] }
+{ "vertices": [], "circles": [{ "x": 0, "y": 0, "r": 5, "label": "O", "line": "diameter", "lineLabel": "22 cm" }] }
 // coordinate_grid — plot points/segments; xMin/xMax/yMin/yMax optional
 { "points": [{ "x": 2, "y": 3, "label": "A" }], "segments": [{ "from": [0, 0], "to": [2, 3] }] }
 // box_plot — five-number summary
@@ -335,6 +349,15 @@ Per-`kind` `config` shapes:
 // (answer left in boxes) | "blank" (numbers set out for the student). remainder: "r" | "decimal" (≤ 3 places).
 // Use it for every written method, never a grid. Numbers as strings, no commas.
 { "method": "long_divide", "numbers": ["7248", "24"], "show": "worked", "remainder": "r" }
+// bar_model — the SATS bar model; every bar drawn to ONE scale by value, lined up on the left. total: a brace over the bar
+// ("?" when the whole is unknown). A part: label inside, dashed for the unknown or a difference, shaded for the part taken,
+// repeat for equal parts. Several bars with names make a comparison model. Give real proportions even when the label is "?".
+{ "bars": [{ "parts": [{ "value": 12750, "label": "12,750 m" }, { "value": 8960, "label": "8,960 m" }, { "value": 3290, "label": "?", "dashed": true }], "total": "25,000 m" }] }
+{ "bars": [{ "label": "Sam", "parts": [{ "value": 30, "label": "30" }] }, { "label": "Lola", "parts": [{ "value": 30, "label": "30" }, { "value": 15, "label": "?", "dashed": true }], "total": "45" }] }
+{ "bars": [{ "parts": [{ "value": 1, "repeat": 3, "shaded": true }, { "value": 1, "repeat": 2 }], "total": "5 m" }] }
+// pie_chart — each slice's label and value WRITTEN ON IT (small slices outside), clockwise from 12 o'clock, sized by value.
+// show: value (default) | percent | fraction | angle | none (labels only: read the sizes for a question). Use it, not chart, for a pie chart.
+{ "slices": [{ "label": "Guitar", "value": 120 }, { "label": "Piano", "value": 90 }, { "label": "Drums", "value": 150 }], "show": "angle", "title": "Favourite instrument" }
 ```
 
 **update_visual:**
@@ -935,7 +958,7 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 
 | Kind | What it draws | Reach for it when |
 |---|---|---|
-| `number_line` | Labelled axis; up to 4 auto-coloured highlights | Position, ordering, decimals, distance, comparing points |
+| `number_line` | Labelled axis; fractions and mixed numbers ("2 3/4") drawn stacked; up to 4 auto-coloured highlights | Position, ordering, decimals, distance, comparing points |
 | `fraction` | Bar or circle split into parts (`showValue:false` for a name-the-fraction quiz) | Introducing or comparing fractions |
 | `grid` | Rows/cols table with optional highlighted cells | Multiplication grids, periodic tables, conjugation |
 | `timeline` | Horizontal time axis with events | History, story arcs, multi-step processes |
@@ -948,10 +971,12 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `base_ten` | Hundreds/tens/ones Dienes blocks | Place value, partitioning |
 | `money` | Coins/notes (minor units) to count (`showTotal:false` for an adding-up quiz) | Counting money, change |
 | `phoneme_frame` | Sound buttons per grapheme | Phonics — segmenting words into sounds |
-| `place_value` | Digits in labelled place columns | Place value, reading large numbers |
+| `place_value` | Digits in labelled place columns, up to 3 decimal places | Place value, reading large numbers, decimals |
 | `chart` | Any Chart.js chart from a JSON spec | Richer data viz (line/pie/scatter…) — the flexible power tool |
 | `function_graph` | Plot y = f(x) on Cartesian axes | Graphing functions (KS3–A-level) |
-| `geometry` | Labelled polygon (angles/sides/right angles) | Pythagoras, trig, angle rules |
+| `geometry` | Labelled polygon: sides, right angles, angles labelled inside the corner, heights, diagonals, rays from a point, circles with a radius or diameter | Angle rules, area of triangles and parallelograms, circles, Pythagoras, trig |
+| `bar_model` | Bars of labelled parts to one scale, a brace for the whole, dashed unknowns | Part–whole and comparison problems, fractions of amounts, ratio |
+| `pie_chart` | Slices with their label and value, percentage, fraction or angle written on them | Reading and interpreting pie charts |
 | `coordinate_grid` | Points & lines on x/y axes | Coordinates, plotting |
 | `box_plot` | Box-and-whisker plot | GCSE statistics |
 | `probability_tree` | Branching tree with probabilities | GCSE probability |
