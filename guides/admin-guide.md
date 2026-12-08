@@ -266,9 +266,11 @@ Beau uses OpenAI for three separate workloads. You can use **one key for everyth
 
 | Key | What it powers | Required? |
 |-----|----------------|-----------|
-| **Primary** | Student lessons (voice), freetext grading, image and audio generation, worksheet narration | Yes |
+| **Primary** | Student lessons (voice), freetext grading, image generation | Yes |
 | **Share links** | Public / anonymous shared lessons | Optional — falls back to the primary key |
 | **AI assistant** | Teachers authoring resources with the in-dashboard AI assistant | Optional — falls back to the primary key |
+
+Audio clips and worksheet narration don't use your key: Beau records them, up to an hour of audio a day per organisation.
 
 Setting the optional keys lets you meter and cap share-link and content-authoring spend independently of student lesson traffic. Clearing an optional key (via its edit dialog) makes that workload fall back to the primary key.
 
