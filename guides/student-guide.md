@@ -111,7 +111,7 @@ You can also choose a plan at any time, before the free lessons run out: go to *
 
 **Adding a subject.** To add Reading to a student who has Maths, choose a plan that covers both, such as **Year 6 Complete**. The page shows it as **Upgrade**: their Maths subscription becomes Complete, so you never pay twice for Maths. You pay the difference for the rest of this month straight away, then the new price each month. If the student also had another plan the new one covers, that plan ends too, and what's left of its month comes off your next payment. A plan the student already has, or one included in their plan, is marked on the page.
 
-Each student has their own subscription. A brother or sister on the same account may have a lower price, shown on the subscription page.
+Each student has their own subscription. A sibling on the same account may have a lower price, shown on the subscription page.
 
 **Limits on lessons.** To keep lessons fair for everyone, a student can start a few lessons with the tutor each day (usually 3), and a plan may also have a monthly number of lessons. When a limit is reached, the lesson screen says so, and lessons come back the next day or over the next few days. Worksheets are never limited.
 
