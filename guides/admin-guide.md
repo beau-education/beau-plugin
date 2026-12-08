@@ -652,13 +652,14 @@ A **programme** is a year and subject, such as **Year 6 Maths**, made of courses
 
 1. **New programme**: its name, year (or a label such as "11+"), subject and a description for parents.
 2. **Courses**: add the programme's courses and put them in order. Each is a **block** (a topic, numbered in order), **practice** done alongside the blocks, or a **review** of an earlier year.
-3. **Free lessons** and **lessons a day**: when a subscription pays for the programme, students get this many lessons with the tutor free before subscribing, and can start at most this many in a day. Worksheets are always free.
+3. **Lessons a day**: when a subscription pays for the programme, students can start at most this many lessons with the tutor in a day. Worksheets are always free. (Free lessons are set on the plan.)
 4. **Published**: whether families see it.
 
 A **subscription plan** is a monthly price per student for one or more programmes (**Settings › Subscriptions**). A plan can pay for several programmes, such as a Year 6 bundle of Maths and English. A course in a programme a plan pays for has no price of its own.
 
 Each plan has:
 - a **monthly price**, and optionally a lower **sibling price** for each further student on the same account;
+- **free lessons**: how many lessons with the tutor a student can try before subscribing, across all the plan's programmes (for example 5 across Reading and Grammar together). A programme in more than one plan uses its cheapest plan's free lessons, so a bundle like Year 6 Complete doesn't add any of its own. Worksheets are always free;
 - **tutor lessons a month**: the most lessons with the tutor a subscriber can start in 30 days, across all the plan's programmes. Worksheets don't count. Set it so your busiest student still covers what their lessons cost you;
 - **taking new subscribers**: switch it off to stop selling a plan. Current subscribers carry on.
 

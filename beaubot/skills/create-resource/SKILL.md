@@ -112,10 +112,10 @@ Use the `beaubot` MCP server tools:
 | `create_programme` | Create a programme (admins) |
 | `add_course_to_programme` | Add a course to a programme as a block, practice or review (admins) |
 | `set_programme_courses` | Reorder or remove a programme's courses (admins) |
-| `update_programme` | Change a programme: name, description, published, free lessons, daily limit (admins) |
+| `update_programme` | Change a programme: name, description, published, daily limit (admins) |
 | `list_subscription_plans` | List subscription plans: prices, monthly lesson limit, programmes they pay for, live subscriptions (admins) |
 | `create_subscription_plan` | Create a plan: a monthly price per student for one or more programmes (admins; makes real Stripe prices) |
-| `update_subscription_plan` | Change a plan's price, sibling price, monthly limit, programmes, or stop new subscribers (admins) |
+| `update_subscription_plan` | Change a plan's price, sibling price, free lessons, monthly limit, programmes, or stop new subscribers (admins) |
 | `list_plan_subscriptions` | A plan's live subscriptions (admins) |
 | `grant_complimentary_subscription` / `end_complimentary_subscription` | Free access to a plan for a student, and ending it (admins) |
 | `get_homepage` / `update_homepage` | Read and change the public homepage: headline, intro, FAQs (admins) |
@@ -619,7 +619,7 @@ A **programme** is what a family chooses: a year and subject such as "Year 6 Mat
 - **No programme yet?** Ask the teacher before creating one with `create_programme` (admins only): name, subject, `yearGroup` (school year, e.g. 6) and a description for parents. A new programme stays hidden from families until it's published.
 - **Showing a programme to families:** it must be published, and its courses open: `update_course` with `openEnrollment: true` and `teacherOnly: false` on each. Give the first course a card picture with `generate_course_image`: the programme card uses it.
 - **Order matters:** blocks are numbered by their position. Use `set_programme_courses` to reorder the whole list; it removes any course you leave out (the course itself stays).
-- **Subscriptions pay for programmes**, not courses. Free lessons and the daily lesson limit are the programme's (`update_programme`). The monthly lesson limit is the plan's, counted across all its programmes.
+- **Subscriptions pay for programmes**, not courses. The daily lesson limit is the programme's (`update_programme`). Free lessons and the monthly lesson limit are the plan's, counted across all its programmes; a programme in several plans uses its cheapest plan's free lessons.
 - Programmes hold AI-lesson courses only (not in-person tutoring, homework or the sandbox).
 
 ## Subscription plans (admins)

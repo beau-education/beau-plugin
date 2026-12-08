@@ -348,7 +348,7 @@ Students will see the price with the appropriate currency symbol (£, $, €, et
 A course can belong to a **programme** (for example **Year 6 Maths**) that a monthly **subscription** pays for. Admins set up programmes and plans. For such a course:
 
 - It has **no price of its own**: the subscription is what families pay. You can't turn on **Paid Course** while it's in a programme a subscription pays for, and an admin can't add a priced course to one.
-- Keep **Open Enrollment** on so families can join it. Students get the programme's free lessons with the tutor, then are asked to subscribe.
+- Keep **Open Enrollment** on so families can join it. Students get the plan's free lessons with the tutor, then are asked to subscribe.
 - **Worksheets are always free** and never count towards the limits.
 - Students can start a few tutor lessons a day (set on the programme), and a plan may also limit lessons a month. A student who reaches a limit sees a friendly message on the lesson screen, not an error.
 - You teach a subscribed student exactly as any other: progress, transcripts and reports are the same.
