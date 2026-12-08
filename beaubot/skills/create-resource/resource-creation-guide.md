@@ -572,6 +572,11 @@ The student then hears the clip with a play button and types what they hear — 
 - No spelling to get wrong: any acceptable answer is right, in any case. Words tapped next to each other count as one answer ("freshly dug")
 - If the answer isn't right, the student is told why (too many words, the words around it as well, …), never the answer
 
+**Written Method**: Students work a calculation on squared paper, typing one digit in each square
+- Best for: the arithmetic paper's written methods: column addition and subtraction, short and long multiplication, short and long division
+- Choose the **Method**, enter the numbers, and choose what **The student writes**: the answer (the working is shown) or the working and the answer. The preview shows the squares they fill in
+- Marked exactly: every digit in its column, as on paper. Long multiplication and division worth 2 marks earn 1 for the working with one slip, as in the SATS
+
 ### Adding a Quiz
 
 1. Position your cursor where you want the quiz in the lesson flow
@@ -579,7 +584,7 @@ The student then hears the clip with a play button and types what they hear — 
 3. Fill in the quiz fields:
    - **Description**: When the bot should use this quiz
    - **Question**: The question text shown to students
-   - **Question Type**: Single choice, Multiple choice, Open answer, Ordered list, Matching, Fill in the Blank, or Tap the Words
+   - **Question Type**: Single choice, Multiple choice, Open answer, Ordered list, Matching, Fill in the Blank, Tap the Words, or Written Method
    - **Answers** (for choice questions): The answer options
    - **Expected Answer** (for open answer): The correct answer to evaluate against
    - **Input Restriction** (for open answer): Text, Integer, Decimal, Fraction, Mixed number, or Voice

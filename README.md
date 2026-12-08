@@ -85,7 +85,7 @@ Teacher-authored diagrams rendered as crisp SVG/HTML (stored as a media type, sh
 
 | Tool | Description |
 |------|-------------|
-| `create_quiz` | Create a quiz (single/multiple/freetext/ordered_list/matching/fill_in_blank/tap_words) |
+| `create_quiz` | Create a quiz (single/multiple/freetext/ordered_list/matching/fill_in_blank/tap_words/written_method) |
 | `update_quiz` | Update an existing quiz |
 
 ### Tags

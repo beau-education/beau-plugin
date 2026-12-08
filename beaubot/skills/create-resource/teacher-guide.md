@@ -850,6 +850,11 @@ The platform supports six question types: single choice, multiple choice, open a
 - Teacher pastes the paragraph into **Passage**, sets **How many to find**, and lists every acceptable word or phrase
 - The student is told why a wrong answer isn't right (too many words, extra words around it), never the answer
 
+**Written Method**: Student works a calculation on squared paper, one digit in each square
+- For column addition and subtraction, short and long multiplication, short and long division
+- Teacher chooses the method, the numbers, and whether the student writes just the answer or the working too
+- Marked exactly, digit by digit in its column; long multiplication and division can earn a mark for the method, as in the SATS
+
 ### How Quizzes Work
 
 When the AI tutor displays a quiz during a lesson:

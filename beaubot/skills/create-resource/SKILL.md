@@ -345,7 +345,7 @@ Per-`kind` `config` shapes:
 **create_quiz:**
 - `resourceId` (required): Resource to attach quiz to
 - `question` (required): Question text
-- `questionType` (required): `"single"`, `"multiple"`, `"freetext"`, `"ordered_list"`, `"matching"`, `"fill_in_blank"`, or `"tap_words"`
+- `questionType` (required): `"single"`, `"multiple"`, `"freetext"`, `"ordered_list"`, `"matching"`, `"fill_in_blank"`, `"tap_words"` or `"written_method"`
 - `answers` (for single/multiple/ordered_list): Array of `{id, text, isCorrect}`. For matching: `{id, text, isCorrect, matchText}`
 - `expectedAnswer` (for freetext): Correct answer
 - `inputRestriction` (for freetext): `"text"`, `"integer"`, `"decimal"`, `"fraction"`, or `"voice"` (student speaks the answer — see the recipe below)
@@ -354,7 +354,7 @@ Per-`kind` `config` shapes:
 - `allowNegative` (optional): Whether negative values are accepted (default: true)
 - `evaluationCriteria` (optional): AI grading guidelines
 - `retryLimit` (optional): Max attempts
-- `marks` (optional, default 1, up to 10): what the question is worth. Match the paper: "(2 marks)" in a question means `marks: 2`. A **freetext** question worth more than 1 is marked **out of its marks** (part marks), so write `evaluationCriteria` as a **mark scheme**: each creditworthy point and what earns each mark (e.g. "1 mark: a point about how she feels. 2 marks: the point plus a quotation as evidence. Accept …"). Other types earn all or none. Worksheets total marks, not questions.
+- `marks` (optional, default 1, up to 10): what the question is worth. Match the paper: "(2 marks)" in a question means `marks: 2`. A **freetext** question worth more than 1 is marked **out of its marks** (part marks), so write `evaluationCriteria` as a **mark scheme**: each creditworthy point and what earns each mark (e.g. "1 mark: a point about how she feels. 2 marks: the point plus a quotation as evidence. Accept …"). Other types earn all or none, except a written method (a method mark, see below). Worksheets total marks, not questions.
 - `hint` (optional): Guidance for wrong answers
 - `description` (optional): When the bot should present this quiz
 - `exactMatch` (freetext only): grade the answer EXACTLY against `expectedAnswer` (case + punctuation count) with deterministic feedback, instead of lenient AI grading. **This is the flag that turns a freetext quiz into a spelling/dictation quiz** — see the recipe below.
@@ -855,6 +855,23 @@ The student **taps words in a short passage** instead of typing them. Use it for
 - `pick` (default 1): how many answers to find. "Find and copy **two** words that…" (two separate words) is `pick: 2`; a single two-word phrase ("freshly dug") is one answer, `pick: 1`. Words tapped next to each other count as one answer.
 - The student is told why an answer isn't right (too many, too few, extra words around it, wrong words), never the answer. On paper it prints as "Underline the answer" under the passage.
 - Don't also attach the same paragraph as a passage visual: the passage is already on screen.
+
+### Written Method
+The student **works a calculation on squared paper on screen**, typing one digit into each square, as in the SATS arithmetic paper. Use it for column addition and subtraction, short and long multiplication, and short and long division. Marked exactly, with no AI; no `answers` or `expectedAnswer`.
+```json
+{
+  "question": "Use long multiplication. 3524 × 27",
+  "questionType": "written_method",
+  "marks": 2,
+  "writtenMethod": { "method": "long_multiply", "numbers": ["3524", "27"], "fill": "all" }
+}
+```
+- `writtenMethod.method`: `column_add` (2–4 numbers, decimals line up), `column_subtract` (larger first), `short_multiply` (× one digit), `long_multiply` (× two digits or more), `short_divide` (÷ up to 99), `long_divide` (÷ two digits or more). `numbers` as strings without commas. `remainder` (division): `"r"` or `"decimal"` (up to 3 places).
+- `fill`: `"answer"` shows the working and the student writes the answer; `"all"` has them write the working too.
+- `marks: 2` for long multiplication and long division, as the SATS does: with `fill: "all"`, a correct method with one arithmetic slip earns 1 mark. Other methods are worth 1.
+- The digits must be in the right columns: a wrongly placed answer is wrong, as on paper. A leading zero is fine.
+- Use this instead of a freetext integer question, a grid visual, or one question per digit. The tutor helps step by step and is told never to say the answer.
+- On paper it prints set out on squared paper (with the working when only the answer is asked).
 
 ## Quiz Illustrations
 
