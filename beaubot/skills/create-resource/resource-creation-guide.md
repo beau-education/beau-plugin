@@ -360,7 +360,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 
 **Visual tools** are sharp, lightweight graphics you author directly into a lesson — number lines, fractions, grids, timelines, math equations, styled word cards, and counters. Unlike uploaded or AI images, they're drawn from a few values (no file, no API key) and render as crisp vector graphics at any size in the player and the editor.
 
-### The twenty-six kinds
+### The twenty-seven kinds
 
 | Kind | What it shows | Typical use |
 |------|---------------|-------------|
@@ -378,6 +378,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Money** | Coins and notes to count; hide the total for an adding-up quiz | Counting money, change, money problems |
 | **Phoneme frame** | Sound buttons under each grapheme | Phonics — segmenting words into sounds |
 | **Place value chart** | Digits in labelled place columns | Place value, reading large numbers |
+| **Written method** | A calculation set out on squared paper: column addition and subtraction, short and long multiplication, short and long division, with the carries, exchanges and remainders worked out for you | Show a method fully worked as an example, then the same method with the answer left in boxes, or just the numbers set out for the student to do |
 | **Chart (advanced)** | Any chart from a pasted Chart.js JSON spec | Richer data viz (line/pie/scatter…), for power users & AI |
 | **Function graph** | Plot y = f(x) on Cartesian axes | Graphing functions (KS3–A-level) |
 | **Geometry** | Labelled polygon (angles, sides, right angles) | Pythagoras, trig, angle rules |
@@ -410,7 +411,7 @@ A visual can also be a resource's **cover image** or a **quiz's illustration**:
 ### Visual tools vs. images
 
 - Use a **visual tool** when the content is structured data the platform can draw (a fraction, a number line, an equation, a labelled word, a count of objects). They stay crisp at any size and need no upload or API key.
-- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the twenty-six kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
+- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the twenty-seven kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
 
 ## Working with Videos
 

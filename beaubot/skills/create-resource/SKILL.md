@@ -267,7 +267,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -328,6 +328,13 @@ Per-`kind` `config` shapes:
 // passage — a READING PASSAGE: numbered paragraphs as in a SATS booklet (1-30, each up to 2000 chars); [highlight] _underline_ *italic*.
 // firstNumber shows one paragraph with its number in the whole text; caption is a line underneath.
 { "title": "The Lighthouse", "paragraphs": ["First paragraph…", "Second…"], "numbered": true, "firstNumber": 1, "caption": "Text 1" }
+// written_method — a calculation SET OUT AS ON SQUARED PAPER (SATS arithmetic), worked out from the numbers
+// (carries, exchanges, remainders always right). method: column_add (2-4 numbers, decimals line up) |
+// column_subtract (first the larger) | short_multiply (× one digit) | long_multiply (× 2+ digits) |
+// short_divide (÷ up to 99) | long_divide (÷ 2+ digits). show: "worked" (a worked example) | "working"
+// (answer left in boxes) | "blank" (numbers set out for the student). remainder: "r" | "decimal" (≤ 3 places).
+// Use it for every written method, never a grid. Numbers as strings, no commas.
+{ "method": "long_divide", "numbers": ["7248", "24"], "show": "worked", "remainder": "r" }
 ```
 
 **update_visual:**
