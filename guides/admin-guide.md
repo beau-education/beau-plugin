@@ -337,6 +337,10 @@ Your organization can sell in-person lessons a half term at a time, alongside AI
 
 Before a course goes to families, a reviewer (an admin or teacher) can check each lesson and leave **comments**, as in Google Docs: on some words, a question, a visual or the whole lesson. Comments are only for staff and never reach the AI tutor or students. **Comments** in the menu lists every open comment by programme and course, so a reviewer can work through a course, and a mention or assignment emails the person asked. See the teacher guide, "Comments: reviewing a resource with colleagues".
 
+## Lesson checks and approval
+
+In the resource editor, **Lesson checks** finds common mistakes in a lesson's questions: a right answer that is always the longest or always option A, a hint that gives the answer away, quotes that aren't in the text, and multi-mark questions without a mark scheme. A teacher or admin who has reviewed a lesson clicks **Approve this lesson**, which records who approved it and when. An edit afterwards shows the lesson as changed since approval. See the teacher guide for details.
+
 ## User Management
 
 Navigate to **Admin > Users** to manage all users in your organization.

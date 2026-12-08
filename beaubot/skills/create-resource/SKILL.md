@@ -608,6 +608,21 @@ Teachers and admins review lessons with comments, Google Docs style: a thread on
 - When asked to work through review comments: read the thread, make the change, then `reply_to_comment` with what you changed and `resolve: true`. Leave a thread open, with a reply, when it needs the reviewer's decision.
 - `add_comment` leaves a note for a person to check beside the lesson (e.g. a fact you couldn't confirm). For `quote`, copy the words exactly from the lesson text, without markdown symbols. **Mentioning or assigning emails people once per comment**: don't mention or assign when adding many comments; tell the user instead.
 
+## Lesson checks
+
+`check_lesson` (read-only, by `resourceId`) runs the checks a reviewer would otherwise do by hand. It finds:
+
+- a right answer that is clearly the longest option;
+- the right answer in the same place in most single-choice questions (options are not shuffled);
+- a hint that contains the answer;
+- quoted words in a question about the text that aren't in the lesson's text or passages;
+- a placed question that doesn't exist, or a question that is never placed;
+- a question worth more than 1 mark whose criteria don't say what earns each mark.
+
+It also returns the question count, the mix of types, the total marks and the sign-off.
+
+**Run it after creating or editing a lesson**, and fix every `warning`. Read each `note` and fix it only if it is a real problem: a quoted example sentence is fine, for example. Approving a lesson is a reviewer's action in the editor; there is no tool for it. Any edit after approval shows the lesson as "changed since approval".
+
 ## CRITICAL: Embedding Media and Quizzes in Resource Content
 
 After creating images and quizzes, you **MUST** update the resource content to include references to them. Without these references, the bot will NOT display the media or quizzes during delivery.

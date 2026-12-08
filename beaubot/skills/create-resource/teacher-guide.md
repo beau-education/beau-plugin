@@ -174,6 +174,20 @@ Teachers and admins can comment on a resource, much as in Google Docs. Comments 
 
 **Comments** in the menu lists every open comment across your resources. Choose a programme or course to review one at a time, and **For you** for what's assigned to you.
 
+### Lesson checks and approval
+
+The **checks** button at the top of the editor (a checklist, with the number of things to fix) opens **Lesson checks**. They look for the mistakes that are easy to miss:
+
+- the right answer is always the longest option, or nearly always option A;
+- a hint gives the answer away;
+- a question quotes words that aren't in the text;
+- a question is missing from the lesson, or never placed in it;
+- a question worth several marks doesn't say what earns each mark.
+
+Click a finding to open its question. **To fix** are mistakes; **Worth a look** may be fine (a question that quotes an example sentence, say). The panel also shows how many questions there are, their types and the total marks.
+
+The checks find mechanical mistakes, not whether the teaching is right. When you've read the lesson through and are happy with it, click **Approve this lesson**. The button turns green with your name and the date. If anyone edits the lesson or its questions afterwards, it shows **Changed since**, so you can look again and approve it again.
+
 ### Printing a Resource (Take-Home Worksheet)
 
 Click **Print** in the editor toolbar to produce a clean, printable version of the resource — useful for take-home exercises or a paper backup. The printout includes the cover image, your text and headings, all images and visual tools (number lines, fractions, charts, etc.), and a header with the lesson title plus Name/Date lines.
