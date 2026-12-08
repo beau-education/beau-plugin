@@ -856,6 +856,7 @@ When the AI tutor displays a quiz during a lesson:
    - **Evaluation Criteria**: Optional guidance for AI grading (open answer)
    - **Retry Limit**: How many attempts students get (leave empty for unlimited)
    - **Hint**: Guidance for the bot to help struggling students
+   - **Marks**: What the question is worth (default 1). An open answer worth 2 or more earns part marks against the evaluation criteria, so list one mark per point there. Worksheets then score out of the total marks
 4. Click **Save**
 
 ### Quiz vs. Conversational Questions

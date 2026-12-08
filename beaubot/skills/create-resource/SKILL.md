@@ -347,6 +347,7 @@ Per-`kind` `config` shapes:
 - `allowNegative` (optional): Whether negative values are accepted (default: true)
 - `evaluationCriteria` (optional): AI grading guidelines
 - `retryLimit` (optional): Max attempts
+- `marks` (optional, default 1, up to 10): what the question is worth. Match the paper: "(2 marks)" in a question means `marks: 2`. A **freetext** question worth more than 1 is marked **out of its marks** (part marks), so write `evaluationCriteria` as a **mark scheme**: each creditworthy point and what earns each mark (e.g. "1 mark: a point about how she feels. 2 marks: the point plus a quotation as evidence. Accept …"). Other types earn all or none. Worksheets total marks, not questions.
 - `hint` (optional): Guidance for wrong answers
 - `description` (optional): When the bot should present this quiz
 - `exactMatch` (freetext only): grade the answer EXACTLY against `expectedAnswer` (case + punctuation count) with deterministic feedback, instead of lenient AI grading. **This is the flag that turns a freetext quiz into a spelling/dictation quiz** — see the recipe below.

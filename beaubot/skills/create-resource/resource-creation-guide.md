@@ -601,6 +601,7 @@ The quiz appears as a directive in your content (e.g., `::quiz{#123}`). Don't ed
 | **Evaluation Criteria** | Optional guidance for the AI on how strictly to evaluate answers. (Open answer only) |
 | **Retry Limit** | How many attempts before moving on. Leave empty for unlimited retries. |
 | **Hint** | What the bot tells students after an incorrect answer to guide them. |
+| **Marks** | What the question is worth (default 1), as a test paper marks it. An open answer worth 2 or more earns **part marks**: write the evaluation criteria as a mark scheme, one mark per point (e.g. "1 mark: says she is nervous; 2 marks: also quotes evidence from the text"), and the student is told what earned marks and what would earn the next one. Any other question earns all its marks or none. A worksheet scores by marks ("31 of 50 marks") when any question is worth more than 1. |
 | **Illustration** | Optional image shown above the question in the player (e.g. a diagram, chart, or photo that the student should look at while answering). The bot is told what it shows, from a visual's settings or an image's description, plus the picture itself for a bot-visible image. It uses this for hints only and never reads it out. |
 
 ### Open Answer Input Restrictions
