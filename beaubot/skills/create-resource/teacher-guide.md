@@ -182,7 +182,9 @@ The **checks** button at the top of the editor (a checklist, with the number of 
 - a hint gives the answer away;
 - a question quotes words that aren't in the text;
 - a question is missing from the lesson, or never placed in it;
-- a question worth several marks doesn't say what earns each mark.
+- a question worth several marks doesn't say what earns each mark;
+- a question offers the same option twice;
+- a tap-the-words passage is too long to tap through on a phone.
 
 Click a finding to open its question. **To fix** are mistakes; **Worth a look** may be fine (a question that quotes an example sentence, say). The panel also shows how many questions there are, their types and the total marks.
 

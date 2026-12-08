@@ -570,7 +570,7 @@ The student then hears the clip with a play button and types what they hear — 
 
 **Tap the Words**: Students tap the answer in a short passage instead of typing it
 - Best for: "Find and copy", "circle" and "underline" questions in reading
-- Paste the paragraph the question is about into **Passage**, set **How many to find**, and add every acceptable word or phrase. An answer shown in red isn't in the passage as written, so it can't be tapped
+- Paste the one paragraph the question is about into **Passage** (up to about 80 words, so it fits a phone screen), set **How many to find**, and add every acceptable word or phrase. An answer shown in red isn't in the passage as written, so it can't be tapped
 - No spelling to get wrong: any acceptable answer is right, in any case. Words tapped next to each other count as one answer ("freshly dug")
 - If the answer isn't right, the student is told why (too many words, the words around it as well, …), never the answer
 

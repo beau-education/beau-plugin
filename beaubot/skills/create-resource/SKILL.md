@@ -650,7 +650,9 @@ Teachers and admins review lessons with comments, Google Docs style: a thread on
 - a hint that contains the answer;
 - quoted words in a question about the text that aren't in the lesson's text or passages;
 - a placed question that doesn't exist, or a question that is never placed;
-- a question worth more than 1 mark whose criteria don't say what earns each mark.
+- a question worth more than 1 mark whose criteria don't say what earns each mark;
+- the same option twice in a choice question;
+- a tap-the-words passage over 80 words (long to tap on a phone).
 
 It also returns the question count, the mix of types, the total marks and the sign-off.
 
@@ -876,7 +878,8 @@ The student **taps words in a short passage** instead of typing them. Use it for
   ]
 }
 ```
-- `passage`: the words to tap, plain text (no markdown), copied **exactly** from the lesson; usually just the paragraph(s) the question points to. Separate paragraphs with a blank line.
+- `passage`: the words to tap, plain text (no markdown), copied **exactly** from the lesson: the **one paragraph** the question points to, up to about 80 words, so it fits a phone screen (`check_lesson` notes a longer one). Separate paragraphs with a blank line.
+- In a fill-in-the-blank word bank the same word may answer several blanks ("True", "False" in a true-or-false set): the dropdown lists each word once.
 - `answers`: **every** acceptable word or phrase, each `isCorrect: true`, copied exactly from the passage (the API refuses one that isn't in it). Any one is right; case and punctuation around words don't matter.
 - `pick` (default 1): how many answers to find. "Find and copy **two** words that…" (two separate words) is `pick: 2`; a single two-word phrase ("freshly dug") is one answer, `pick: 1`. Words tapped next to each other count as one answer.
 - The student is told why an answer isn't right (too many, too few, extra words around it, wrong words), never the answer. On paper it prints as "Underline the answer" under the passage.
