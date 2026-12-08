@@ -338,7 +338,7 @@ Per-`kind` `config` shapes:
 **create_quiz:**
 - `resourceId` (required): Resource to attach quiz to
 - `question` (required): Question text
-- `questionType` (required): `"single"`, `"multiple"`, `"freetext"`, `"ordered_list"`, `"matching"`, or `"fill_in_blank"`
+- `questionType` (required): `"single"`, `"multiple"`, `"freetext"`, `"ordered_list"`, `"matching"`, `"fill_in_blank"`, or `"tap_words"`
 - `answers` (for single/multiple/ordered_list): Array of `{id, text, isCorrect}`. For matching: `{id, text, isCorrect, matchText}`
 - `expectedAnswer` (for freetext): Correct answer
 - `inputRestriction` (for freetext): `"text"`, `"integer"`, `"decimal"`, `"fraction"`, or `"voice"` (student speaks the answer — see the recipe below)
@@ -813,6 +813,26 @@ For word bank mode (dropdown with distractors), set `inputRestriction` to `"word
 }
 ```
 Note: Use `[]` in the question to mark blank positions. Correct answers (`isCorrect: true`) map in order to blanks. Distractors (`isCorrect: false`) appear as extra options in word bank mode. Minimum 1 blank.
+
+### Tap the Words
+The student **taps words in a short passage** instead of typing them. Use it for **"find and copy"**, "circle" and "underline" questions: no spelling to get wrong, and it's how the test asks. Marked exactly, with no AI.
+```json
+{
+  "question": "Look at paragraph 6. Find and copy one word that shows the old man's hat was worn.",
+  "questionType": "tap_words",
+  "passage": "He took off his own hat, threadbare and patched, and set it on the last statue's head.",
+  "pick": 1,
+  "answers": [
+    { "id": "a", "text": "threadbare", "isCorrect": true },
+    { "id": "b", "text": "patched", "isCorrect": true }
+  ]
+}
+```
+- `passage`: the words to tap, plain text (no markdown), copied **exactly** from the lesson; usually just the paragraph(s) the question points to. Separate paragraphs with a blank line.
+- `answers`: **every** acceptable word or phrase, each `isCorrect: true`, copied exactly from the passage (the API refuses one that isn't in it). Any one is right; case and punctuation around words don't matter.
+- `pick` (default 1): how many answers to find. "Find and copy **two** words that…" (two separate words) is `pick: 2`; a single two-word phrase ("freshly dug") is one answer, `pick: 1`. Words tapped next to each other count as one answer.
+- The student is told why an answer isn't right (too many, too few, extra words around it, wrong words), never the answer. On paper it prints as "Underline the answer" under the passage.
+- Don't also attach the same paragraph as a passage visual: the passage is already on screen.
 
 ## Quiz Illustrations
 

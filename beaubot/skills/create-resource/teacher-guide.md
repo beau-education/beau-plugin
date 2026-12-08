@@ -831,6 +831,11 @@ The platform supports six question types: single choice, multiple choice, open a
 - Partial credit scoring: score based on how many blanks are filled correctly
 - Example: "Water freezes at [] degrees Celsius and boils at [] degrees Celsius"
 
+**Tap the Words**: Student taps the answer in a short passage instead of typing it
+- Best for "find and copy", "circle" and "underline" questions in reading: no spelling to get wrong
+- Teacher pastes the paragraph into **Passage**, sets **How many to find**, and lists every acceptable word or phrase
+- The student is told why a wrong answer isn't right (too many words, extra words around it), never the answer
+
 ### How Quizzes Work
 
 When the AI tutor displays a quiz during a lesson:

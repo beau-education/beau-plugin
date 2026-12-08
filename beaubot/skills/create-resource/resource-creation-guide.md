@@ -565,6 +565,12 @@ The student then hears the clip with a play button and types what they hear — 
 - Example: "Water freezes at [] degrees Celsius and boils at [] degrees Celsius"
 - Partial credit: score based on how many blanks are filled correctly
 
+**Tap the Words**: Students tap the answer in a short passage instead of typing it
+- Best for: "Find and copy", "circle" and "underline" questions in reading
+- Paste the paragraph the question is about into **Passage**, set **How many to find**, and add every acceptable word or phrase. An answer shown in red isn't in the passage as written, so it can't be tapped
+- No spelling to get wrong: any acceptable answer is right, in any case. Words tapped next to each other count as one answer ("freshly dug")
+- If the answer isn't right, the student is told why (too many words, the words around it as well, …), never the answer
+
 ### Adding a Quiz
 
 1. Position your cursor where you want the quiz in the lesson flow
@@ -572,7 +578,7 @@ The student then hears the clip with a play button and types what they hear — 
 3. Fill in the quiz fields:
    - **Description**: When the bot should use this quiz
    - **Question**: The question text shown to students
-   - **Question Type**: Single choice, Multiple choice, Open answer, Ordered list, Matching, or Fill in the Blank
+   - **Question Type**: Single choice, Multiple choice, Open answer, Ordered list, Matching, Fill in the Blank, or Tap the Words
    - **Answers** (for choice questions): The answer options
    - **Expected Answer** (for open answer): The correct answer to evaluate against
    - **Input Restriction** (for open answer): Text, Integer, Decimal, Fraction, Mixed number, or Voice
