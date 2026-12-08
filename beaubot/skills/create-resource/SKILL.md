@@ -330,8 +330,8 @@ Per-`kind` `config` shapes:
 { "title": "The Lighthouse", "paragraphs": ["First paragraph…", "Second…"], "numbered": true, "firstNumber": 1, "caption": "Text 1" }
 // written_method — a calculation SET OUT AS ON SQUARED PAPER (SATS arithmetic), worked out from the numbers
 // (carries, exchanges, remainders always right). method: column_add (2-4 numbers, decimals line up) |
-// column_subtract (first the larger) | short_multiply (× one digit) | long_multiply (× 2+ digits) |
-// short_divide (÷ up to 99) | long_divide (÷ 2+ digits). show: "worked" (a worked example) | "working"
+// column_subtract (first the larger) | short_multiply (× one digit; a decimal first number, 5.38 × 4) | long_multiply (× 2+ digits) |
+// short_divide (÷ up to 99; a decimal first number, 9.36 ÷ 4) | long_divide (÷ 2+ digits). show: "worked" (a worked example) | "working"
 // (answer left in boxes) | "blank" (numbers set out for the student). remainder: "r" | "decimal" (≤ 3 places).
 // Use it for every written method, never a grid. Numbers as strings, no commas.
 { "method": "long_divide", "numbers": ["7248", "24"], "show": "worked", "remainder": "r" }
@@ -866,7 +866,7 @@ The student **works a calculation on squared paper on screen**, typing one digit
   "writtenMethod": { "method": "long_multiply", "numbers": ["3524", "27"], "fill": "all" }
 }
 ```
-- `writtenMethod.method`: `column_add` (2–4 numbers, decimals line up), `column_subtract` (larger first), `short_multiply` (× one digit), `long_multiply` (× two digits or more), `short_divide` (÷ up to 99), `long_divide` (÷ two digits or more). `numbers` as strings without commas. `remainder` (division): `"r"` or `"decimal"` (up to 3 places).
+- `writtenMethod.method`: `column_add` (2–4 numbers, decimals line up), `column_subtract` (larger first), `short_multiply` (× one digit; the first number may be a decimal, 5.38 × 4), `long_multiply` (× two digits or more), `short_divide` (÷ up to 99; the first number may be a decimal, 9.36 ÷ 4), `long_divide` (÷ two digits or more). `numbers` as strings without commas. `remainder` (division): `"r"` or `"decimal"` (up to 3 places).
 - `fill`: `"answer"` shows the working and the student writes the answer; `"all"` has them write the working too.
 - `marks: 2` for long multiplication and long division, as the SATS does: with `fill: "all"`, a correct method with one arithmetic slip earns 1 mark. Other methods are worth 1.
 - The digits must be in the right columns: a wrongly placed answer is wrong, as on paper. A leading zero is fine.

@@ -573,7 +573,7 @@ The student then hears the clip with a play button and types what they hear — 
 - If the answer isn't right, the student is told why (too many words, the words around it as well, …), never the answer
 
 **Written Method**: Students work a calculation on squared paper, typing one digit in each square
-- Best for: the arithmetic paper's written methods: column addition and subtraction, short and long multiplication, short and long division
+- Best for: the arithmetic paper's written methods: column addition and subtraction, short and long multiplication, short and long division (short multiplication and division also take a decimal, like 5.38 × 4 or 9.36 ÷ 4)
 - Choose the **Method**, enter the numbers, and choose what **The student writes**: the answer (the working is shown) or the working and the answer. The preview shows the squares they fill in
 - Marked exactly: every digit in its column, as on paper. Long multiplication and division worth 2 marks earn 1 for the working with one slip, as in the SATS
 
