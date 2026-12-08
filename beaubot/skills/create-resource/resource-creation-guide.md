@@ -392,7 +392,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Syllable split** | A word split into syllables with arcs | Phonics — clapping/counting syllables |
 | **Onset & rime** | A word split into onset + rime | Phonics — rhyming, word families |
 | **Student writing area** | Blank ruled lines for a written answer (size: sentence / paragraph / multiple paragraphs) | Worksheets — space for the student to write; prints as a take-home |
-| **Reading passage** | A title and numbered paragraphs, with words highlighted, as in a reading test booklet | Reading comprehension: keep the text (or just the paragraph being asked about) on screen while the student answers. The tutor quotes it exactly and doesn't read it all aloud. Use writing that is yours to use |
+| **Reading passage** | A title and numbered paragraphs, with words highlighted, as in a reading test booklet | Reading comprehension: keep the text (or just the paragraph being asked about) on screen while the student answers. The tutor quotes it exactly and doesn't read it all aloud. Use your own writing, or a classic that's free to use (in the UK, by an author who died more than 70 years ago), with the author and year. Not a recent book, even a short extract |
 
 ### Adding a visual
 

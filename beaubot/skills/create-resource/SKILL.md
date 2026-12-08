@@ -342,6 +342,8 @@ Per-`kind` `config` shapes:
 { "size": "paragraph", "label": "Your answer" }
 // passage — a READING PASSAGE: numbered paragraphs as in a SATS booklet (1-30, each up to 2000 chars); [highlight] _underline_ *italic*.
 // firstNumber shows one paragraph with its number in the whole text; caption is a line underneath.
+// The text: original writing, or a public-domain classic (UK: the author died more than 70 years ago, counted from
+// 1 January; e.g. Kipling, Rossetti, Stevenson, Lear), named with its year. Never a living or recent author's text, even an extract.
 { "title": "The Lighthouse", "paragraphs": ["First paragraph…", "Second…"], "numbered": true, "firstNumber": 1, "caption": "Text 1" }
 // written_method — a calculation SET OUT AS ON SQUARED PAPER (SATS arithmetic), worked out from the numbers
 // (carries, exchanges, remainders always right). method: column_add (2-4 numbers, decimals line up) |
@@ -986,7 +988,7 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `syllable_split` | Word split into syllables with arcs | Phonics — syllable counting |
 | `onset_rime` | Word split into onset + rime | Phonics — rhyming, word families |
 | `writing_area` | Blank ruled lines for a written answer (size: sentence/paragraph/multi_paragraph) | Worksheets — space for the student to write; print-first |
-| `passage` | A reading passage: title and numbered paragraphs, with highlighting | Reading comprehension: show the text (or one paragraph, `firstNumber` set) while the student answers. The tutor gets it verbatim and must never read a whole passage aloud. Original writing only |
+| `passage` | A reading passage: title and numbered paragraphs, with highlighting | Reading comprehension: show the text (or one paragraph, `firstNumber` set) while the student answers. The tutor gets it verbatim and must never read a whole passage aloud. Original writing, or a public-domain classic, credited |
 
 Workflow: `create_visual(resourceId, kind, config)` → get an `id` → put `::visual{#id}` where it belongs in the content → `update_resource`. See **create_visual** under *Tool Parameters* for the per-`kind` `config` shapes and the `"logo": true` option. A visual id can also serve as a quiz illustration (`create_quiz` `image`) or a resource `coverImage`.
 
