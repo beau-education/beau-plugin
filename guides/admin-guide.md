@@ -75,7 +75,7 @@ To upload a logo:
 | Field | Description |
 |-------|-------------|
 | **Website URL** | Your organization's public website. Appears in course listings and on the consent form. |
-| **Admin Email** | Primary administrative contact. Shown on the consent form so parents can reach you. |
+| **Contact email** | Shown on your homepage and the consent form. Replies to the emails Beau sends for you go here, and so do new consent forms. Use a shared address (such as support@…), not a personal one. Families asking for help use the Help dialog, not this address. |
 | **Phone Number** | Select a country code from the dropdown and enter the number in national format. Shown on the consent form. |
 
 The country code dropdown automatically suggests a code when you select a country in the address section.
@@ -877,7 +877,7 @@ A worry about a child is never a support case. The forms send people to your **s
 
 1. Go to **Admin > Settings > General**
 2. Upload your organization logo (square, 200-512px, max 500KB) — this also sets your Auth0 login page branding
-3. Enter your website URL, admin email, and phone number
+3. Enter your website URL, contact email, and phone number
 4. Add your business address
 5. Configure your URL slug if desired
 6. Click **Save Changes**
