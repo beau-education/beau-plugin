@@ -1,6 +1,6 @@
 ---
 name: usage-insights
-description: Generate business-intelligence reports on how students and teachers use the Beau platform — engagement, content authoring, and commerce — from the org-scoped analytics event log via MCP. For org admins. Produces periodic, evidence-based usage summaries.
+description: Generate business-intelligence reports on how students and teachers use the Beau platform — engagement, content authoring, commerce, and website visitors and ads — from the org-scoped analytics event log via MCP. For org admins. Produces periodic, evidence-based usage summaries.
 audience: [admin]
 user_invocable: true
 ---
@@ -10,8 +10,8 @@ user_invocable: true
 This skill helps an **organization admin** understand how their org uses Beau, by
 reporting over the platform's append-only analytics event log. It produces
 periodic, evidence-based summaries: student **engagement**, content **authoring**
-(including human-vs-AI), and **commerce** (enrollments + revenue), plus answers to
-ad-hoc questions.
+(including human-vs-AI), **commerce** (enrollments + revenue) and **website and ads**
+(visitors to the public pages, and what came of them), plus answers to ad-hoc questions.
 
 It is **read-only** and **org-scoped**: every tool only ever sees the caller's own
 organization. All tools require the **`read:analytics`** permission (admin-only) —
@@ -33,8 +33,8 @@ the last 30 days).
 ### 1. Determine scope
 
 Ask the user (unless they already said):
-- **Report type** — Engagement, Content, Commerce, an Overview (all three), or a
-  specific ad-hoc question.
+- **Report type** — Engagement, Content, Commerce, Website and ads, an Overview (all
+  of them), or a specific ad-hoc question.
 - **Time window** — e.g. last 7/30/90 days, a specific month, or a custom range.
   Convert to ISO dates (`from`/`to`). Default is the trailing 30 days.
 
@@ -48,6 +48,7 @@ Use the **curated report tools** for standard reports (one call each, pass
 | `get_engagement_report` | lessons started/completed, completion rate, active students, avg score, daily completions (test runs excluded) |
 | `get_content_report` | resources created (human vs AI), AI-authored, quizzes, visuals vs media, courses |
 | `get_commerce_report` | enrollments, payments, revenue (cents), platform fees, refunds |
+| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per ad (`sources`), per day, per device. Up to 92 days |
 
 For **ad-hoc questions**, use `aggregate_events`:
 - `groupBy` ∈ `event | actorType | subjectType | day | week | month`
@@ -67,6 +68,11 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   count as student activity).
 - **Human vs AI authoring** — `resourcesByAgent` / `aiAuthored` are content made
   via the AI assistant or MCP; `resourcesByHuman` are dashboard edits.
+- **Website and ads** — work out reading (`stayed10s`, `stayed30s`, `scrolledHalf`) as a
+  share of `measured`, not of `visitors`. Visitors are anonymous and counted per
+  browser, so compare them with accounts only in totals. Ad spend, impressions and
+  clicks are in the ad platform, not here: ask for them before working out a cost per
+  sign-up. Don't draw conclusions from a handful of visitors.
 - **Empty windows** are normal for new orgs — say so rather than implying a problem.
 
 ### 4. Produce the report
@@ -88,6 +94,7 @@ The log records these event families (org-scoped). Names are stable:
 
 - **Learning**: `lesson.started`, `lesson.completed`, `feedback.submitted`, `contact_teacher.triggered`
 - **Authoring** (CRUD): `resource.created/updated/deleted`, `bot.*`, `course.*`, `image.*`, `quiz.created`, `course.resource_added`, `resource.snapshot_saved`, `resource.exported`, `ai_assistant.resource_authored`
+- **Website and ads**: `funnel.homepage_viewed/scrolled/stayed/programme_viewed/programme_started/book_clicked/booking_viewed/booking_reviewed/signup_started/email_verified` (anonymous), `ad.attribution`, `ad.conversion_sent`
 - **Enrollment/commerce**: `enrollment.created/paused/resumed/completed`, `payment.initiated/completed/refunded`
 - **Identity/org**: `user.invited/invitation_accepted/login`, `consent.submitted/verified`, `org.settings_changed/stripe_onboarded`
 - **Sharing**: `share_link.created/consumed/revoked`
