@@ -850,6 +850,20 @@ to look, not a judgement, and are not a safeguarding procedure — if you believ
 risk, follow your organisation's safeguarding policy. See **Safeguarding** in the Teacher Guide
 for what the grader looks for and its limits.
 
+## Web analytics
+
+**Admin ▸ Web analytics** shows who visits your homepage and course pages: how many people came,
+where they came from, how much they read, and how many went on to sign up and subscribe. Choose the
+dates, and use **Came from** to look at one source, such as Instagram.
+
+- **A visitor is one browser**, counted under the ad or link that first brought them. Nobody is named.
+- **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
+  accidental taps, so judge your page on the other sources.
+- **Not recorded** is visits from before Beau kept where people came from.
+- What your ads cost is in the ad platform. Set up ads in **Settings ▸ Advertising**.
+
+To ask questions about the figures or get a chart, use **Usage insights** in the AI Assistant.
+
 ## Support
 
 Support follows a chain: **teachers support families, admins support teachers, and the Beau team supports admins.** Each level answers what it can and passes the rest up, with the whole case, so nobody repeats themselves.

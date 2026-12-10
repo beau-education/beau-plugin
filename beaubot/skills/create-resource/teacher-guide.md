@@ -957,6 +957,10 @@ you can follow along rather than waiting for a result to appear.
 
 If it heads in the wrong direction, press **Stop** and tell it what you would rather it did.
 
+It can also draw in the conversation. Ask for a chart of the figures it has found, a timeline, or
+any of the visuals lessons use. These are for you to look at: nothing is added to a lesson unless
+you ask.
+
 Conversations are saved. You can leave one and come back to it, and start a **New conversation**
 for an unrelated task. Give a conversation a name if you want to find it again easily.
 

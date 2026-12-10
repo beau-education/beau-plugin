@@ -73,6 +73,15 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   browser, so compare them with accounts only in totals. Ad spend, impressions and
   clicks are in the ad platform, not here: ask for them before working out a cost per
   sign-up. Don't draw conclusions from a handful of visitors.
+  Report **Audience Network (Meta)** apart from Facebook and Instagram: it is ads inside
+  other apps and games, and many of its visits are accidental taps (short stays, no
+  scrolling). Leave it out when judging the page. `Not recorded` is visits from before
+  sources were kept. Campaign and ad can show as the ad platform's id numbers.
+- **Live dashboards** — `get_website_report` is a good source for one: totals as a
+  funnel, `days` as a chart, `sources` as a table.
+- **Charts** — in the dashboard's AI Assistant, draw trends and comparisons with `show_visual`
+  (a `chart`). Elsewhere, use the chart or artifact tool you have, or a short table. Never draw
+  bars with text characters. Chart only figures a report returned.
 - **Empty windows** are normal for new orgs — say so rather than implying a problem.
 
 ### 4. Produce the report
