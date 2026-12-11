@@ -227,6 +227,8 @@ Anyone with that URL can open the lesson and start a voice conversation with the
 
 **Cost**: share-link sessions consume your organization's OpenAI quota. Your admin can configure a separate OpenAI API key for share traffic with its own spend cap (Admin → Settings → OpenAI → Share-link key).
 
+**While a demo runs**: the voice connects only when the visitor presses **Start**. A demo ends by itself at the same time limit as a lesson, or after a few minutes with nobody there. Admins can see how far visitors get under **Admin ▸ Web analytics**.
+
 **If a link leaks**: revoke it from this dialog, or ask your admin to use the org-wide kill switch ("Allow share links" toggle in Settings → Sharing) to disable every share URL at once.
 
 ## Managing Courses

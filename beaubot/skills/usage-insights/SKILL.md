@@ -48,7 +48,7 @@ Use the **curated report tools** for standard reports (one call each, pass
 | `get_engagement_report` | lessons started/completed, completion rate, active students, avg score, daily completions (test runs excluded) |
 | `get_content_report` | resources created (human vs AI), AI-authored, quizzes, visuals vs media, courses |
 | `get_commerce_report` | enrollments, payments, revenue (cents), platform fees, refunds |
-| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per ad (`sources`), per day, per device. Up to 92 days |
+| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per ad (`sources`), per day, per device. Also `demos`: how far visits to each demo lesson got. Up to 92 days |
 
 For **ad-hoc questions**, use `aggregate_events`:
 - `groupBy` ∈ `event | actorType | subjectType | day | week | month`
@@ -77,6 +77,11 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   other apps and games, and many of its visits are accidental taps (short stays, no
   scrolling). Leave it out when judging the page. `Not recorded` is visits from before
   sources were kept. Campaign and ad can show as the ad platform's id numbers.
+- **Demos** — `demos` counts visits to lessons opened from a share link, without an account:
+  opened, started, how many got as far as each question (or worksheet page), finished, and those
+  stopped because nobody was there (`stoppedIdle`) or time ran out (`stoppedTime`). Say where most
+  visits stop. They are visits, not people, and the team's own tests count, so don't compare them
+  one to one with visitors. Recorded from the evening of 2026-12-11.
 - **Live dashboards** — `get_website_report` is a good source for one: totals as a
   funnel, `days` as a chart, `sources` as a table.
 - **Charts** — in the dashboard's AI Assistant, draw trends and comparisons with `show_visual`
@@ -106,7 +111,7 @@ The log records these event families (org-scoped). Names are stable:
 - **Website and ads**: `funnel.homepage_viewed/lesson_tried/scrolled/stayed/programme_viewed/programme_started/book_clicked/booking_viewed/booking_reviewed/signup_started/email_verified` (anonymous), `ad.attribution`, `ad.conversion_sent`
 - **Enrollment/commerce**: `enrollment.created/paused/resumed/completed`, `payment.initiated/completed/refunded`
 - **Identity/org**: `user.invited/invitation_accepted/login`, `consent.submitted/verified`, `org.settings_changed/stripe_onboarded`
-- **Sharing**: `share_link.created/consumed/revoked`
+- **Sharing and demos**: `share_link.created/consumed/revoked/feedback`, `share_link.opened/started/reached/finished/stopped` (anonymous; before 2026-12-11 `consumed` counted opening the page, now it is a started voice lesson)
 - **Comms**: `notification.sent` (every outbound email)
 
 Useful properties for sum/avg: `amountCents`, `platformFeeCents` (payments),

@@ -863,6 +863,9 @@ dates, and use **Came from** to look at one source, such as Instagram.
 - **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
   accidental taps, so judge your page on the other sources.
 - **Not recorded** is visits from before Beau kept where people came from.
+- **Demos** shows how far people get in each lesson you share by link: how many opened it, started,
+  got as far as each question (or page), and finished. Each time one is opened counts once, your own
+  team's included.
 - What your ads cost is in the ad platform. Set up ads in **Settings ▸ Advertising**.
 
 To ask questions about the figures or get a chart, use **Usage insights** in the AI Assistant.
