@@ -77,5 +77,5 @@ Once arms have runs, **`compare_experiment_arms(experimentId)`** returns per-arm
 ## Current limitations
 - **Arm dimensions that take effect today:** prompt overrides and **reasoning effort** (minimal/low/medium/high) for the GPT-Live delegation model. Lessons run on GPT-Live only; there is no model, temperature, transcription or turn-detection dimension. (Voice is a per-bot setting, not an arm dimension.) Targeting: delivery mode, resource, org, and/or student.
 - `compare_experiment_arms` doesn't yet aggregate **quiz eventual-correct**, and `latencyMeasuredRatio` is a proxy (sessions with p50>0) until per-sample counts are captured.
-- The judge uses the platform OpenAI key (gpt-4o); `judge_lesson` costs a few cents per lesson — judge deliberately, not in bulk.
+- The judge uses the platform OpenAI key. Lessons on a **running** experiment are judged automatically after they end, and the recommendation is refreshed at most daily; use `judge_lesson` for other lessons (a few cents each), deliberately, not in bulk.
 - Bump `JUDGE_VERSION` in the API when the rubric changes so old/new judgements stay distinct (`get_lesson_quality` returns per-version).
