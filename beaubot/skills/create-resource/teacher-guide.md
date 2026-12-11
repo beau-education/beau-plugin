@@ -220,8 +220,9 @@ Anyone with that URL can open the lesson and start a voice conversation with the
 
 **What happens during a share-link session:**
 - The visitor sees a voice-driven lesson identical to what a student would see
-- The bot is told this is an anonymous demo — it won't ask for personal details
-- **Nothing is saved**: no transcript, no enrollment, no progress, no quiz scores
+- The tutor introduces itself and asks for a first name, to use in the lesson. It doesn't ask for any other personal details
+- **The lesson isn't saved**: no transcript, no enrollment, no progress, no quiz scores
+- At the end, a short survey asks how the lesson was. The answers are kept anonymously
 - The visitor's session ends when they close the tab; nothing carries over
 
 **Cost**: share-link sessions consume your organization's OpenAI quota. Your admin can configure a separate OpenAI API key for share traffic with its own spend cap (Admin → Settings → OpenAI → Share-link key).
