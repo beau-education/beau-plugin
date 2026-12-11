@@ -184,7 +184,9 @@ The **checks** button at the top of the editor (a checklist, with the number of 
 - a question is missing from the lesson, or never placed in it;
 - a question worth several marks doesn't say what earns each mark;
 - a question offers the same option twice;
-- a tap-the-words passage is too long to tap through on a phone.
+- a tap-the-words passage is too long to tap through on a phone;
+- the labels in a matching or ordering question are too long for a phone;
+- a conversation lesson asks for a recorded answer, when the tutor could just ask aloud.
 
 Click a finding to open its question. **To fix** are mistakes; **Worth a look** may be fine (a question that quotes an example sentence, say). The panel also shows how many questions there are, their types and the total marks.
 
@@ -834,20 +836,16 @@ The platform supports six question types: single choice, multiple choice, open a
 
 **Open Answer**: Student types their answer, evaluated by AI
 - Best for numerical answers, calculations, fractions, or short written responses
-- Supports input restrictions: Text, Integer, Decimal, Fraction, or **Voice**
+- Supports input restrictions: Text, Integer, Decimal, Fraction, Mixed number, or **Voice** (presentations and worksheets)
 - Numeric types (Integer, Decimal, Fraction) show an on-screen keypad instead of the native keyboard
 - Fraction input shows a visual numerator/denominator entry
 - Optional min/max range and allow-negative constraints for numeric types
 - **Exact match (spelling & dictation)**: turn on the **Exact match** switch under an Open Answer question to grade the answer *exactly* — capitalisation and punctuation count — with specific feedback ("Check your capital letters", "You forgot the full stop", "You got 2 letters wrong", "2 words are wrong"). This skips AI grading. Pair it with an **audio prompt** to make a spelling or dictation test: on the question's illustration, choose the **Audio** tab, type the word or sentence, pick a voice, and preview it (regenerate if a tricky word like "read" or "lead" sounds wrong). The student hears the clip with a play button and types what they hear — the text itself is never shown.
-- **Voice (spoken answers)**: set Input Type to **Voice** and the student answers by speaking. Their words are transcribed and graded against your Expected Answer and Evaluation Criteria, exactly like a typed open answer — so meaning is marked, not pronunciation.
+- **Voice (spoken answers)**: for **presentations** and **worksheets**. In a presentation the tutor talks and the student listens, so the student gets a **Record** button, and can listen back and re-record before submitting. Their words are transcribed and graded against your Expected Answer and Evaluation Criteria, exactly like a typed open answer, so meaning is marked, not pronunciation.
 
-  What the student sees depends on the resource's delivery mode:
+  **Conversation lessons don't have Voice questions.** The student is already talking with the tutor, so have the tutor ask: write the question into the lesson's text, with what a good answer includes and what to ask next. For a question on screen, use one the student types, taps or drags. See "Asking questions aloud" in the Resource Creation Guide.
 
-  | Mode | Student experience |
-  |------|--------------------|
-  | **Conversation** | No button — they just answer out loud, as they've been talking all lesson. The tutor stays quiet, then shows the words it heard with **Send answer** / **Say it again**. |
-  | **Presentation** | A **Record** button. They can listen back and re-record as often as they like before submitting. |
-  | **Worksheet** | No recorder — it prints as a "🗣️ Speak your answer aloud" prompt with ruled lines for you to mark by hand, and isn't auto-graded. |
+  In a **worksheet** a Voice question is good speaking practice. There is no recorder: it shows and prints as "🗣️ Speak your answer aloud" with ruled lines, and isn't marked automatically.
 
   **Speak-then-type exercises:** if you pair a voice question ("say this phrase") with a typed one ("now type it"), turn **off** the "Show the student what they said" switch on the voice question. Otherwise the transcription appears on screen and hands them the spelling. With it off the tutor is also told not to repeat or spell the phrase — and you still see the transcript in the lesson record.
 
@@ -856,12 +854,14 @@ The platform supports six question types: single choice, multiple choice, open a
 **Ordered List**: Student arranges items in the correct order using drag and drop
 - Best for sequencing steps, ordering events, ranking values, comparing numbers
 - Items are shuffled for the student; they drag them into the correct position
+- Keep each item very short: up to 32 characters, so it reads at a glance on a phone
 - Partial credit scoring: score based on how many items are in the correct position
 - Example: "Put these in order from smallest to largest: 3/5, 0.55, 62%, 1/2"
 
 **Matching**: Student matches items from two columns by dragging right-side items to align with left-side terms
 - Best for vocabulary pairing, definitions, cause-and-effect, categorization
 - Left column shows fixed terms; right column shows shuffled matches that students drag to reorder
+- Keep both sides very short: a few words, up to 24 characters each
 - Partial credit scoring: score based on how many pairs are correctly matched
 - Example: "Match each part of speech to its example: verb → jump, noun → book, adverb → quickly"
 

@@ -398,7 +398,7 @@ Per-`kind` `config` shapes:
 - `questionType` (required): `"single"`, `"multiple"`, `"freetext"`, `"ordered_list"`, `"matching"`, `"fill_in_blank"`, `"tap_words"` or `"written_method"`
 - `answers` (for single/multiple/ordered_list): Array of `{id, text, isCorrect}`. For matching: `{id, text, isCorrect, matchText}`
 - `expectedAnswer` (for freetext): Correct answer
-- `inputRestriction` (for freetext): `"text"`, `"integer"`, `"decimal"`, `"fraction"`, or `"voice"` (student speaks the answer — see the recipe below)
+- `inputRestriction` (for freetext): `"text"`, `"integer"`, `"decimal"`, `"fraction"`, `"mixed_number"`, or `"voice"` (a spoken answer: **presentations and worksheets, never conversation lessons**, see below)
 - `numericMin` (optional): Minimum allowed value for numeric inputs (integer, decimal, fraction)
 - `numericMax` (optional): Maximum allowed value for numeric inputs (integer, decimal, fraction)
 - `allowNegative` (optional): Whether negative values are accepted (default: true)
@@ -410,14 +410,26 @@ Per-`kind` `config` shapes:
 - `exactMatch` (freetext only): grade the answer EXACTLY against `expectedAnswer` (case + punctuation count) with deterministic feedback, instead of lenient AI grading. **This is the flag that turns a freetext quiz into a spelling/dictation quiz** — see the recipe below.
 - `image` (optional): Illustration image ID — see **Quiz Illustrations** below. The image must already be attached to the same resource.
 
-#### Recipe: a spoken-answer (voice) quiz
+#### Spoken answers: the tutor asks aloud (conversation lessons)
 
-A voice quiz = the student **says** their answer instead of typing it. The answer is transcribed and graded by the same AI grader used for typed freetext.
+**NEVER create an `inputRestriction: "voice"` quiz in a conversation lesson.** The student is already talking with the tutor, so a recording box interrupts the conversation and often makes them answer twice. `create_quiz` refuses it, and `check_lesson` reports any that are left (`recorded_answer`). Instead:
 
-**How they answer depends on the delivery mode**, because the microphone situation differs:
+- **To explain, predict, give a view or talk something through:** write the question into the lesson content for the tutor to ask. Give the question, what a good answer includes, what to ask if something is missing, and the picture or passage it needs (`::visual{#id}`).
+- **To check something on screen:** use a question the student types, taps or drags: `fill_in_blank`, `ordered_list`, `matching`, `single`, `tap_words`, or typed `freetext`.
+- **Say it, then write it:** have the student talk the answer through, then give **one** typed question. Never add a voice quiz before a typed quiz that asks the same thing.
+- Keep enough on-screen questions to mark, especially in an independent check: a spoken answer is in the transcript but isn't marked on its own.
+- Don't write "the voice question" or "answer aloud in the quiz" in the content: the tutor would look for a quiz that isn't there.
 
-- **Conversation** — the mic is already open and the student has been talking to the tutor all lesson, so there is **no button**. They just answer out loud. The words are shown back for them to confirm with **Send answer** / **Say it again**, and doing nothing sends it.
-- **Presentation** — the tutor narrates one-way and no mic is open, so the student gets a **Record** button. They can listen back and re-record as often as they like before submitting.
+```
+Then ask: "Very few living things ever became fossils. Why not?" Let the student answer in
+their own words. Listen for the idea that most things rot away or get eaten before mud or
+sand can bury them. If they're stuck, ask what usually happens to a dead animal that isn't
+buried.
+```
+
+#### Recipe: a recorded-answer (voice) quiz — presentations and worksheets
+
+In a **presentation** the tutor narrates one-way and no mic is open, so a recorded answer is the only way the student can speak: **use them here**, to get the student talking. They get a **Record** button, and can listen back and re-record as often as they like before submitting. The answer is transcribed and graded by the same AI grader used for typed freetext.
 
 ```json
 {
@@ -433,13 +445,12 @@ Rules:
 - `expectedAnswer` is **still required** — grading works exactly as it does for typed freetext.
 - Write `evaluationCriteria` **for speech**: accept fillers ("um", "like"), false starts and self-corrections, and never require exact wording. A transcript of a confident spoken answer rarely reads like written prose.
 - **Never set `exactMatch`** on a voice quiz. Transcription is not reliable enough for exact spelling comparison — for spelling, use the dictation recipe below (listen and *type*) instead.
-- Keep the expected answer to something sayable in under two minutes; presentation-mode recordings are capped at 120 seconds.
-- Works well in **both** Conversation and Presentation. Conversation suits answers that are part of a dialogue ("explain your reasoning"); Presentation suits ones worth rehearsing — reading aloud, language practice, a prepared definition.
+- Keep the expected answer to something sayable in under two minutes; recordings are capped at 120 seconds.
+- Suits answers worth rehearsing: reading aloud, language practice, a prepared definition.
 - In **Worksheet** mode there is no recorder at all: the question renders on screen and prints as a "🗣️ Speak your answer aloud" prompt with ruled lines, and is not auto-graded.
-- Both the teacher and the student can play the recording back from the lesson transcript, in either voice mode.
+- Both the teacher and the student can play the recording back from the lesson transcript.
 - `showTranscript` (default `true`) controls whether the student is shown the words we heard. **Set it to `false` for speak-then-type items** — a question that asks them to SAY a phrase, followed by one asking them to TYPE the same phrase. Printing the transcription answers the typing half for them. With it off the words stay hidden AND the tutor is instructed not to repeat, spell or hint at them; you still see the transcript in the lesson record.
-- **Unless hidden, the student always sees what was transcribed** — before sending in conversation mode, and after submitting in presentation mode. A misheard student can see that's what happened rather than being confused by feedback that doesn't fit their answer. The text is held on a reading-speed estimate from the student's **age**, so an accurate date of birth on the student profile matters here; with none we assume 10.
-- In conversation mode the tutor is told to **stay silent** while the student answers, and the model is prevented from replying until the answer is sent — so a long, hesitant answer won't get talked over.
+- **Unless hidden, the student always sees what was transcribed** after submitting. A misheard student can see that's what happened rather than being confused by feedback that doesn't fit their answer. The text is held on a reading-speed estimate from the student's **age**, so an accurate date of birth on the student profile matters here; with none we assume 10.
 
 **Voice vs dictation** — they are opposites, don't confuse them: a voice quiz is *student speaks, AI grades the meaning*; a dictation quiz is *student listens, types, graded exactly*.
 
@@ -676,7 +687,9 @@ Teachers and admins review lessons with comments, Google Docs style: a thread on
 - a placed question that doesn't exist, or a question that is never placed;
 - a question worth more than 1 mark whose criteria don't say what earns each mark;
 - the same option twice in a choice question;
-- a tap-the-words passage over 80 words (long to tap on a phone).
+- a tap-the-words passage over 80 words (long to tap on a phone);
+- a matching label over 24 characters, or an ordering item over 32 (too long for a phone);
+- a recorded-answer (voice) question in a conversation lesson: the tutor should ask it aloud instead.
 
 It also returns the question count, the mix of types, the total marks and the sign-off.
 
@@ -843,6 +856,8 @@ Students drag and drop items into the correct sequence. The answers array order 
 ```
 Note: `isCorrect` is ignored for ordered_list — the array order IS the correct answer. Minimum 2 items, maximum 10.
 
+**Keep each item very short: at most 32 characters**, so it reads at a glance on a phone. "The layers turn to rock", not "The layers are squashed and turn to rock over millions of years". Put any detail in the question or say it aloud.
+
 ### Matching
 Students match items from two columns. The left column shows fixed terms, the right column shows shuffled matches that students drag to align correctly.
 ```json
@@ -858,6 +873,8 @@ Students match items from two columns. The left column shows fixed terms, the ri
 }
 ```
 Note: `isCorrect` is ignored for matching — correct state is when each answer's `matchText` is aligned next to its `text`. Each answer needs both `text` (term) and `matchText` (match). Minimum 2 pairs, maximum 10.
+
+**Keep both sides very short: 1 to 4 words, at most 24 characters each.** The two columns sit side by side on a phone. "Charles Darwin → Wrote a famous book", not "Charles Darwin → Wrote the book On the Origin of Species". When matching sentences (to a sentence type or word class), write short ones: "Close the gate." Shortening must not make two matches both fit one term.
 
 ### Fill in the Blank
 Students fill in missing words within a sentence. Supports free text input or word bank (dropdown) mode.

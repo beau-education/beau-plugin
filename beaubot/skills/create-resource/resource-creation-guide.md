@@ -53,6 +53,7 @@ Resources can be delivered in three modes, which you select when creating the re
 - The student speaks to the bot and receives spoken responses
 - Requires microphone access
 - Write **instructions for the bot** (what to teach and how), referring to "the student" in the third person
+- **Spoken questions belong in the text, not in a quiz.** The student is already talking with the tutor, so never add a question with a recorded (Voice) answer. Have the tutor ask it; see [Asking questions aloud](#asking-questions-aloud-conversation-lessons)
 - Ideal for: Interactive lessons, Q&A, discussion-based learning, personalized tutoring
 
 **Presentation Mode** — *written for the bot to narrate*:
@@ -559,12 +560,14 @@ The student then hears the clip with a play button and types what they hear — 
 - Best for: Ordering events, ranking items, sequencing steps, comparing values
 - Example: "Put these in order from smallest to largest: 3/5, 0.55, 62%, 1/2"
 - Items are shuffled for the student; they must arrange them in the correct order
+- Keep each item very short: up to 32 characters, so it reads at a glance on a phone
 - Partial credit: score based on how many items are in the correct position
 
 **Matching**: Students match items from two columns by dragging right-side items to align with left-side terms
 - Best for: Vocabulary pairing, definitions, cause-and-effect, categorization
 - Example: "Match each part of speech to its example: verb → jump, noun → book, adverb → quickly"
 - Left column shows fixed terms; right column shows shuffled matches that students drag to reorder
+- Keep both sides very short: 1 to 4 words, up to 24 characters each. The two columns sit side by side on a phone
 - Partial credit: score based on how many pairs are correctly matched
 
 **Fill in the Blank**: Students fill in missing words within a sentence
@@ -615,7 +618,7 @@ The quiz appears as a directive in your content (e.g., `::quiz{#123}`). Don't ed
 | **Question Type** | "Single" for one answer, "Multiple" for selecting all correct answers, "Open answer" for typed responses, "Ordered list" for drag-and-drop sequencing, "Matching" for pairing items. |
 | **Answers** | List of options with correct answers marked. (Single/Multiple choice only) |
 | **Expected Answer** | The correct answer the AI evaluates against. (Open answer only) |
-| **Input Restriction** | What type of input is allowed: "Text" (any text), "Integer" (whole numbers), "Decimal" (numbers with decimals), "Fraction" (e.g. 1/3), "Mixed number" (e.g. 2 3/4), or "Voice" (the student speaks their answer). (Open answer only) |
+| **Input Restriction** | What type of input is allowed: "Text" (any text), "Integer" (whole numbers), "Decimal" (numbers with decimals), "Fraction" (e.g. 1/3), "Mixed number" (e.g. 2 3/4), or "Voice" (the student says their answer; presentations and worksheets, never conversation lessons). (Open answer only) |
 | **Min/Max Value** | Optional range constraints for numeric input types (Integer, Decimal, Fraction). For fractions, the range applies to the evaluated decimal value. (Open answer only) |
 | **Allow Negative** | Whether negative values are accepted. Default: yes. (Open answer with numeric input types only) |
 | **Evaluation Criteria** | Optional guidance for the AI on how strictly to evaluate answers. (Open answer only) |
@@ -635,7 +638,7 @@ When creating open answer questions, choose the appropriate input restriction:
 | **Decimal** | Calculations with decimals, measurements | "3.14", "98.6", "0.5" |
 | **Fraction** | Fraction answers, ratios, proportions | "1/3", "2/5", "-3/4" |
 | **Mixed number** | A whole number and a fraction: the fraction box with a whole-number box in front | "2 3/4", "1 1/2" |
-| **Voice** | Spoken answers — reading aloud, language practice, oral recall, explaining reasoning | The student *says* "because the Earth's axis is tilted" |
+| **Voice** | **Presentations and worksheets, never conversation lessons.** A spoken answer: reading aloud, language practice, a prepared definition | The student *says* "because the Earth's axis is tilted" |
 
 The input restriction affects:
 - What the student can type (numbers only for Integer/Decimal, fraction format for Fraction)
@@ -647,19 +650,45 @@ For numeric types (Integer, Decimal, Fraction), you can also set:
 - **Min/Max Value**: Constrain the acceptable range. For fractions, this applies to the evaluated decimal value (e.g. min=0, max=1 means 1/3 is valid but 5/3 is not)
 - **Allow Negative**: Toggle whether negative values are accepted (default: yes)
 
-#### Voice: spoken answers
+#### Asking questions aloud (conversation lessons)
 
-Choosing **Voice** turns the question into a spoken one. However the student answers, the result is the same: their words are transcribed and graded against your Expected Answer and Evaluation Criteria, exactly like a typed open answer.
+In a conversation lesson the student and the tutor are already talking. **Never use a Voice question there**: a box that records one answer interrupts the conversation, and the student often ends up answering the same thing twice. The editor doesn't offer Voice in a conversation lesson, and **Lesson checks** flags any that are left.
 
-What they actually see depends on the delivery mode, because the microphone situation is different in each:
+Instead, use each kind of question for what it does best:
 
-| Mode | What the student gets |
+| You want the student to… | Use |
+|---|---|
+| Explain, predict, give an opinion, talk something through | **Ask it aloud**: write the question into the lesson's text for the tutor |
+| Recall a key word or complete a rule | **Fill in the Blank** |
+| Put steps or events in order | **Ordered List** |
+| Link terms to their meanings | **Matching** |
+| Find words in a text | **Tap the Words** |
+| Write an answer as they would in a test | **Open answer** (Text), after talking it through |
+
+**To ask aloud, give the tutor four things:** the question, what a good answer includes, what to ask if something is missing, and the picture or passage the student needs in front of them.
+
+```
+Then ask: "A cat tore its ear on a fence. Later it had kittens. Will the kittens be
+born with torn ears? Why?" Let the student answer in their own words. Listen for "no",
+with a reason: the cat was not born with a torn ear, it happened during its life.
+If they only say "no", ask why.
+
+::visual{#4062}
+```
+
+- **Say it, then write it** works well for longer answers. Have the student talk the answer through with the tutor, then give **one** typed question. Don't add a second question just to capture what they said.
+- **Keep some on-screen questions.** A spoken answer is part of the conversation and the transcript, but it isn't marked on its own. Use on-screen questions for what you want marked, especially in an independent check.
+- **Don't write "in the quiz" or "the voice question"** about something the tutor asks aloud. The tutor would look for a question that isn't there.
+
+#### Voice: recorded answers (presentations and worksheets)
+
+In a **presentation** the tutor talks and the student listens, so a recorded answer is the student's only way to speak. They press **Record**, say their answer (up to 2 minutes), and can **listen back** and **record again** as often as they like. Nothing is sent until they submit. Their words are then transcribed and graded against your Expected Answer and Evaluation Criteria, exactly like a typed open answer. It suits answers worth rehearsing: reading a passage aloud, practising pronunciation, giving a prepared definition.
+
+| Mode | Voice questions |
 |------|----------------------|
-| **Conversation** | **No button.** The microphone is already open and they've been talking to the tutor all lesson, so they simply answer out loud. The words we heard appear on screen with **Send answer** and **Say it again** — and if they do nothing, it sends itself after a few seconds. The tutor stays quiet while they answer, so a long or hesitant answer won't be talked over. |
-| **Presentation** | The tutor narrates one-way and no microphone is open, so the student gets a **Record** button. They press record, say their answer (up to 2 minutes), and can **listen back** and **record again** as often as they like. Nothing is sent until they submit. |
-| **Worksheet** | No recorder at all — there's no tutor and worksheets are printable. The question shows and prints as "🗣️ Speak your answer aloud" with ruled lines, and isn't auto-graded; you mark it yourself. |
-
-**Which mode suits a voice question?** Both of the voice modes work well, for different things. Conversation suits answers that belong in a dialogue — "explain your reasoning", "what do you think happens next" — where pressing a button would interrupt the flow. Presentation suits answers worth rehearsing: reading a passage aloud, practising pronunciation, delivering a prepared definition, where being able to listen back and try again is the point.
+| **Presentation** | **Yes, encouraged.** It gets the student speaking: they have a **Record** button. |
+| **Conversation** | **No.** Have the tutor ask aloud (above). |
+| **Worksheet** | **Yes**, for speaking practice. There is no recorder: the question shows and prints as "🗣️ Speak your answer aloud" with ruled lines, and it isn't marked automatically. |
 
 Writing voice questions well:
 - **Write Evaluation Criteria for speech.** Spoken answers contain fillers ("um", "you know"), false starts and self-corrections. Say explicitly that these are fine and that exact wording isn't required.
@@ -667,7 +696,7 @@ Writing voice questions well:
 - **Keep it sayable.** If the expected answer takes more than a minute or two to say, split it into two questions.
 - **Both of you can listen back.** The recording is saved with the lesson transcript, so you can hear how the student actually said it — and so can they. That makes voice questions genuinely useful for pronunciation and fluency review even though the grade is based on meaning.
 - **"Show the student what they said" (on by default).** Turn this **off** for a speak-then-type exercise — where the student says a phrase and then has to type that same phrase. Leaving it on prints the phrase on screen and answers the typing question for them. With it off, the words stay hidden and the tutor is told not to say, spell or hint at them; the transcript is still in the lesson record for you.
-- **Unless you hide it, the student sees the transcription** — before sending in conversation mode, after submitting in presentation mode. A student who was misheard can tell that's what happened instead of being confused by feedback that doesn't match their answer. It's held on a reading-speed estimate from the student's age — a one-sentence answer sits on screen for about 15 seconds for a 10-year-old and around 30 for a 6-year-old, since they're reading while the tutor talks — so **fill in the student's date of birth** on their profile. Without it we assume age 10.
+- **Unless you hide it, the student sees the transcription** after submitting. A student who was misheard can tell that's what happened instead of being confused by feedback that doesn't match their answer. It's held on a reading-speed estimate from the student's age — a one-sentence answer sits on screen for about 15 seconds for a 10-year-old and around 30 for a 6-year-old, since they're reading while the tutor talks — so **fill in the student's date of birth** on their profile. Without it we assume age 10.
 
 ### Open Answer Evaluation
 
@@ -970,7 +999,9 @@ For each image or video:
 For each quiz:
 - [ ] Description tells bot when to use it
 - [ ] Question is clear and unambiguous
-- [ ] Question type matches the content (single, multiple, open answer, ordered list, or matching)
+- [ ] Question type matches the content (single, multiple, open answer, ordered list, matching, or fill in the blank)
+- [ ] **No recorded answers in a conversation lesson:** the tutor asks spoken questions aloud, from the lesson's text ([how](#asking-questions-aloud-conversation-lessons))
+- [ ] The same thing isn't asked twice: talked through once, then at most one question on screen
 
 For choice questions:
 - [ ] Correct answer(s) marked appropriately
@@ -978,7 +1009,7 @@ For choice questions:
 
 For open answer questions:
 - [ ] Expected answer captures the correct response
-- [ ] Input restriction matches the expected answer type (text/integer/decimal/fraction)
+- [ ] Input restriction matches the expected answer type (text/integer/decimal/fraction, or voice in a presentation or worksheet)
 - [ ] Min/Max values set if a numeric range is appropriate
 - [ ] Allow Negative set correctly for numeric types
 - [ ] Evaluation criteria added if flexibility is needed

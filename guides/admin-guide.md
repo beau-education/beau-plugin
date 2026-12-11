@@ -344,7 +344,7 @@ Before a course goes to families, a reviewer (an admin or teacher) can check eac
 
 ## Lesson checks and approval
 
-In the resource editor, **Lesson checks** finds common mistakes in a lesson's questions: a right answer that is always the longest or always option A, a hint that gives the answer away, quotes that aren't in the text, multi-mark questions without a mark scheme, the same option twice, and tap-the-words passages too long for a phone. A teacher or admin who has reviewed a lesson clicks **Approve this lesson**, which records who approved it and when. An edit afterwards shows the lesson as changed since approval. See the teacher guide for details.
+In the resource editor, **Lesson checks** finds common mistakes in a lesson's questions: a right answer that is always the longest or always option A, a hint that gives the answer away, quotes that aren't in the text, multi-mark questions without a mark scheme, the same option twice, tap-the-words passages or matching and ordering labels too long for a phone, and recorded answers in a conversation lesson (the tutor asks aloud instead). A teacher or admin who has reviewed a lesson clicks **Approve this lesson**, which records who approved it and when. An edit afterwards shows the lesson as changed since approval. See the teacher guide for details.
 
 ## User Management
 
