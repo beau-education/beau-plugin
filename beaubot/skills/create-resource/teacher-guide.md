@@ -749,7 +749,7 @@ Families ask you for help about your courses and lessons. **Support** in the men
 - **Mark solved** when it's done. If the family replies, it opens again.
 - **Asked by me** lists what you've asked your organisation's admins, with **Ask for help**.
 
-A worry about a child is never a support case: **raise a welfare concern** (see **Safeguarding**).
+Worried about a student? **Raise a welfare concern** from their lesson (see **Safeguarding**), or choose **Safeguarding concern** in **Ask for help**: it goes straight to your organisation's safeguarding lead. Families can choose it too; those go to the lead, not to you.
 
 ## Working with Bots
 

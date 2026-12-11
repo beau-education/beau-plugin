@@ -17,7 +17,7 @@ Welcome to the learning platform. This guide explains how to navigate your dashb
 You can book lessons for more than one child on the same account: on the booking page, choose **Someone new** under "Who are the lessons for?". Each child has their own lessons, progress, details and consent, but there's only one sign-in, and every email comes to you.
 
 - **Switching child**: once there's more than one, their name is at the top of the page (for example **Lily ▾**). Choose a child to see their courses, homework and progress. **My lessons** and your calendar feed show everyone's lessons together, each with the child's name.
-- **Each child's details**: **Account** has a tab for each child, by name, next to your own details: their date of birth, interests, goals and allergies or medical needs.
+- **Each child's details**: **Account** has a tab for each child, by name, next to your own details: their date of birth, interests and goals, plus allergies or medical needs if your organisation offers in-person lessons.
 - **Consent, once**: the consent form asks "These answers are for:" with every child still needing it ticked. Untick anyone you'd like to answer for separately. You can withdraw consent for one child at a time under **Account › Your details**.
 - **Recording answer, once**: the same for recording in-person lessons: one answer for the children you tick.
 - **Setup** lists your own details once, and an **About …** step for each child still missing theirs.
@@ -27,7 +27,7 @@ You can book lessons for more than one child on the same account: on the booking
 
 A **Setup** tile sits at the top of your home page. Each step has a **Go** button, and the tile tells you why the next one matters:
 
-1. **Complete student profile**: needed before the first lesson. The student's age, interests and goals help each lesson start at the right level. It also asks about **allergies and medical needs**: choose **None**, or give the details. Only the student's teachers and your organisation's admins see the answer; it is never shared with the AI tutor.
+1. **Complete student profile**: needed before the first lesson. The student's age, interests and goals help each lesson start at the right level. If your organisation offers in-person lessons, it also asks about **allergies and medical needs**: choose **None**, or give the details. Only the student's teachers and your organisation's admins see the answer; it is never shared with the AI tutor.
 2. **Verify your email**: needed before the first AI lesson. **Send the email again** is on that page if it hasn't arrived.
 3. **Give consent for AI lessons** (if your organisation asks for it): needed before the first AI lesson. You can see what you agreed to, or withdraw it, under **Account › Parent or guardian**.
 4. **Complete parent profile**: your name and postal address, for bookings and receipts (and, if your organisation records lessons, your answer on recording: Yes or No).
@@ -363,7 +363,7 @@ You can ask for help from your home page, from **Support** in the menu, or from 
 
 Say what it's about and what happened, then **Send**. Before you send, the form tells you who it goes to. You get their reply by email, and you can follow the conversation under **Support**: reply there, or mark it **solved** when it is. If your teacher can't help, they may pass your question to their organisation, or to the Beau team. You're told each time who has it.
 
-**Worried about a child's safety?** Don't use these forms. Contact your tutoring organisation's safeguarding lead, named in the form and on their homepage, or the emergency services if a child is in danger.
+**Worried about a child's safety?** In any of these forms, choose **Safeguarding concern** under **What's it about?**. It goes straight to your tutoring organisation's safeguarding lead, not to your teacher, and only the organisation's admins can read it. If someone is in immediate danger, call the emergency services.
 
 ### Other Support
 

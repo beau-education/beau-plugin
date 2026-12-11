@@ -109,6 +109,7 @@ Safeguarding is the same for every choice: your safeguarding lead, welfare alert
 
 Choose the person responsible for keeping children safe in your organisation, from your admins (they need to be an admin to open **Admin ▸ Safeguarding**). It's saved as soon as you choose. Your safeguarding lead:
 - is emailed straight away about anything **urgent**: a worrying comment in an AI lesson (the student's teacher is told too), or an urgent concern a teacher raises;
+- is emailed every **Safeguarding concern** sent from **Ask for help** (see **Support**);
 - is emailed about any concern in an AI lesson that has no teacher;
 - is named to parents in **Keeping your child safe** on your homepage and booking pages.
 
@@ -208,7 +209,7 @@ The right side of the Families tab shows a live preview that updates as you conf
 
 Signing up asks nothing more: a new student goes straight to their home page. What's needed is in the **Setup** tile there, each step saying why it matters:
 
-1. **Complete student profile**: the student's name, date of birth, hobbies and interests, learning goals, and allergies and medical needs (needed before the first lesson). Teachers and admins see the medical answer at the top of the student's page; it is never shared with the AI tutor
+1. **Complete student profile**: the student's name, date of birth, hobbies and interests, and learning goals (needed before the first lesson). It asks for allergies and medical needs only if your organization has an in-person course. Teachers and admins see the medical answer at the top of the student's page; it is never shared with the AI tutor
 2. **Verify your email** (required before AI lessons)
 3. **Give consent for AI lessons** (when consent is on; required before AI lessons): the parent/guardian fills in their name, checks the required boxes, answers any custom questions, and submits
 4. **Complete parent profile**: the parent's name and postal address
@@ -323,7 +324,7 @@ Your organization can sell in-person lessons a half term at a time, alongside AI
 
 **Scheduling**: a paid booking appears under **Calendar › To schedule** with the family's note and contact details. The teacher agrees times with the family, then clicks **Schedule**: they see their week, click the agreed times, and Beau creates every lesson of the half term, leaving out any week that clashes (for a single lesson instead). If the half term can't hold every lesson owed (for example, a booking made or entered in its last week), the rest carry on into your next half terms, skipping their days off and the holidays between them (or into the following weeks, if no later half term is set up); the preview says which lessons fall after the half term. The family is emailed every date. A lesson cancelled later puts the booking back under To schedule, to rearrange.
 
-**Setup reminders to families**: an account with Setup steps still to do (the student profile, allergies and medical needs, consent, the parent's details, the recording answer) is emailed what's missing and why it matters for the student's lessons, with a link to each. At most three emails: 2 days after signing up, a week later, then two weeks after that. They stop once Setup is done, and go only to accounts that have signed in.
+**Setup reminders to families**: an account with Setup steps still to do (the student profile, allergies and medical needs if you have an in-person course, consent, the parent's details, the recording answer) is emailed what's missing and why it matters for the student's lessons, with a link to each. At most three emails: 2 days after signing up, a week later, then two weeks after that. They stop once Setup is done, and go only to accounts that have signed in.
 
 **Families with more than one child**: a parent can book for another child on the same account ("Someone new" on the booking page). The child appears in **Families** with the parent's name and email; they have no sign-in of their own, and every email about them goes to the parent. A support case a parent opens about one of their children says so ("from Sarah, about Tom") and goes to that child's teacher.
 
@@ -887,7 +888,7 @@ Each case shows what the app saw when it was opened: the page, browser and recen
 
 **Contact us** is at the bottom of your homepage and course pages, for anyone with a question who isn't signed in. It works the same way: the message comes to you as a case, and your replies go to them by email.
 
-A worry about a child is never a support case. The forms send people to your **safeguarding lead**.
+**Safeguarding concern** is one of the choices in **Ask for help**, for families and teachers. It's emailed straight away to your **safeguarding lead** (to every admin if you haven't named one), never to the student's teacher, even when it was opened from one of their lessons. Your admins can read it under **To answer** and reply; it can't be passed to the Beau team. Follow your safeguarding procedure as well as replying.
 
 ## Common Administrative Tasks
 
