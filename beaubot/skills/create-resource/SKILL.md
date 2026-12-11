@@ -53,7 +53,7 @@ When this skill is invoked, follow these steps:
 4. **Source Media**: Find or create visuals for the resource. **Every resource should have images** — they are essential for engagement, not optional decoration.
    - **Do NOT generate images via Python/code** — this is too slow and produces poor results
    - **Use the `text` visual** (`create_visual` with `kind: "text"`) for vocabulary cards, sight words, labels and key terms, and the **`math` visual** for equations — these are instant, vector (crisp at any size), and teacher-editable. **`create_text_image` is deprecated — never use it.**
-   - **Use `generate_image`** only for custom educational illustrations / photoreal scenes — server-side AI generation; slower, so reserve it for when a real raster picture is genuinely needed
+   - **Use `generate_image`** for scenes: a place, a person, an animal, an event, a story. **Don't build a lesson from tables and word cards alone: it looks dry.** Aim for a generated cover (not a table or chart from the lesson) and 1 or 2 scenes in the lesson, and give the bot something to ask about each ("What do you notice?"). Where a table only describes things the student could look at, show the picture instead. Look at every picture before using it and redo any that is wrong (size, number of legs, the colour the text says); never use one for anything that must be exact
    - **Use `upload_image_from_url`** for existing public images (Wikimedia, educational sites)
    - **Use `create_image` (base64) only as a last resort** for user-provided local files
    - **Verify every image**: After generation/upload, view the image to confirm it matches intent
@@ -122,11 +122,11 @@ Use the `beaubot` MCP server tools:
 
 ### Choosing how to show something visual
 
-When a lesson needs a picture or diagram, pick the **most specific** option — in this order. Going higher up the list gives crisper, more responsive, more editable results, so don't drop to a raster image out of habit.
+When a lesson needs a picture or diagram, pick the **most specific** option. For a diagram or anything exact, go down this list in order: higher up is crisper and more editable. For a scene (a place, a person, an animal, a story), go straight to `generate_image`.
 
 1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
-2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image.**
-3. **A raster image (last resort).** Only when you truly need a *photograph* or a richly detailed picture that can't be vector-drawn: `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
+2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image for a diagram.**
+3. **A picture — `generate_image` (best for scenes and covers).** A photograph or a richly detailed illustration that makes the lesson inviting. Never for anything that must be exact. `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
 
 All of these embed the same way in the content — `![ID](/api/v1/images/ID/data)` for images and SVGs, `::visual{#ID}` for visual tools.
 
@@ -281,7 +281,7 @@ Per-`kind` `config` shapes:
 { "num": 3, "den": 4, "style": "bar", "showValue": true }
 // grid — rows of cells; optional header per row; optional highlighted cells
 { "cols": ["1", "2", "3"], "rows": [{ "header": "x2", "cells": [2, 4, 6] }], "highlight": [{ "row": 0, "col": 1 }] }
-// timeline
+// timeline — SHORT labels: up to 20 characters ("Darwin's voyage", not "Darwin sails round the world") and short dates, 3 to 6 events. The spacing is even, not to scale. Longer labels wrap onto more lines and are harder to read: put the detail in the lesson, not on the line.
 { "events": [{ "date": "1969", "label": "Moon landing" }, { "date": "1989", "label": "Web invented" }] }
 // math — KaTeX / LaTeX
 { "tex": "\\frac{1}{2} + \\frac{1}{3}" }
@@ -991,7 +991,7 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `number_line` | Labelled axis; fractions and mixed numbers ("2 3/4") drawn stacked; up to 4 auto-coloured highlights | Position, ordering, decimals, distance, comparing points |
 | `fraction` | Bar or circle split into parts (`showValue:false` for a name-the-fraction quiz) | Introducing or comparing fractions |
 | `grid` | Rows/cols table with optional highlighted cells | Multiplication grids, periodic tables, conjugation |
-| `timeline` | Horizontal time axis with events | History, story arcs, multi-step processes |
+| `timeline` | A line of 3 to 6 events with short labels (up to 20 characters); runs down the page on a phone | History, story arcs, multi-step processes |
 | `math` | KaTeX equation | Formal expressions, sums, fractions in formula form |
 | `text` | Styled **single** word/phrase (`**bold**` `*italic*` `_underline_` `[highlight]` `{color:text}`) — no newlines/multi-line | Vocabulary, key terms, one-word answers, labels |
 | `counters` | A scatter of one repeated emoji (count 1-99) | Counting, "how many?", early number sense |
@@ -1055,7 +1055,7 @@ Each of `personality / languagePolicy / referencePronunciations / content` maps 
 Instead, use these tools in order of preference:
 
 1. **`create_visual`** (MCP) — the first choice for almost everything drawable: the `text` visual for words/phrases/vocabulary/labels, the `math` visual for equations, and the many other kinds for diagrams (number line, fraction, geometry, chart, …). Instant, vector, teacher-editable. (`create_text_image` is **deprecated — do not use**; the `text` visual replaces it.)
-2. **`generate_image`** (MCP) — only for photoreal illustrations / scenes a vector can't express. Uses the org's OpenAI API key for server-side AI generation; slower, so reach for it last.
+2. **`generate_image`** (MCP) — for scenes and covers: places, people, animals, stories. Uses the org's OpenAI API key for server-side AI generation, about 20 seconds a picture.
 3. **`upload_image_from_url`** (MCP) — for publicly hosted images from Wikimedia, educational sites, etc.
 4. **`prepare_image_upload`** (MCP) + `curl` (HTTP, see next section) — for files you already have on disk. Much faster than `create_image` because no base64 round-trip through the LLM. Works in any MCP client (Claude Code CLI, Claude Cowork).
 5. **`create_image` (base64)** (MCP) — last resort only, for tiny inline blobs (≤ 1 KB). Avoid for larger files; the LLM has to type out the base64 string which can take many seconds per kilobyte.

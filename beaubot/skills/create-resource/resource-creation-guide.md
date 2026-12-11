@@ -277,7 +277,7 @@ Click the image button in the toolbar to open the media dialog. You have three w
 1. Enter a text prompt describing the image you want (e.g. "A simple diagram showing the water cycle, suitable for primary school students")
 2. Click **Generate** — the image is created using AI and inserted into your content
 3. This uses your organization's OpenAI API key
-4. Best for: custom illustrations, diagrams, educational scenes
+4. Best for: covers and scenes (a place, a person, an animal, a story). Check the picture before you use it, as details can be wrong. For a diagram or anything exact, use a **Visual**
 
 To render a **word, phrase, label or key term**, don't use an image — add a **Visual** and choose the
 **Word / text** kind (see *Visual Tools* below). It renders the same inline formatting (`_underline_`,
@@ -354,6 +354,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 - **Make questions specific** to what the image shows
 - **Provide helpful hints** that scaffold learning
 - **Test your lesson** to ensure the image discussion flows naturally
+- **Don't rely on tables and word cards alone** — a lesson made only of those looks dry. Give it an illustrated cover and a scene or two to talk about
 - **Don't skip images** — even if the topic seems abstract, a diagram, chart, or illustration almost always helps
 
 ## Working with Visual Tools
@@ -367,7 +368,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Number line** | A labelled axis; fractions and mixed numbers (2 3/4) are written stacked, as in the SATS; highlight up to 4 points (auto-coloured red, blue, green, pink) | Position, ordering, decimals, distance, comparing points |
 | **Fraction** | A bar or pie split into parts; turn off the value label to make a "name the fraction" quiz | Introducing or comparing fractions |
 | **Grid / table** | Rows and columns with optional highlighted cells | Multiplication grids, periodic tables, conjugation |
-| **Timeline** | Events on a horizontal time axis | History, story arcs, chronology |
+| **Timeline** | 3 to 6 events along a line. Keep each label short, up to about 20 characters: longer ones wrap and are harder to read | History, story arcs, chronology |
 | **Math equation** | A formatted equation rendered with KaTeX | Fractions, expressions, sums |
 | **Word / text** | A styled single word or phrase (bold, italic, underline, highlight, color) — one line, no line breaks | Vocabulary, key terms, labels |
 | **Counters** | A scatter of a repeated emoji | Counting, "how many?", early number sense |
