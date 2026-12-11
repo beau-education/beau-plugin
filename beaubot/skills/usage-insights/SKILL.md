@@ -103,7 +103,7 @@ The log records these event families (org-scoped). Names are stable:
 
 - **Learning**: `lesson.started`, `lesson.completed`, `feedback.submitted`, `contact_teacher.triggered`
 - **Authoring** (CRUD): `resource.created/updated/deleted`, `bot.*`, `course.*`, `image.*`, `quiz.created`, `course.resource_added`, `resource.snapshot_saved`, `resource.exported`, `ai_assistant.resource_authored`
-- **Website and ads**: `funnel.homepage_viewed/scrolled/stayed/programme_viewed/programme_started/book_clicked/booking_viewed/booking_reviewed/signup_started/email_verified` (anonymous), `ad.attribution`, `ad.conversion_sent`
+- **Website and ads**: `funnel.homepage_viewed/lesson_tried/scrolled/stayed/programme_viewed/programme_started/book_clicked/booking_viewed/booking_reviewed/signup_started/email_verified` (anonymous), `ad.attribution`, `ad.conversion_sent`
 - **Enrollment/commerce**: `enrollment.created/paused/resumed/completed`, `payment.initiated/completed/refunded`
 - **Identity/org**: `user.invited/invitation_accepted/login`, `consent.submitted/verified`, `org.settings_changed/stripe_onboarded`
 - **Sharing**: `share_link.created/consumed/revoked`
