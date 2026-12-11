@@ -574,34 +574,55 @@ Behind the scenes, each student's homework lives in a personal homework course, 
 
 ## Class Progress
 
-Navigate to **Teaching > Class progress** to see, in one place, every student in every course you teach — sorted so the students who need you come first. Administrators see every teacher's students, and can narrow the view to one teacher.
+Navigate to **Teaching > Class progress** to see your students in one place, **one row per student**, however many courses they're on. Administrators see every teacher's students.
+
+### Who it shows
+
+The page opens on **Needs you**. The buttons across the top say how many students are in each:
+
+| View | Who's in it |
+|------|-------------|
+| **Needs you** | A welfare or conduct flag, a missed or overdue lesson, lessons to schedule, nothing done for 14 days, or joined more than 3 days ago and not started |
+| **Active this week** | Did something in the last 7 days |
+| **Struggling** | Averaging under 60% over their last three scored lessons (at least two) |
+| **New** | Joined in the last 7 days |
+| **Everyone** | All your students |
+
+When nobody needs you, the page says so and shows who has been active this week.
+
+Search for a student by name, or narrow the page to a **programme**, a **course** or (administrators) a **teacher**. Choosing a course lists its whole class, with each student's progress in that course. Your filters are kept in the page's address, so you can bookmark a view.
 
 ### What each row shows
 
-- **Student** (click to open their page)
-- **Course**, and what's next: the next lesson, or for homework when it's due (or how many are overdue). Homework shows as **Homework · Assigned lessons**
-- **Lessons**: the same lesson dots as the student page, with how many are done
-- **Score**: their average across completed lessons, in the score colours
-- **Last active**: how long ago they last worked on the course
-- **State**: one of the states below
+- **Student** (click the name to open their page)
+- **Working on**: the course they last worked on and haven't finished, and the next lesson
+- **Progress**: lessons done in each of their programmes, and how many other courses they're on
+- **Lessons this week**: finished in the last 7 days
+- **Recent score**: their average over their last three scored lessons
+- **Last active**: how long ago they last did anything, in any course
+- **State**: one of the states below, or every reason they need you
+
+Click anywhere else on the row to see their **courses**, each with its lesson dots, score and state. The courses they haven't started are folded away.
 
 ### States
+
+A student's state looks at all their courses together: someone working through one block of a programme is **On track**, whatever blocks are still to come.
 
 | State | Meaning |
 |-------|---------|
 | **Needs attention** | The lesson grader raised a welfare or conduct flag that hasn't been acknowledged. Click **Welfare** or **Conduct** to open the lesson's transcript. |
-| **Overdue** | Homework past its due date and not done (the row shows how many) |
-| **Gone quiet** | The student has started, has lessons left, but hasn't done anything for 14 days |
-| **Not started** | Enrolled, but hasn't attempted a lesson yet |
-| **On track** | Working through the course |
-| **Completed** | Every lesson done, or the enrollment is marked completed |
-| **Paused** | You paused the enrollment |
+| **Overdue** | Homework past its due date and not done |
+| **Gone quiet** | They have started and have lessons left, but haven't done anything in any course for 14 days |
+| **Not started** | They haven't attempted a lesson yet |
+| **On track** | Working through their courses |
+| **Completed** | Every course finished |
+| **Paused** | Every course paused |
 
-The counts across the top are also filters — click **gone quiet** to see just those students, and click it again to go back. The page opens on everything still in play (completed and paused are hidden); **Show all** includes them. You can also filter by course.
+In-person students can also be **Missed a lesson** or **To schedule** (see *In-person students on Class progress*).
 
 ### Changing enrollments
 
-Tick one or more rows, then:
+Click a student's row and tick one or more of their courses, or choose a **course** and tick the students, then:
 - **Pause**: the student cannot continue the course until resumed
 - **Resume**: reactivate a paused enrollment
 - **Change teacher** (administrators): give the students another teacher on those courses. The new teacher sees their progress and transcripts and gets any alerts about them; nobody is emailed. In-person lessons stay with the teacher they were booked with. Changing a course's default teacher only affects students who join afterwards, so use this for the ones already on it.

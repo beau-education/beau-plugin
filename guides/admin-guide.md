@@ -651,7 +651,7 @@ The system supports 10 currencies: GBP (default), USD, EUR, CAD, AUD, JPY, CHF, 
 
 ### Programmes and subscriptions
 
-A **programme** is a year and subject, such as **Year 6 Maths**, made of courses in teaching order. Manage them under **Teaching › Programmes**:
+A **programme** is a year and subject, such as **Year 6 Maths**, made of courses in teaching order. Manage them under **Admin › Programmes**:
 
 1. **New programme**: its name, year (or a label such as "11+"), subject and a description for parents.
 2. **Courses**: add the programme's courses and put them in order. Each is a **block** (a topic, numbered in order), **practice** done alongside the blocks, or a **review** of an earlier year.
@@ -803,10 +803,10 @@ As an admin, you have full access to all teacher functions:
 - Monitor completion and scores
 
 ### Class progress
-- **Teaching > Class progress** shows every student in every course, sorted so that students who need attention (welfare or conduct flags, gone quiet, not started) come first
+- **Teaching > Class progress** has one row per student and opens on those who **need you** (a welfare or conduct flag, overdue work, gone quiet, or joined over 3 days ago and not started). Switch to **Active this week**, **Struggling**, **New** or **Everyone**, search by name, or narrow it to a programme or course. Click a row to see that student's courses
 - **In-person courses** are on it too, with a line like "In person: 3 of 6 given · 1 no-show" and the next lesson. Their state comes from the lessons themselves: **Missed a lesson** (a no-show at either of the last two), **To schedule** (paid lessons not on the calendar yet), **Gone quiet** (nothing given or booked for over two weeks in term time; half-term breaks and holidays don't count), **On track** and **Completed**. An open welfare concern from a lesson puts the student under **Needs attention**. If the course also has AI lessons, only an AI flag or homework past its due date changes the state: skipping optional AI lessons never makes a student who comes to their lessons "gone quiet".
 - As an admin you see every teacher's students; use the **Teacher** filter to see one teacher's class
-- Pause, resume or remove enrollments in bulk (removing keeps the student's lesson history; enrolling them again brings it back)
+- Pause, resume, change teacher or remove: open a student's row to choose their courses, or choose a course to select its students (removing keeps the student's lesson history; enrolling them again brings it back)
 
 ### Families (Students)
 - Invite new families (**Invite a family**; **Invite a student** in an organization that teaches adults)
