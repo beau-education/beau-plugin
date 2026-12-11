@@ -68,7 +68,7 @@ When a finding suggests a delivery change, turn it into a live A/B — **as data
 Always include a **control** arm; pre-register ONE primary metric; **never auto-launch** — confirm with the user. To stop: `set_experiment_status(done)`.
 
 ## Evaluate — compare the arms
-Once arms have runs, **`compare_experiment_arms(experimentId)`** returns per-arm metrics segmented **pooled / real / test**: n, first-audio latency p50/p95, interruption/nudge/turn averages, completion rate, cost, and the judge summary (avg `overall`, avg per-dimension scores, flag counts like `display_timing`/`confusion`).
+Once arms have runs, **`compare_experiment_arms(experimentId)`** returns per-arm metrics segmented **pooled / real / test**: n, first-audio latency p50/p95, interruption/nudge/turn averages, completion rate, cost, the student `survey` (thumbs up/down, how many answered or left it blank, and the problems ticked: read it on REAL, and don't take 0 thumbs-down for "no problems"), and the judge summary (avg `overall`, avg per-dimension scores, flag counts like `display_timing`/`confusion`).
 - Read the **responsiveness primary metric (first-audio latency) on POOLED** — it's population-independent, so teacher tests add power.
 - Read **learning-outcome guardrails (completion) on REAL only** — the test population is biased.
 - **Gate on n + a confidence flag**; report against the ONE pre-registered primary metric — don't fish across metrics with thin samples.
