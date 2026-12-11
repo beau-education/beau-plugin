@@ -75,7 +75,9 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   sign-up. Don't draw conclusions from a handful of visitors.
   Report **Audience Network (Meta)** apart from Facebook and Instagram: it is ads inside
   other apps and games, and many of its visits are accidental taps (short stays, no
-  scrolling). Leave it out when judging the page. `Not recorded` is visits from before
+  scrolling). It has its own rows in `sources` but is not in `totals`, `days` or `devices` unless
+  you ask for that source. Visits that look like the ad platform checking a new ad aren't counted
+  anywhere. `leftOut` says how many of each, so mention it when it is large. `Not recorded` is visits from before
   sources were kept. Campaign and ad can show as the ad platform's id numbers.
 - **Demos** — `demos` counts visits to lessons opened from a share link, without an account:
   opened, started, how many got as far as each question (or worksheet page), finished, and those

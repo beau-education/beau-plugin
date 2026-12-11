@@ -861,7 +861,10 @@ dates, and use **Came from** to look at one source, such as Instagram.
 
 - **A visitor is one browser**, counted under the ad or link that first brought them. Nobody is named.
 - **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
-  accidental taps, so judge your page on the other sources.
+  accidental taps, so they have their own row under **Where they came from** but aren't in the main
+  figures. To see them, choose it under **Came from**.
+- **Meta's checks of a new ad** can look like visitors: many arrive within seconds of the ad starting.
+  Beau leaves out the ones it can spot, and says how many at the top of the page.
 - **Not recorded** is visits from before Beau kept where people came from.
 - **Demos** shows how far people get in each lesson you share by link: how many opened it, started,
   got as far as each question (or page), and finished. Each time one is opened counts once, your own
