@@ -138,6 +138,7 @@ The homepage needs **Let families sign up themselves** on (Families tab), since 
 - **Questions parents ask** (optional): up to 12 questions and answers, shown as a list parents open one at a time.
 - **Keeping your child safe** (shown automatically when there's something to say): your safeguarding lead's name, that every teacher has a background check (when you've recorded one for each), and, if you have AI lessons, how they're kept safe. It links to Beau's **Safety** page (beau.bot/safety). The same panel appears on your booking pages.
 - **Find us**: your address (with an **Open in Google Maps** button), phone and email, taken from the General tab, so there's nothing to type twice. Switch it off if you'd rather not show your address, for example if you teach from home.
+- **Social media** (optional): links to your Facebook, Instagram, YouTube, TikTok, LinkedIn and X pages, shown as icons at the bottom of the page. Paste the link to your page; leave one empty to leave it out.
 
 Your logo, website and privacy policy (General tab) appear on the page too.
 
