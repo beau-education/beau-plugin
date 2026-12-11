@@ -71,6 +71,8 @@ Click on a course row to expand it and see details about each resource in that c
 
 **Join a course**, near the top of your home page, lists the courses you can join or book yourself, without waiting for a teacher to invite you. Once you've joined one, it moves to **Your courses**.
 
+If you're a parent who hasn't added your child yet, choosing a course asks who the lessons are for first. A course for a year and subject (e.g. Year 6 Maths) then starts for them straight away.
+
 For each available course, you can see:
 - Course name and description (click "Read more" for long descriptions)
 - Price (displayed with proper currency symbol like £, $, €) or "Free" badge

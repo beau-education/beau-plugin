@@ -329,7 +329,7 @@ Self-enrolled students appear on **Class progress** and on the course's **Enroll
 - View their progress in the course details
 - Contact them through the platform
 - Pause or remove their enrollment if needed
-- Change their assigned teacher to a different person
+- Change their assigned teacher to a different person (administrators: **Change teacher** on Class progress)
 
 #### Paid Courses
 
@@ -601,6 +601,7 @@ The counts across the top are also filters — click **gone quiet** to see just 
 Tick one or more rows, then:
 - **Pause**: the student cannot continue the course until resumed
 - **Resume**: reactivate a paused enrollment
+- **Change teacher** (administrators): give the students another teacher on those courses. The new teacher sees their progress and transcripts and gets any alerts about them; nobody is emailed. In-person lessons stay with the teacher they were booked with. Changing a course's default teacher only affects students who join afterwards, so use this for the ones already on it.
 - **Remove**: take the student off the course. It asks you to confirm. Their lesson history and transcripts are kept, and enrolling them in the course again brings it back.
 
 **Assign course** (top right) enrolls a student in a course or assigns a single resource. Test runs and the teacher-testing sandbox course never appear here.
