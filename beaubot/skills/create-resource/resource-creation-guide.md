@@ -360,7 +360,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 
 **Visual tools** are sharp, lightweight graphics you author directly into a lesson — number lines, fractions, grids, timelines, math equations, styled word cards, and counters. Unlike uploaded or AI images, they're drawn from a few values (no file, no API key) and render as crisp vector graphics at any size in the player and the editor.
 
-### The twenty-nine kinds
+### The thirty-four kinds
 
 | Kind | What it shows | Typical use |
 |------|---------------|-------------|
@@ -389,6 +389,11 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Probability tree** | Branching tree with probabilities | GCSE probability |
 | **Atom (Bohr)** | Nucleus + electron shells | Atomic structure (chemistry/physics) |
 | **pH scale** | Coloured 0–14 scale with a marker | Acids and alkalis |
+| **Circuit** | One to three series circuits in the standard symbols: cells, lamps, buzzers, motors, switches and gaps. Turn on **Show it working** to light the lamps and sound the buzzers, worked out from the circuit | Comparing brightness, naming symbols, finding the fault. Leave it not working to ask "what will happen?" |
+| **Science diagram** | A ready-drawn picture with its parts labelled: the circulatory system, heart, blood vessels, blood, flower, plant, insect or spider. Choose which parts to label, and which show **?** | Naming parts and saying what they do |
+| **Sorting key** | Yes/no questions that branch to the names of living things or materials (up to 8) | Classifying. Ask about things that can be seen |
+| **Light rays** | Light going to the eye, off an object, through cards, off a mirror, through a periscope, or making a shadow. Hide the light to ask first, or draw it wrong on purpose | How we see things, reflection, why shadows change size |
+| **Process or cycle** | 2 to 8 steps with arrows, in a line or a circle. A line runs across or down to fit the screen, or choose which | The water cycle, life cycles, food chains, planning an investigation |
 | **Syllable split** | A word split into syllables with arcs | Phonics — clapping/counting syllables |
 | **Onset & rime** | A word split into onset + rime | Phonics — rhyming, word families |
 | **Student writing area** | Blank ruled lines for a written answer (size: sentence / paragraph / multiple paragraphs) | Worksheets — space for the student to write; prints as a take-home |
@@ -413,7 +418,7 @@ A visual can also be a resource's **cover image** or a **quiz's illustration**:
 ### Visual tools vs. images
 
 - Use a **visual tool** when the content is structured data the platform can draw (a fraction, a number line, an equation, a labelled word, a count of objects). They stay crisp at any size and need no upload or API key.
-- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the twenty-nine kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
+- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the thirty-four kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
 
 ## Working with Videos
 

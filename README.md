@@ -78,7 +78,7 @@ Teacher-authored diagrams rendered as crisp SVG/HTML (stored as a media type, sh
 
 | Tool | Description |
 |------|-------------|
-| `create_visual` | Create a visual (number line, fraction, grid, chart, geometry, clock, … 24+ kinds) |
+| `create_visual` | Create a visual (number line, fraction, grid, chart, geometry, clock, … 34 kinds) |
 | `update_visual` | Update an existing visual's config (kind is immutable) |
 
 ### Quizzes

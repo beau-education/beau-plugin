@@ -124,7 +124,7 @@ Use the `beaubot` MCP server tools:
 
 When a lesson needs a picture or diagram, pick the **most specific** option — in this order. Going higher up the list gives crisper, more responsive, more editable results, so don't drop to a raster image out of habit.
 
-1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
+1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
 2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image.**
 3. **A raster image (last resort).** Only when you truly need a *photograph* or a richly detailed picture that can't be vector-drawn: `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
 
@@ -268,7 +268,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`, `"circuit"`, `"science_diagram"`, `"sorting_key"`, `"light_rays"`, `"process"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -361,6 +361,30 @@ Per-`kind` `config` shapes:
 // pie_chart — each slice's label and value WRITTEN ON IT (small slices outside), clockwise from 12 o'clock, sized by value.
 // show: value (default) | percent | fraction | angle | none (labels only: read the sizes for a question). Use it, not chart, for a pie chart.
 { "slices": [{ "label": "Guitar", "value": 120 }, { "label": "Piano", "value": 90 }, { "label": "Drums", "value": 150 }], "show": "angle", "title": "Favourite instrument" }
+// circuit — SERIES circuits in the standard symbols, one loop each, up to 3 side by side to compare. Components in order round
+// the loop, cells first (up to 4, then up to 6 more): cell | lamp | buzzer | motor | switch_open | switch_closed | gap.
+// A cell may have volts (default 1.5) or reversed: true (find the fault). label replaces a name ("?"). names:false hides names.
+// working:true shows lamps lit, buzzers sounding, motors turning, worked out from the circuit; leave it out to ask "what will happen?".
+// ALWAYS use it for a circuit: never create_svg or generate_image.
+{ "circuits": [{ "title": "A", "components": [{ "type": "cell" }, { "type": "lamp" }] }, { "title": "B", "components": [{ "type": "cell" }, { "type": "cell" }, { "type": "lamp" }] }], "working": true }
+// science_diagram — a ready-drawn, accurate picture with its parts labelled. picture and its part ids:
+//   circulation (to_lungs, heart_right, from_body, lungs, from_lungs, heart_left, to_body, body)
+//   heart (vena_cava, right_atrium, right_ventricle, aorta, pulmonary_artery, pulmonary_vein, left_atrium, left_ventricle)
+//   blood_vessels (artery, capillary, vein, artery_wall, capillary_wall, vein_wall, valve) · blood (red_cell, platelet, white_cell, plasma)
+//   flower (petal, anther, filament, sepal, stigma, style, ovary, ovule, stalk) · plant (leaf, roots, flower, stem)
+//   insect (antenna, leg, wing, head, thorax, abdomen) · spider (leg, spinnerets, front, abdomen)
+// show: names (default) | numbers | none. parts: label only these. ask: these show "?" for the student to name.
+{ "picture": "heart", "parts": ["aorta", "left_ventricle", "right_ventricle"], "ask": ["aorta"] }
+// sorting_key — a classification key of yes/no questions, top down, up to 8 endings; name "?" leaves one to work out.
+// Ask about things that can be seen ("Does it have six legs?"), never opinions ("Is it big?").
+{ "tree": { "question": "Does it have a backbone?", "yes": { "name": "Frog", "emoji": "🐸" }, "no": { "question": "Does it have legs?", "yes": { "name": "Beetle" }, "no": { "name": "Worm" } } } }
+// light_rays — scene: source (light straight to the eye) | object (how we see things) | cards (holes in cards; aligned:false moves one)
+// | mirror (angle 20-65 from the dashed line) | periscope | shadow (position 0.3-0.9 of the way to the screen; drawn to scale).
+// rays: show | hide (ask first) | wrong (source and object: light leaving the eye, to put right).
+{ "scene": "object", "source": "lamp", "object": "book", "rays": "hide" }
+// process — 2 to 8 steps with arrows. shape: line (default) | cycle (clockwise). direction (a line): auto (default, fits the screen) | across | down.
+// ask: steps (counted from 1) shown as "?". numbers:false for a food chain, whose arrows go from the eaten to the eater.
+{ "shape": "cycle", "title": "The water cycle", "steps": [{ "text": "Evaporation" }, { "text": "Condensation" }, { "text": "Rain or snow falls" }, { "text": "Water flows to the sea" }], "ask": [2] }
 ```
 
 **update_visual:**
@@ -988,6 +1012,11 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `probability_tree` | Branching tree with probabilities | GCSE probability |
 | `atom` | Bohr model: nucleus + electron shells | Atomic structure |
 | `ph_scale` | Coloured 0–14 scale with a marker | Acids and alkalis |
+| `circuit` | Series circuits in the standard symbols, one to three to compare; lamps, buzzers and motors shown working | Electricity: cells and brightness, switches, symbols, find the fault |
+| `science_diagram` | A ready-drawn picture with labelled parts: circulation, heart, blood vessels, blood, flower, plant, insect, spider | Naming parts and what they do |
+| `sorting_key` | Yes/no questions branching to names | Classifying living things, materials |
+| `light_rays` | Light travelling: to the eye, off an object, through cards, off a mirror, in a periscope, making a shadow | How we see, reflection, shadows |
+| `process` | Steps with arrows, in a line or a cycle | Water cycle, life cycles, food chains, planning a test |
 | `syllable_split` | Word split into syllables with arcs | Phonics — syllable counting |
 | `onset_rime` | Word split into onset + rime | Phonics — rhyming, word families |
 | `writing_area` | Blank ruled lines for a written answer (size: sentence/paragraph/multi_paragraph) | Worksheets — space for the student to write; print-first |
