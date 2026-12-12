@@ -59,7 +59,7 @@ Tie findings back to **config**: which `experimentArm` / model / voice / turn-de
 When a finding suggests a delivery change, turn it into a live A/B — **as data, no code deploy**. Suggest first; only create/launch on the user's explicit approval.
 
 1. **Propose** control vs variant: the hypothesis, the section/rule to change, the **one** primary metric, and the split.
-2. **`create_prompt_template`** — author the variant's prompt change. Prefer **`appendRules`** to *add* a rule (e.g. "When showing media, say the task in one sentence, then display it, then ask the student what to do"); use **`sections`** (`conversationFlow` / `toolGuidance` / `verbosity`) to fully replace a section. Safety and tool registration can't be overridden.
+2. **`create_prompt_template`** — author the variant's prompt change. Prefer **`appendRules`** to *add* a rule (e.g. "When showing media, say the task in one sentence, then display it, then ask the student what to do"); use **`sections`** (`conversationFlow` / `toolGuidance` / `verbosity`) to fully replace a section; or set **`version: "v2"`** for the coded v2 prompt (conversation lessons: one rule per idea, the backend owns the opening and gets the bot's instructions, a section per hand-off). Safety and tool registration can't be overridden.
 3. **`create_experiment`** (optionally `targetDeliveryMode` / `targetResource`) — starts in `draft`.
 4. **`add_experiment_arm`** at least twice: a **control** arm (no template, default config) and the **variant** arm (the template + any `turnDetection`/`temperature` changes), with `weight`s (e.g. 50/50).
 5. **`set_experiment_status(active)`** to launch. Runs are then assigned to arms — **sticky** for real students, **per-attempt** for tests — and stamped on each transcript.
