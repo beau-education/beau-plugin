@@ -25,15 +25,18 @@ You can book lessons for more than one child on the same account: on the booking
 
 ### Setup
 
-A **Setup** tile sits at the top of your home page. Each step has a **Go** button, and the tile tells you why the next one matters:
+Right after signing up, setup opens by itself and asks only what the first lesson needs. If you chose a course on the way in, it names it, and the course starts as soon as you add your child.
 
-1. **Complete student profile**: needed before the first lesson. The student's age, interests and goals help each lesson start at the right level. If your organisation offers in-person lessons, it also asks about **allergies and medical needs**: choose **None**, or give the details. Only the student's teachers and your organisation's admins see the answer; it is never shared with the AI tutor.
-2. **Verify your email**: needed before the first AI lesson. **Send the email again** is on that page if it hasn't arrived.
-3. **Give consent for AI lessons** (if your organisation asks for it): needed before the first AI lesson. You can see what you agreed to, or withdraw it, under **Account › Parent or guardian**.
-4. **Complete parent profile**: your name and postal address, for bookings and receipts (and, if your organisation records lessons, your answer on recording: Yes or No).
-5. **Add lessons to calendar** (with in-person lessons only).
+1. **Who's learning**: your child's name and date of birth (more than one child? add each of them).
+2. **Your name**, only if signing up didn't give it. Your address is optional.
+3. **Consent for AI lessons**, if your organisation asks for it. You can see what you agreed to, or withdraw it, under **Account › Parent or guardian**.
+4. With in-person lessons only: **allergies and medical needs** (choose **None**, or give the details; only the teachers and your organisation's admins see them, never the AI tutor), and your answer on **recording** lessons.
 
-Once every step is done, the tile says **All set!**. Its guides and help stay underneath.
+Then **You're all set**. **Tell us more** is optional: your child's interests, goals, school and a photo make the examples in lessons more personal. You can add them any time under **Account**.
+
+The last step is yours: **confirm your email** with the link we sent (needed before the first AI lesson). **Send again** is there if it hasn't arrived.
+
+If you close setup, the **Setup** tile on your home page picks up where you stopped. Once everything's done, it says **All set!**.
 
 If some steps are still to do a couple of days after you sign up, we email you what's missing and why it helps your lessons, with a link to each. There are at most three of these emails, and they stop as soon as Setup is done.
 

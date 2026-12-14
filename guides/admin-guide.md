@@ -207,13 +207,15 @@ The right side of the Families tab shows a live preview that updates as you conf
 
 ##### What Parents See
 
-Signing up asks nothing more: a new student goes straight to their home page. What's needed is in the **Setup** tile there, each step saying why it matters:
+Setup asks only what the first lesson needs, and in an organization that teaches children it opens by itself right after sign-up (naming the course the parent chose on your homepage, which starts as soon as they add their child):
 
-1. **Complete student profile**: the student's name, date of birth, hobbies and interests, and learning goals (needed before the first lesson). It asks for allergies and medical needs only if your organization has an in-person course. Teachers and admins see the medical answer at the top of the student's page; it is never shared with the AI tutor
-2. **Verify your email** (required before AI lessons)
-3. **Give consent for AI lessons** (when consent is on; required before AI lessons): the parent/guardian fills in their name, checks the required boxes, answers any custom questions, and submits
-4. **Complete parent profile**: the parent's name and postal address
-5. **Add lessons to calendar** (only with in-person lessons)
+1. **Who's learning**: each child's name and date of birth
+2. **The parent's name**, only if sign-up didn't give it (the address is optional)
+3. **Consent for AI lessons** (when consent is on): the parent fills in their name, checks the required boxes, answers any custom questions, and submits
+4. With an in-person course only: **allergies and medical needs** (teachers and admins see the answer at the top of the student's page; it is never shared with the AI tutor) and the answer on **recording**
+5. **Verify your email** (required before AI lessons)
+
+Interests, learning goals, school and a photo are optional, offered at the end as **Tell us more**. An adult student (an organization that teaches adults) has no parent steps: they go straight to their courses, and the first lesson asks for anything still missing. Anything left undone stays in the **Setup** tile on their home page, and reminder emails follow after 2, 9 and 23 days.
 
 The consent form displays your organization's logo and name, and includes a "Contact Us" section at the bottom showing your website, email, and phone number (if configured on the General tab).
 
