@@ -373,6 +373,8 @@ Say what it's about and what happened, then **Send**. Before you send, the form 
 
 If signing in to a lesson doesn't work, you'll see **We couldn't sign you in**, with the reason when there is one. Check your email address and password, then press **Sign in again**.
 
+**Changing your password**: on **Account**, under **Password**, press **Send me a link to change it** and use the link we email you (it works for an hour). Forgotten it and can't sign in? On the sign-in page, enter your email and choose **Forgot password?**. If you sign in with Google, there's no password here: change it in your Google account.
+
 **Can't sign in or sign up at all?** Use **Can't sign in or sign up?** under the buttons on your organisation's sign-in page. Give your name, the email you tried, and what happened, and your organisation will reply by email. If sign-in failed with an error, it's included for them.
 
 For anything else that isn't working, use **Ask for help** on the **Support** page.
