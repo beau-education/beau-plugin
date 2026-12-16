@@ -363,7 +363,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 
 **Visual tools** are sharp, lightweight graphics you author directly into a lesson — number lines, fractions, grids, timelines, math equations, styled word cards, and counters. Unlike uploaded or AI images, they're drawn from a few values (no file, no API key) and render as crisp vector graphics at any size in the player and the editor.
 
-### The forty-six kinds
+### The forty-seven kinds
 
 | Kind | What it shows | Typical use |
 |------|---------------|-------------|
@@ -409,6 +409,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **States of matter** | Solid, liquid and gas as particles in boxes, with melting, freezing, evaporating and condensing arrows | States of matter |
 | **Moon phases** | The Moon's phases as seen from the UK, named (or **?**) | Earth and space: the phases of the Moon |
 | **Forces** | Arrows on an object, their length its size, labelled (gravity, upthrust, 10 N); on the ground or in water | Balanced and unbalanced forces |
+| **Periodic table** | All 118 elements, the first 20 or the main groups, coloured by type, metal or state; elements ringed, hidden behind **?** or shown large as a key | Chemistry: groups, periods, metals and non-metals |
 | **Syllable split** | A word split into syllables with arcs | Phonics — clapping/counting syllables |
 | **Onset & rime** | A word split into onset + rime | Phonics — rhyming, word families |
 | **Student writing area** | Blank ruled lines for a written answer (size: sentence / paragraph / multiple paragraphs) | Worksheets — space for the student to write; prints as a take-home |
@@ -433,7 +434,7 @@ A visual can also be a resource's **cover image** or a **quiz's illustration**:
 ### Visual tools vs. images
 
 - Use a **visual tool** when the content is structured data the platform can draw (a fraction, a number line, an equation, a labelled word, a count of objects). They stay crisp at any size and need no upload or API key.
-- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the forty-six kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
+- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the forty-seven kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
 
 ## Working with Videos
 
