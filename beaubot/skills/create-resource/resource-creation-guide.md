@@ -383,11 +383,11 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Place value chart** | Digits in labelled place columns, with up to 3 decimal places after the point | Place value, reading large numbers, decimals |
 | **Written method** | A calculation set out on squared paper: column addition and subtraction, short and long multiplication, short and long division, with the carries, exchanges and remainders worked out for you | Show a method fully worked as an example, then the same method with the answer left in boxes, or just the numbers set out for the student to do |
 | **Chart (advanced)** | Any chart from a pasted Chart.js JSON spec | Richer data viz (line/pie/scatter…), for power users & AI |
-| **Function graph** | Plot y = f(x) on Cartesian axes | Graphing functions (KS3–A-level) |
+| **Function graph** | Plot y = f(x) on Cartesian axes, with points such as the roots marked | Graphing functions, roots, where lines cross (KS3–A-level) |
 | **Geometry** | A labelled shape: sides, right angles, angles labelled inside the corner, heights drawn dashed at right angles to a side, diagonals, rays from a point, and circles with a radius or diameter | Angles on a line and at a point, area of triangles and parallelograms, circles, Pythagoras |
 | **Bar model** | Bars split into labelled parts, all to one scale, with a brace for the whole and dashed parts for what is unknown | Part–whole and comparison problems, fractions of amounts, ratio |
 | **Pie chart** | Slices with their label and their value, percentage, fraction or angle written on them (or just the labels, for a question) | Reading and interpreting pie charts |
-| **Coordinate grid** | Plot points and lines on x/y axes | Coordinates, plotting |
+| **Coordinate grid** | Points, lines and shapes on squared paper; axes through (0, 0), along the bottom and left, or none | Coordinates, plotting, translation and reflection |
 | **Box plot** | Box-and-whisker on a number scale | GCSE statistics |
 | **Probability tree** | Branching tree with probabilities | GCSE probability |
 | **Atom (Bohr)** | Nucleus + electron shells | Atomic structure (chemistry/physics) |

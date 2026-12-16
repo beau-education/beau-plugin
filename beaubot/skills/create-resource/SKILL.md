@@ -310,8 +310,11 @@ Per-`kind` `config` shapes:
 // chart — a full Chart.js spec (the most flexible kind). type one of
 //   bar|line|pie|doughnut|radar|polarArea|scatter|bubble. Pure data only: no URLs, max 50KB.
 { "spec": { "type": "bar", "data": { "labels": ["Jan", "Feb"], "datasets": [{ "label": "Rain", "data": [42, 35] }] }, "options": {} } }
-// function_graph — plot y=f(x); explicit * (2*x); funcs sin cos tan sqrt abs exp ln log; consts pi e
+// function_graph — plot y=f(x), up to 6; explicit * (2*x); funcs sin cos tan sqrt abs exp ln log; consts pi e.
+// points: marked on the graph (roots, a turning point, where two lines cross), labelled with their coordinates
+// unless "label" is given; work them out exactly, they're drawn where you say. xLabel/yLabel: axis names.
 { "functions": ["x^2", "2*x+1"], "xMin": -5, "xMax": 5 }
+{ "functions": ["x^2-5*x+6"], "xMin": -1, "xMax": 6, "points": [{ "x": 2, "y": 0, "label": "A" }, { "x": 3, "y": 0, "label": "B" }], "xLabel": "x", "yLabel": "y" }
 // geometry — labelled polygon; coords auto-scale (give TRUE proportions); vertices indexed from 0; side i = vertex i → i+1.
 // rightAngles: vertex indices. angles: an arc with the label INSIDE the corner; from/to (vertex indices) pick the arms,
 // default its neighbours (a dent gets its reflex angle). heights: a dashed perpendicular from vertex `from` to side `side`,
@@ -325,8 +328,15 @@ Per-`kind` `config` shapes:
 { "vertices": [{ "x": 0, "y": 0, "label": "A" }, { "x": 7, "y": 0, "label": "B" }, { "x": 2, "y": 4, "label": "C" }], "angles": [{ "at": 0, "label": "63°" }, { "at": 2, "label": "x" }] }
 { "outline": false, "vertices": [{ "x": -5, "y": 0 }, { "x": 5, "y": 0 }, { "x": 0, "y": 0 }, { "x": -2, "y": 4.5 }], "segments": [{ "from": 0, "to": 1 }, { "from": 2, "to": 3 }], "angles": [{ "at": 2, "label": "x", "from": 1, "to": 3 }, { "at": 2, "label": "68°", "from": 3, "to": 0 }] }
 { "vertices": [], "circles": [{ "x": 0, "y": 0, "r": 5, "label": "O", "line": "diameter", "lineLabel": "22 cm" }] }
-// coordinate_grid — plot points/segments; xMin/xMax/yMin/yMax optional
+// coordinate_grid — squared grid, one unit the same both ways. xMin/xMax/yMin/yMax (default -5 to 5).
+// axes: origin (default: through (0, 0), four quadrants) | edges (along the bottom and left: first quadrant, a graph
+// from 0) | none (squared paper, no axes or numbers). step: gridline spacing. xLabel/yLabel: axis names.
+// points: dots, labelled with their coordinates unless "label" is given. segments: lines, "dashed": true for a
+// mirror line (named near its "to" end). shapes: polygons by their corners (up to 8) for translation, reflection
+// and rotation: label them A and B, dashed for the image to find.
 { "points": [{ "x": 2, "y": 3, "label": "A" }], "segments": [{ "from": [0, 0], "to": [2, 3] }] }
+{ "axes": "edges", "xMin": 0, "xMax": 10, "yMin": 0, "yMax": 8, "points": [{ "x": 3, "y": 5, "label": "A" }] }
+{ "xMin": -6, "xMax": 6, "yMin": -5, "yMax": 5, "shapes": [{ "points": [[-5, 1], [-2, 1], [-4, 4]], "label": "A" }], "segments": [{ "from": [0, -5], "to": [0, 5], "label": "mirror line", "dashed": true }] }
 // box_plot — five-number summary
 { "min": 2, "q1": 5, "median": 7, "q3": 10, "max": 14, "label": "Scores" }
 // probability_tree — recursive branches with probabilities
@@ -1021,11 +1031,11 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `phoneme_frame` | Sound buttons per grapheme | Phonics — segmenting words into sounds |
 | `place_value` | Digits in labelled place columns, up to 3 decimal places | Place value, reading large numbers, decimals |
 | `chart` | Any Chart.js chart from a JSON spec | Richer data viz (line/pie/scatter…) — the flexible power tool |
-| `function_graph` | Plot y = f(x) on Cartesian axes | Graphing functions (KS3–A-level) |
+| `function_graph` | Plot y = f(x) on Cartesian axes, with points marked | Graphing functions, roots, intersections (KS3–A-level) |
 | `geometry` | Labelled polygon: sides, right angles, angles labelled inside the corner, heights, diagonals, rays from a point, circles with a radius or diameter | Angle rules, area of triangles and parallelograms, circles, Pythagoras, trig |
 | `bar_model` | Bars of labelled parts to one scale, a brace for the whole, dashed unknowns | Part–whole and comparison problems, fractions of amounts, ratio |
 | `pie_chart` | Slices with their label and value, percentage, fraction or angle written on them | Reading and interpreting pie charts |
-| `coordinate_grid` | Points & lines on x/y axes | Coordinates, plotting |
+| `coordinate_grid` | Points, lines & shapes on a squared grid; axes through 0, at the edges, or none | Coordinates, plotting, translation & reflection |
 | `box_plot` | Box-and-whisker plot | GCSE statistics |
 | `probability_tree` | Branching tree with probabilities | GCSE probability |
 | `atom` | Bohr model: nucleus + electron shells | Atomic structure |
