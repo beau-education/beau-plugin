@@ -288,8 +288,12 @@ Per-`kind` `config` shapes:
 { "tex": "\\frac{1}{2} + \\frac{1}{3}" }
 // text — font: "beginner" | "comic" | "standard"; inline _u_ *i* **both** [hl] {red:color}. ONE word/phrase/label only — NO newlines or multi-line lists; a literal \n will NOT break the line (use separate text visuals or a grid for several lines)
 { "text": "cat", "color": "#333333", "font": "beginner" }
-// counters — a single emoji, count 1-99
+// counters — a single emoji, count 1-99. arrange: rows (default: rows of ten split into fives, easy to count;
+// perRow 1-12 makes an array, 3 rows of 4 for 3 × 4) | groups (ringed groups of groupSize, default 5: sharing and
+// grouping) | scattered (loose, for counting practice)
 { "emoji": "🍎", "count": 5 }
+{ "emoji": "🍪", "count": 12, "perRow": 4 }
+{ "emoji": "🍓", "count": 15, "arrange": "groups", "groupSize": 3 }
 // clock — 12-hour face; hours 0-23, minutes 0-59; showMinuteTicks optional (default true)
 { "hours": 3, "minutes": 15, "showMinuteTicks": true }
 // ten_frame — 0-20 counters in a 2x5 frame (two frames above 10); color optional
