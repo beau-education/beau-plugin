@@ -124,7 +124,7 @@ Use the `beaubot` MCP server tools:
 
 When a lesson needs a picture or diagram, pick the **most specific** option. For a diagram or anything exact, go down this list in order: higher up is crisper and more editable. For a scene (a place, a person, an animal, a story), go straight to `generate_image`.
 
-1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
+1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle, food web, states of matter (particles), moon phases, forces**, **reading scales (thermometer, jug, ruler, dial), protractor, part–whole model, fraction wall, Venn and Carroll diagrams, tally chart, pictogram**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
 2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image for a diagram.**
 3. **A picture — `generate_image` (best for scenes and covers).** A photograph or a richly detailed illustration that makes the lesson inviting. Never for anything that must be exact. `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
 
@@ -269,7 +269,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`, `"circuit"`, `"science_diagram"`, `"sorting_key"`, `"light_rays"`, `"process"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`, `"circuit"`, `"science_diagram"`, `"sorting_key"`, `"light_rays"`, `"process"`, `"scale"`, `"protractor"`, `"part_whole"`, `"fraction_wall"`, `"venn"`, `"carroll"`, `"tally"`, `"pictogram"`, `"food_web"`, `"states_of_matter"`, `"moon_phases"`, `"forces"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -400,6 +400,47 @@ Per-`kind` `config` shapes:
 // process — 2 to 8 steps with arrows. shape: line (default) | cycle (clockwise). direction (a line): auto (default, fits the screen) | across | down.
 // ask: steps (counted from 1) shown as "?". numbers:false for a food chain, whose arrows go from the eaten to the eater.
 { "shape": "cycle", "title": "The water cycle", "steps": [{ "text": "Evaporation" }, { "text": "Condensation" }, { "text": "Rain or snow falls" }, { "text": "Water flows to the sea" }], "ask": [2] }
+// scale — reading scales (KS2 SATs): thermometer | jug | ruler | weighing (dial kitchen scale). step = gap between
+// NUMBERED marks; divisions = small divisions between them (each worth step/divisions). value = the reading; ruler: the
+// object's right end, "from" its left end (start it off 0 so they subtract), "object" an emoji/word (default a pencil).
+// showValue writes the reading (default off: the student reads it). (max-min)/step must be whole.
+{ "instrument": "thermometer", "min": -20, "max": 40, "step": 10, "divisions": 5, "value": -6, "unit": "°C" }
+// protractor — an angle (0–180°) with a protractor over it, both scales: inner 0 on the right, outer 0 on the left. base: which
+// way the first arm points (default right), so the student must pick the scale that starts at 0 on that arm. label names the
+// angle; showReading writes its size (default off: the student measures). protractor: false = just the angle, to estimate/classify.
+{ "angle": 125, "base": "left", "label": "a" }
+{ "angle": 65, "protractor": false, "label": "b" }
+// part_whole — the part–whole model (Years 1–4): the whole above its 2–5 parts; "?" (or "") is an empty space to fill in.
+// layout "cherry" (default, circles joined by lines) or "bar" (a bar over equal boxes, not to scale: use bar_model for that).
+{ "whole": "10", "parts": ["6", "?"] }
+{ "whole": "?", "parts": ["20", "35", "45"], "layout": "bar" }
+// fraction_wall — equivalent fractions (Years 3–6): each row one whole in equal pieces labelled 1/den, top to bottom (≤ 12 rows,
+// each 1–12). shade the first count pieces of a row; line = a dashed upright line at that fraction of the width (0.6667 for 2/3)
+// to line rows up. labels "none" hides the 1/den labels. Without shade, every row is a pale colour (a plain wall).
+{ "rows": [1, 2, 3, 4, 5, 6, 8, 10, 12] }
+{ "rows": [1, 2, 4, 8], "shade": [{ "den": 2, "count": 1 }, { "den": 4, "count": 2 }, { "den": 8, "count": 4 }], "line": 0.5 }
+// venn — 2 or 3 overlapping circles in a rectangle, each set named outside its circle. An item's "in" lists the sets it
+// belongs to ([0, 1] = the overlap, [] = outside every circle); it is drawn exactly in that region. Up to 24 short items;
+// "?" in red for one to work out. box labels the rectangle (everything being sorted). Leave items out to sort into.
+{ "sets": ["multiples of 2", "multiples of 3"], "items": [{ "text": "6", "in": [0, 1] }, { "text": "4", "in": [0] }, { "text": "9", "in": [1] }, { "text": "5", "in": [] }], "box": "numbers 1 to 10" }
+// carroll — a Carroll diagram: columns are a property and its opposite ("even" / "not even"); rows (optional) a second
+// property, making a 2×2 grid. Each item has col 0|1 (and row 0|1). Leave items out, or use "?", for the child to sort.
+{ "columns": ["even", "not even"], "rows": ["more than 10", "not more than 10"], "items": [{ "text": "12", "col": 0, "row": 0 }, { "text": "7", "col": 1, "row": 1 }, { "text": "?", "col": 0, "row": 1 }] }
+// tally — a tally chart: marks in gates of five (four strokes, the fifth across). count 0–60 a row, up to 12 rows.
+// showTotals adds the frequency column (leave it off when the child is to count the marks). headers default ["", "Tally", "Frequency"].
+{ "rows": [{ "label": "Dog", "count": 8 }, { "label": "Cat", "count": 12 }, { "label": "Fish", "count": 3 }], "showTotals": true, "headers": ["Pet", "Tally", "Frequency"], "title": "Our pets" }
+// pictogram — one symbol (an emoji) stands for per; a value in between ends with PART of a symbol (quarters when per
+// divides by 4, halves when by 2: pick values the parts show exactly). A key "🍎 = 4 apples" is drawn below
+// (keyText is the noun; showKey: false hides it for a "what does one stand for?" question). Up to 10 rows.
+{ "rows": [{ "label": "Monday", "value": 12 }, { "label": "Tuesday", "value": 6 }, { "label": "Wednesday", "value": 9 }], "symbol": "🍎", "per": 4, "keyText": "apples", "title": "Apples picked" }
+// food_web — food chains as a web, laid out in levels (producers at the bottom); eats: [eaten, eater] index pairs, arrows point from food to eater (the energy's way); ask: indexes shown as "?"
+{ "organisms": [{ "name": "Grass", "emoji": "🌱" }, { "name": "Rabbit", "emoji": "🐇" }, { "name": "Fox", "emoji": "🦊" }], "eats": [[0, 1], [1, 2]], "title": "A food chain" }
+// states_of_matter — Year 4 particle diagrams (solid block, liquid jumbled at the bottom, gas spread out); changes: melting/freezing, evaporating/condensing arrows; ask: states shown as "?"
+{ "states": ["solid", "liquid", "gas"], "changes": true }
+// moon_phases — the Moon's phases as seen from the UK (waxing lit on the right), named, four to a row; phases: which/order (default all 8); ask: positions (0 = first) named "?"
+{ "phases": ["new", "waxing_crescent", "first_quarter", "waxing_gibbous", "full", "waning_gibbous", "last_quarter", "waning_crescent"], "ask": [4] }
+// forces — Year 5 force arrows on an object; each from the middle of its side, length = size 1–5 (default 3), label at the tip; object: emoji (default a box); surface: ground | water | none; equal sizes opposite = balanced
+{ "object": "🪂", "objectLabel": "Parachutist", "forces": [{ "direction": "down", "size": 4, "label": "gravity" }, { "direction": "up", "size": 4, "label": "air resistance" }] }
 ```
 
 **update_visual:**
@@ -1049,6 +1090,18 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `sorting_key` | Yes/no questions branching to names | Classifying living things, materials |
 | `light_rays` | Light travelling: to the eye, off an object, through cards, off a mirror, in a periscope, making a shadow | How we see, reflection, shadows |
 | `process` | Steps with arrows, in a line or a cycle | Water cycle, life cycles, food chains, planning a test |
+| `scale` | Reading scales: a thermometer, measuring jug, ruler or dial kitchen scale, with numbered marks and small divisions | Reading scales (KS2 SATs): what each small division is worth; a ruler not starting at 0 |
+| `protractor` | An angle with a protractor laid over it, both scales; or the angle alone | Measuring angles and reading the right scale; estimating and classifying angles |
+| `part_whole` | The cherry part–whole model (or a bar over equal boxes), with gaps to fill | Number bonds, addition and subtraction facts (Years 1–4) |
+| `fraction_wall` | A fraction wall, rows shaded, with a dashed line to compare | Equivalent fractions, comparing and ordering fractions |
+| `venn` | Two or three overlapping circles with items in the right regions | Sorting numbers, shapes, living things; multiples and factors |
+| `carroll` | A Carroll diagram (2×2, or two columns) with items in their cells | Sorting by two criteria and their opposites |
+| `tally` | A tally chart in gates of five, with or without the frequency column | Collecting data, counting tallies |
+| `pictogram` | A pictogram with a key; part symbols for values between | Reading pictograms, using a key (Years 2–4) |
+| `food_web` | Food chains drawn as a web in levels, arrows from food to eater | Living things and habitats: producers, consumers, predators and prey |
+| `states_of_matter` | Particle diagrams of solid, liquid and gas, with the changes of state | States of matter (Year 4): particles, melting, evaporating |
+| `moon_phases` | The Moon's eight phases as seen from the UK, named | Earth and space (Year 5): why the Moon seems to change shape |
+| `forces` | Force arrows on an object, sized, on the ground or in water | Forces (Year 5): gravity, air and water resistance, friction, upthrust, balanced and unbalanced |
 | `syllable_split` | Word split into syllables with arcs | Phonics — syllable counting |
 | `onset_rime` | Word split into onset + rime | Phonics — rhyming, word families |
 | `writing_area` | Blank ruled lines for a written answer (size: sentence/paragraph/multi_paragraph) | Worksheets — space for the student to write; print-first |
