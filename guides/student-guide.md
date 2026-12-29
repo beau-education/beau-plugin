@@ -25,14 +25,16 @@ You can book lessons for more than one child on the same account: on the booking
 
 ### Setup
 
-Right after signing up, setup opens by itself and asks only what the first lesson needs. If you chose a course on the way in, it names it, and the course starts as soon as you add your child.
+Right after signing up, setup opens by itself and asks only what the first lesson needs. Usually that's **one form**: the course (the one you chose on the way in, or pick another), your child's name and date of birth, your own name, and your consent to AI lessons. Then **Start [your child]'s first lesson** opens the lesson straight away. If your email isn't confirmed yet, we ask for that first, then carry on to the lesson. More than one child? Add the others afterwards from the student menu at the top of the page.
+
+If your organisation offers in-person lessons, or asks questions of its own, setup goes a step at a time instead:
 
 1. **Who's learning**: your child's name and date of birth (more than one child? add each of them).
 2. **Your name**, only if signing up didn't give it. Your address is optional.
 3. **Consent for AI lessons**, if your organisation asks for it. You can see what you agreed to, or withdraw it, under **Account › Parent or guardian**.
 4. With in-person lessons only: **allergies and medical needs** (choose **None**, or give the details; only the teachers and your organisation's admins see them, never the AI tutor), and your answer on **recording** lessons.
 
-Then **You're all set**. **Tell us more** is optional: your child's interests, goals, school and a photo make the examples in lessons more personal. You can add them any time under **Account**.
+Then **You're all set**, and the course you chose has started. **Tell us more** is optional: your child's interests, goals, school and a photo make the examples in lessons more personal. You can add them any time under **Account**.
 
 The last step is yours: **confirm your email** with the link we sent (needed before the first AI lesson). **Send again** is there if it hasn't arrived.
 

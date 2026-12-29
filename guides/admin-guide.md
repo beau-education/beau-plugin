@@ -185,7 +185,7 @@ When consent is enabled, a two-column layout appears with configuration on the l
 **Built-in fields** (always shown when consent is enabled):
 - Parent/Guardian Full Name (required)
 - "I consent to the student having AI tutoring lessons: spoken lessons with Beau, an AI tutor (not a person)" checkbox (required)
-- "I have read and agree to the Privacy Policy and the AI Privacy Policy" checkbox, linking each policy you have written under **Settings › Policies**. Shown, and required, when you have either policy
+- "I have read and agree to the Privacy Policy and the AI Privacy Policy" checkbox, linking each policy you have written under **Settings › Policies**. Shown, and required, when you have either policy. A new parent's one-form setup (see **What Parents See**) links the policies beside the consent box instead of asking for this second one, and the consent record says they were shown rather than accepted
 
 **Custom Questions**: Add up to 10 custom questions to gather additional information from parents. Each question has:
 
@@ -207,7 +207,11 @@ The right side of the Families tab shows a live preview that updates as you conf
 
 ##### What Parents See
 
-Setup asks only what the first lesson needs, and in an organization that teaches children it opens by itself right after sign-up (naming the course the parent chose on your homepage, which starts as soon as they add their child):
+Setup asks only what the first lesson needs, and in an organization that teaches children it opens by itself right after sign-up (naming the course the parent chose on your homepage, which starts as soon as they add their child).
+
+When a new parent has nothing else to answer, setup is **one form**: the course, their child's name and date of birth, their own name, and the consent box (when consent is on), with links to your privacy policies. Its button opens the child's first lesson; an unverified email is confirmed on the way.
+
+If you have an in-person course, record in-person lessons, or added custom questions to the consent form, parents get the step-by-step setup instead:
 
 1. **Who's learning**: each child's name and date of birth
 2. **The parent's name**, only if sign-up didn't give it (the address is optional)
