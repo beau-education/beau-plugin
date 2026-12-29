@@ -25,7 +25,7 @@ You can book lessons for more than one child on the same account: on the booking
 
 ### Setup
 
-Right after signing up, setup opens by itself and asks only what the first lesson needs. Usually that's **one form**: the course (the one you chose on the way in, or pick another), your child's name and date of birth, your own name, and your consent to AI lessons. Then **Start [your child]'s first lesson** opens the lesson straight away. If your email isn't confirmed yet, we ask for that first, then carry on to the lesson. More than one child? Add the others afterwards from the student menu at the top of the page.
+Right after signing up, setup opens by itself and asks only what the first lesson needs. Usually that's **one form**: the course (the one you chose on the way in, or pick another), your child's name and date of birth, your own name, and your consent to AI lessons. Then **Start [your child]'s first lesson** opens the lesson straight away. If your email isn't confirmed yet, we ask for that first, then carry on to the lesson. When that first lesson ends, we email you a link back to your child's dashboard, where you can see how it went and start the next one. More than one child? Add the others afterwards from the student menu at the top of the page.
 
 If your organisation offers in-person lessons, or asks questions of its own, setup goes a step at a time instead:
 

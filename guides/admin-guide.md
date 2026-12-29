@@ -209,7 +209,7 @@ The right side of the Families tab shows a live preview that updates as you conf
 
 Setup asks only what the first lesson needs, and in an organization that teaches children it opens by itself right after sign-up (naming the course the parent chose on your homepage, which starts as soon as they add their child).
 
-When a new parent has nothing else to answer, setup is **one form**: the course, their child's name and date of birth, their own name, and the consent box (when consent is on), with links to your privacy policies. Its button opens the child's first lesson; an unverified email is confirmed on the way.
+When a new parent has nothing else to answer, setup is **one form**: the course, their child's name and date of birth, their own name, and the consent box (when consent is on), with links to your privacy policies. Its button opens the child's first lesson; an unverified email is confirmed on the way. When that first lesson ends (or is left partway), the parent gets one email, once per child, with a link back to the dashboard.
 
 If you have an in-person course, record in-person lessons, or added custom questions to the consent form, parents get the step-by-step setup instead:
 
