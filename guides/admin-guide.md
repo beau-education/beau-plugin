@@ -863,7 +863,8 @@ for what the grader looks for and its limits.
 
 ## Web analytics
 
-**Admin ▸ Web analytics** (a marketer's home page) shows who visits your homepage and course pages: how many people came,
+**Web analytics** is the home page of anyone with the **Marketer** role. To see it yourself, add Marketer to your own roles
+under **Users**, then switch to **Marketer** at the top of your home page. It shows who visits your homepage and course pages: how many people came,
 where they came from, how much they read, and how many went on to sign up and subscribe. Choose the
 dates, and use **Came from** to look at one source, such as Instagram.
 
