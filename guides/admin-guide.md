@@ -380,9 +380,9 @@ However, you can manage consent manually from the student list:
 
 ### Creating Users
 
-1. Click **New User** or **Invite User**
-2. Enter the user's email address
-3. Select their role (admin, teacher, or student)
+1. Click **Invite staff**
+2. Enter their name and email address
+3. Select their role (teacher or marketer)
 4. The system sends an invitation email
 
 ### Invitation Status
@@ -397,7 +397,7 @@ You can resend invitations to users with Legacy status.
 ### Editing Users
 
 Click on any user to change what only an admin can:
-- Their **roles** (admin, teacher, student)
+- Their **roles** (admin, teacher, marketer, student)
 - Their **tags**
 - **Delete user** (after a confirmation): their sign-in is deleted, so they lose access straight away; their lessons, transcripts and other records are kept
 - For a teacher, **Background check and memberships**, shown to parents on your homepage and booking page:
@@ -418,11 +418,13 @@ When editing an existing user, admins can manage their roles using the **Roles**
 |------|--------|
 | **Student** | View enrolled courses, complete resources, track own progress |
 | **Teacher** | Create resources and courses, manage enrollments, invite students, monitor student progress |
+| **Marketer** | Web analytics only: visitors, sign-ups and subscriptions, as totals. No names, students, lessons, payments or settings |
 | **Admin** | All teacher capabilities plus user management, bot management, and tag management |
 
 **How role changes work:**
 
-- Select one or more roles from the dropdown (Admin, Teacher, Student)
+- **Users** lists staff. Someone with only the Student role is listed under **Families** (or Students) instead: to give them a staff role, open the menu on their row there and choose **Change roles**
+- Select one or more roles from the dropdown (Admin, Teacher, Marketer, Student). Someone with several gets a view for each on their home page, with a switch at the top
 - Click **Save Changes** to apply
 - For users who have accepted their invitation, role changes are synced to Auth0 immediately
 - For pending or legacy users, roles are stored locally and synced when they accept their invitation
@@ -861,7 +863,7 @@ for what the grader looks for and its limits.
 
 ## Web analytics
 
-**Admin ▸ Web analytics** shows who visits your homepage and course pages: how many people came,
+**Admin ▸ Web analytics** (a marketer's home page) shows who visits your homepage and course pages: how many people came,
 where they came from, how much they read, and how many went on to sign up and subscribe. Choose the
 dates, and use **Came from** to look at one source, such as Instagram.
 

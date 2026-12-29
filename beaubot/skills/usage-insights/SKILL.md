@@ -15,7 +15,8 @@ periodic, evidence-based summaries: student **engagement**, content **authoring*
 
 It is **read-only** and **org-scoped**: every tool only ever sees the caller's own
 organization. All tools require the **`read:analytics`** permission (admin-only) —
-teachers and students cannot use them.
+teachers and students cannot use them. The exception is `get_website_report`, which a **marketer**
+(`read:marketing`) can use too, and nothing else here.
 
 ## Instructions for Claude
 
@@ -26,7 +27,8 @@ the last 30 days).
 
 - If it returns a tool error mentioning authentication, tell the user: "The Beau
   MCP server is not connected — please check your MCP connection and authenticate."
-- If it returns a **403 / permission** error, tell the user: "Your account
+- If it returns a **403 / permission** error, try `get_website_report`: if that works, they are a marketer.
+  Carry on with **Website and ads** only. If it is refused too, tell the user: "Your account
   doesn't have the `read:analytics` permission. An org admin must grant it (it's
   admin-only)." Then stop.
 
