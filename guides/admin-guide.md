@@ -870,15 +870,28 @@ dates, and use **Came from** to look at one source, such as Instagram.
 
 - **A visitor is one browser**, counted under the ad or link that first brought them. Nobody is named.
 - **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
-  accidental taps, so they have their own row under **Where they came from** but aren't in the main
-  figures. To see them, choose it under **Came from**.
+  accidental taps, so they aren't in the figures, and the top of the page says how many there were. To see them, choose it under **Came from**.
 - **Meta's checks of a new ad** can look like visitors: many arrive within seconds of the ad starting.
   Beau leaves out the ones it can spot, and says how many at the top of the page.
 - **Not recorded** is visits from before Beau kept where people came from.
 - **Demos** shows how far people get in each lesson you share by link: how many opened it, started,
   got as far as each question (or page), and finished. Each time one is opened counts once, your own
   team's included.
+- **Campaigns** has one row for each campaign, whichever apps showed it, with every step from visitors to
+  subscribed. Open it to compare its ads. To see names rather than numbers, put your ad platform's name
+  tags in your ads' links (Meta's are `{{campaign.name}}` and `{{ad.name}}`).
+- **Test accounts are left out**: your staff, and accounts you make to test with a `+` address on your own
+  email or your own domain (such as `you+test@yourschool.org`). To leave out any other, open the family under **Families**,
+  choose **Edit** and turn on **Leave out of Web analytics**.
 - What your ads cost is in the ad platform. Set up ads in **Settings ▸ Advertising**.
+
+**Paying a marketer for subscribers** (organizations that sell subscriptions through Beau): in
+**Settings ▸ Advertising ▸ Pay for subscribers**, set the amount for each family and the first and last day it applies to.
+Your marketer then sees **Your subscribers** at the top of Web analytics: families who started, are pending, qualified or stopped,
+and what that has earned, month by month. A family counts once, when it is still subscribed two months after its
+first paid subscription started. A free month doesn't count towards the two, and a full refund before then means it doesn't
+qualify. The **Subscribed** figure lower down is different: it is only accounts created in the dates you chose. If you pay
+someone for subscribers, leave their own household out as above.
 
 To ask questions about the figures or get a chart, use **Usage insights** in the AI Assistant.
 

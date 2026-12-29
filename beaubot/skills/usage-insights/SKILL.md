@@ -50,7 +50,7 @@ Use the **curated report tools** for standard reports (one call each, pass
 | `get_engagement_report` | lessons started/completed, completion rate, active students, avg score, daily completions (test runs excluded) |
 | `get_content_report` | resources created (human vs AI), AI-authored, quizzes, visuals vs media, courses |
 | `get_commerce_report` | enrollments, payments, revenue (cents), platform fees, refunds |
-| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per ad (`sources`), per day, per device. Also `demos`: how far visits to each demo lesson got. Up to 92 days |
+| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per campaign with its ads (`campaigns`), per source and ad (`sources`), per day, per device. Also `demos`: how far visits to each demo lesson got. Up to 92 days |
 
 For **ad-hoc questions**, use `aggregate_events`:
 - `groupBy` ∈ `event | actorType | subjectType | day | week | month`
@@ -79,7 +79,9 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   other apps and games, and many of its visits are accidental taps (short stays, no
   scrolling). It has its own rows in `sources` but is not in `totals`, `days` or `devices` unless
   you ask for that source. Visits that look like the ad platform checking a new ad aren't counted
-  anywhere. `leftOut` says how many of each, so mention it when it is large. `Not recorded` is visits from before
+  anywhere. Accounts that are the organization's own (staff, their test sign-ups) aren't counted either.
+  `leftOut` says how many of each, so mention it when it is large. `subscribed` is accounts created in the window, not
+  what a marketer is paid on: that is **Your subscribers** on their Web analytics page. `Not recorded` is visits from before
   sources were kept. Campaign and ad can show as the ad platform's id numbers.
 - **Demos** — `demos` counts visits to lessons opened from a share link, without an account:
   opened, started, how many got as far as each question (or worksheet page), finished, and those
