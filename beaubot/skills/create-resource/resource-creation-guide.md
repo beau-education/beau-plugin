@@ -363,7 +363,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 
 **Visual tools** are sharp, lightweight graphics you author directly into a lesson — number lines, fractions, grids, timelines, math equations, styled word cards, and counters. Unlike uploaded or AI images, they're drawn from a few values (no file, no API key) and render as crisp vector graphics at any size in the player and the editor.
 
-### The forty-seven kinds
+### The forty-nine kinds
 
 | Kind | What it shows | Typical use |
 |------|---------------|-------------|
@@ -399,6 +399,8 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Process or cycle** | 2 to 8 steps with arrows, in a line or a circle. A line runs across or down to fit the screen, or choose which | The water cycle, life cycles, food chains, planning an investigation |
 | **Reading scales** | A thermometer, measuring jug, ruler or dial kitchen scale with numbered marks and small divisions; the reading hidden or shown. A ruler can measure from a start that isn't 0 | Reading scales: what each small division is worth |
 | **Protractor** | An angle with a protractor over it, both scales (or the angle alone). Point the first arm left or right so students must choose the scale that starts at 0 | Measuring angles; acute, obtuse and right angles |
+| **Cube Model** | A model built from cubes: a cuboid, or stacks of different heights. Lift its layers apart, write its sizes, or add flat views from the front, right and above. Put taller stacks at the back so every stack can be counted | Volume by counting cubes; layers; views of a model |
+| **3-D Shape** | A cube, cuboid, prism, pyramid, cylinder, cone or sphere, its net, or both. Write a cuboid's sizes, with a ? for one to find | Naming 3-D shapes; faces, edges and vertices; nets; volume of a cuboid |
 | **Part–whole model** | The cherry model (or a bar over equal boxes), with **?** or a blank for the missing number | Number bonds, addition and subtraction facts |
 | **Fraction wall** | Rows of halves, thirds, quarters… with pieces shaded and a dashed line to compare | Equivalent fractions, comparing fractions |
 | **Venn diagram** | Two or three overlapping circles with the items placed in their regions (or **?**) | Sorting numbers, shapes and living things |
@@ -434,7 +436,7 @@ A visual can also be a resource's **cover image** or a **quiz's illustration**:
 ### Visual tools vs. images
 
 - Use a **visual tool** when the content is structured data the platform can draw (a fraction, a number line, an equation, a labelled word, a count of objects). They stay crisp at any size and need no upload or API key.
-- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the forty-seven kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
+- Use an **image** (Upload / AI Image) for photos, rich illustrations, or anything outside the forty-nine kinds. For words, labels and key terms use the **Word / text** visual (vector, editable) rather than a raster image.
 
 ## Working with Videos
 

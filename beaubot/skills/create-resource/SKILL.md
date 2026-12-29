@@ -124,7 +124,7 @@ Use the `beaubot` MCP server tools:
 
 When a lesson needs a picture or diagram, pick the **most specific** option. For a diagram or anything exact, go down this list in order: higher up is crisper and more editable. For a scene (a place, a person, an animal, a story), go straight to `generate_image`.
 
-1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle, food web, states of matter (particles), moon phases, forces, periodic table**, **reading scales (thermometer, jug, ruler, dial), protractor, part–whole model, fraction wall, Venn and Carroll diagrams, tally chart, pictogram**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
+1. **A dedicated visual tool — `create_visual` (best).** If the concept maps to a built-in kind, use it: number line, fraction, grid, timeline, math (KaTeX), word/text, counters, clock, ten frame, bar chart, base-ten blocks, money, phoneme frame, place value (with decimals), written method, bar model, pie chart, **Chart.js chart**, function graph, geometry (heights, angles, circles), coordinate grid, box plot, probability tree, atom (Bohr), pH scale, **circuit, science diagram (heart, circulation, blood, flower, insect…), sorting key, light rays, process or cycle, food web, states of matter (particles), moon phases, forces, periodic table**, **reading scales (thermometer, jug, ruler, dial), protractor, cube model (volume by counting, layers, views), 3-D shape and its net, part–whole model, fraction wall, Venn and Carroll diagrams, tally chart, pictogram**, syllable split, onset/rime. These are purpose-built, teacher-editable, and render responsively. For arbitrary data charts the `chart` kind (Chart.js) covers bar/line/pie/scatter/etc.
 2. **A hand-drawn SVG — `create_svg` (good fallback).** If **no** visual kind fits but the thing can be expressed with shapes, lines and text — a labelled diagram, a custom illustration, a flowchart, a simple map, a process diagram — write an SVG. It stays sharp at any size and is lightweight. **Prefer this over a raster image for a diagram.**
 3. **A picture — `generate_image` (best for scenes and covers).** A photograph or a richly detailed illustration that makes the lesson inviting. Never for anything that must be exact. `generate_image` (AI) or `prepare_image_upload` / `create_image` (an existing file). Supported raster uploads: PNG and JPEG. (SVG uploads are supported too, but use `create_svg` rather than uploading SVG by hand.)
 
@@ -269,7 +269,7 @@ renders the same inline formatting (`_underline_`, `*italic*`, `**bold**`, `[hig
 
 **create_visual** (authored visual tool — renders as crisp SVG, no AI):
 - `resourceId` (required): Resource to attach the visual to
-- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`, `"circuit"`, `"science_diagram"`, `"sorting_key"`, `"light_rays"`, `"process"`, `"scale"`, `"protractor"`, `"part_whole"`, `"fraction_wall"`, `"venn"`, `"carroll"`, `"tally"`, `"pictogram"`, `"food_web"`, `"states_of_matter"`, `"moon_phases"`, `"forces"`, `"periodic_table"`
+- `kind` (required): One of `"number_line"`, `"fraction"`, `"grid"`, `"timeline"`, `"math"`, `"text"`, `"counters"`, `"clock"`, `"ten_frame"`, `"bar_chart"`, `"base_ten"`, `"money"`, `"phoneme_frame"`, `"place_value"`, `"chart"`, `"function_graph"`, `"geometry"`, `"coordinate_grid"`, `"box_plot"`, `"probability_tree"`, `"atom"`, `"ph_scale"`, `"syllable_split"`, `"onset_rime"`, `"writing_area"`, `"passage"`, `"written_method"`, `"bar_model"`, `"pie_chart"`, `"circuit"`, `"science_diagram"`, `"sorting_key"`, `"light_rays"`, `"process"`, `"scale"`, `"protractor"`, `"cubes"`, `"solid"`, `"part_whole"`, `"fraction_wall"`, `"venn"`, `"carroll"`, `"tally"`, `"pictogram"`, `"food_web"`, `"states_of_matter"`, `"moon_phases"`, `"forces"`, `"periodic_table"`
 - `config` (required): Kind-specific JSON object (shapes below). Add `"logo": true` to render the org logo above the visual.
 - `question`, `answer`, `hint` (optional): let the bot quiz the student on the visual, exactly like an image. **Do not set a description** — the bot is given one regenerated from the `config` every lesson, so it always matches what's drawn; and there is no `botVisible` (a vector/text visual is always legible).
 - Returns an image ID — **embed it in the content with `::visual{#id}`** (mirrors `::quiz{#id}`). A visual ID can also be passed as a `create_quiz` `image` or a `update_resource` `coverImage`.
@@ -410,6 +410,19 @@ Per-`kind` `config` shapes:
 // angle; showReading writes its size (default off: the student measures). protractor: false = just the angle, to estimate/classify.
 { "angle": 125, "base": "left", "label": "a" }
 { "angle": 65, "protractor": false, "label": "b" }
+// cubes — a model built from unit cubes, for volume by counting. EITHER size [long, wide, high] (a cuboid) OR heights: the height
+// of each stack, a row at a time from the BACK, each left to right (0 = a gap; at most 10 each way). Put taller stacks at the back
+// and on the left: one whose top is hidden is refused. unit "cm"/"m" adds "Each cube is 1 cm³"; showSize writes a cuboid's sizes;
+// layers lifts the layers apart. views: "front", "side" (from the right), "above", drawn flat; viewLabels "letters" = A, B, C to
+// match; model false = only the views. The total is never written; you are told it, and how many cubes are out of sight.
+{ "size": [4, 3, 2], "unit": "cm", "layers": true }
+{ "heights": [[3, 1, 1], [1, 0, 0]], "views": ["front", "side", "above"] }
+// solid — a 3-D shape, its net, or both (view "solid" default | "net" | "both"). shape: cube, cuboid, triangular_prism,
+// pentagonal_prism, hexagonal_prism, square_pyramid, triangular_pyramid, cylinder, cone, sphere (no net). Sizes only for a cuboid
+// (all three) or a cube (length only); ask writes "?" for one. showName writes its name (default off: the student names it).
+// Use it, never geometry, for a 3-D shape.
+{ "shape": "cuboid", "length": 5, "width": 3, "height": 4, "unit": "cm", "ask": "height" }
+{ "shape": "triangular_prism", "view": "net" }
 // part_whole — the part–whole model (Years 1–4): the whole above its 2–5 parts; "?" (or "") is an empty space to fill in.
 // layout "cherry" (default, circles joined by lines) or "bar" (a bar over equal boxes, not to scale: use bar_model for that).
 { "whole": "10", "parts": ["6", "?"] }
@@ -1094,6 +1107,8 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `process` | Steps with arrows, in a line or a cycle | Water cycle, life cycles, food chains, planning a test |
 | `scale` | Reading scales: a thermometer, measuring jug, ruler or dial kitchen scale, with numbered marks and small divisions | Reading scales (KS2 SATs): what each small division is worth; a ruler not starting at 0 |
 | `protractor` | An angle with a protractor laid over it, both scales; or the angle alone | Measuring angles and reading the right scale; estimating and classifying angles |
+| `cubes` | A model built from unit cubes: a cuboid or stacks, its layers lifted apart, or its flat views | Volume by counting cubes, then layer by layer; views from the front, right and above |
+| `solid` | A prism, pyramid, cylinder, cone, sphere, cube or cuboid, with sizes, its net, or both | Naming 3-D shapes, faces, edges and vertices; nets; volume of a cuboid |
 | `part_whole` | The cherry part–whole model (or a bar over equal boxes), with gaps to fill | Number bonds, addition and subtraction facts (Years 1–4) |
 | `fraction_wall` | A fraction wall, rows shaded, with a dashed line to compare | Equivalent fractions, comparing and ordering fractions |
 | `venn` | Two or three overlapping circles with items in the right regions | Sorting numbers, shapes, living things; multiples and factors |
