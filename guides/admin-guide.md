@@ -900,15 +900,24 @@ someone for subscribers, leave their own household out as above.
 ### Marketing insights
 
 Anyone with the **Marketer** role also has **Marketing insights** in the menu. Each morning after 6am Beau compares the last 7 days of visitors with the
-7 before, reads the competitors' pages your marketer has chosen to watch, and suggests what to do next. **Work on this** takes a suggestion to the AI
-Assistant. Nothing is published or sent for you.
+7 before, reads the competitors' pages your marketer has chosen to watch, looks for news worth tying in with, and suggests what to do next. Nothing is
+published or sent for you.
+
+**Your plan.** Say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts and ads
+you want to make a week. Ideas come each week to fit it, and stop when there are enough waiting. **Get ideas** looks for more now.
+
+**Suggestions.** Start the guide, post or ad from a suggestion, or choose **Work on it with AI**. **Add your own** for ideas you have yourself.
+The AI Assistant saves what it recommends here too.
+
+**Ads and posts.** Make ads and posts for Facebook, Instagram and LinkedIn: write the words, have a picture drawn or use your own, and
+**download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself.
 
 **Your blog.** Under **Blog**, a marketer writes guides that answer what families search for, or asks the AI Assistant for a
 draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at
 beau.bot/your-address/blog, linked from the bottom of your homepage. Later changes stay in the draft until someone publishes
 again. **What went out** keeps every version, and **Take down** removes a guide from the public at once.
 
-- The checks run only while someone has the Marketer role, and use your own OpenAI key (**Settings ▸ AI**).
+- The checks and ideas run only while someone has the Marketer role, and use your own OpenAI key (**Settings ▸ AI**). Set a number in your plan to **None** to stop those ideas.
 - Visitors are counted on your public homepage, so turn it on first (**Settings ▸ Homepage**).
 
 To ask questions about the figures or get a chart, use **Usage insights** in the **AI Assistant**, under Overview in the menu.
