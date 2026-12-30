@@ -50,7 +50,7 @@ Use the **curated report tools** for standard reports (one call each, pass
 | `get_engagement_report` | lessons started/completed, completion rate, active students, avg score, daily completions (test runs excluded) |
 | `get_content_report` | resources created (human vs AI), AI-authored, quizzes, visuals vs media, courses |
 | `get_commerce_report` | enrollments, payments, revenue (cents), platform fees, refunds |
-| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per campaign with its ads (`campaigns`), per source and ad (`sources`), per day, per device. Also `demos`: how far visits to each demo lesson got. Up to 92 days |
+| `get_website_report` | visitors to the public pages through to accounts, first lessons and subscriptions: totals, per campaign with its ads (`campaigns`), per source and ad (`sources`), per day, per device. Also `demos`: how far visits to each demo lesson got. And `posts`: who reads each blog guide (source, country, device), how much of it, and how many went on to the site; someone who only reads a guide is not in the visitor totals. Up to 92 days |
 
 For **ad-hoc questions**, use `aggregate_events`:
 - `groupBy` ∈ `event | actorType | subjectType | day | week | month`

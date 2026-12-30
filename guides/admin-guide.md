@@ -879,6 +879,8 @@ dates, and use **Came from** to look at one source, such as Instagram.
 - **Demos** shows how far people get in each lesson you share by link: how many opened it, started,
   got as far as each question (or page), and finished. Each time one is opened counts once, your own
   team's included.
+- **Blog guides** shows how many people read each guide on the blog, where they came from, how much they read, and how many
+  went on to the site or reached sign-up. Someone who only reads a guide isn't in the visitor figures.
 - **Campaigns** has one row for each campaign, whichever apps showed it, with every step from visitors to
   subscribed. Open it to compare its ads. To see names rather than numbers, put your ad platform's name
   tags in your ads' links (Meta's are `{{campaign.name}}` and `{{ad.name}}`).
