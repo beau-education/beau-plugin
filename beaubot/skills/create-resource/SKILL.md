@@ -310,6 +310,8 @@ Per-`kind` `config` shapes:
 // decimals 0-3 pads (2.5 with 2 → 2.50); columns optional, for the whole-number places (derived if omitted).
 // highlight picks out one or more columns in yellow: M, HTh, TTh, Th, H, T, O, then t, h, th (capitals matter:
 // T is tens, t is tenths); only places the chart shows.
+// Commas are drawn from 10,000 up. separator: "comma" also shows one from 1,000, "none" hides them,
+// "point" writes 352.816 with a decimal comma, for countries that do.
 // Use it, never a grid, for a decimal place value chart.
 { "value": 352816, "highlight": ["TTh"] }
 { "value": 2.735 }
