@@ -868,6 +868,8 @@ under **Users**, then switch to **Marketer** at the top of your home page. It sh
 where they came from, how much they read, and how many went on to sign up and subscribe. Choose the
 dates, and use **Came from** to look at one source, such as Instagram.
 
+- **Who visits** groups them by country, device, browser or app, and screen size, with how far each group gets. Country,
+  browser and screen size are recorded from the end of December 2026.
 - **A visitor is one browser**, counted under the ad or link that first brought them. Nobody is named.
 - **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
   accidental taps, so they aren't in the figures, and the top of the page says how many there were. To see them, choose it under **Came from**.
