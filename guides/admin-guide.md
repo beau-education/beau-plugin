@@ -903,6 +903,11 @@ Anyone with the **Marketer** role also has **Marketing insights** in the menu. E
 7 before, reads the competitors' pages your marketer has chosen to watch, and suggests what to do next. **Work on this** takes a suggestion to the AI
 Assistant. Nothing is published or sent for you.
 
+**Your blog.** Under **Blog**, a marketer writes guides that answer what families search for, or asks the AI Assistant for a
+draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at
+beau.bot/your-address/blog, linked from the bottom of your homepage. Later changes stay in the draft until someone publishes
+again. **What went out** keeps every version, and **Take down** removes a guide from the public at once.
+
 - The checks run only while someone has the Marketer role, and use your own OpenAI key (**Settings ▸ AI**).
 - Visitors are counted on your public homepage, so turn it on first (**Settings ▸ Homepage**).
 
