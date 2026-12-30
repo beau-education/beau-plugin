@@ -308,7 +308,10 @@ Per-`kind` `config` shapes:
 { "graphemes": ["sh", "i", "p"] }
 // place_value — digits in place columns; up to 3 decimal places (t, h, th columns after the point);
 // decimals 0-3 pads (2.5 with 2 → 2.50); columns optional, for the whole-number places (derived if omitted).
+// highlight picks out one or more columns in yellow: M, HTh, TTh, Th, H, T, O, then t, h, th (capitals matter:
+// T is tens, t is tenths); only places the chart shows.
 // Use it, never a grid, for a decimal place value chart.
+{ "value": 352816, "highlight": ["TTh"] }
 { "value": 2.735 }
 { "value": 3406, "columns": ["Th", "H", "T", "O"] }
 // chart — a full Chart.js spec (the most flexible kind). type one of
@@ -1089,7 +1092,7 @@ Prefer a visual tool over an AI or word image whenever the content is structured
 | `base_ten` | Hundreds/tens/ones Dienes blocks | Place value, partitioning |
 | `money` | Coins/notes (minor units) to count (`showTotal:false` for an adding-up quiz) | Counting money, change |
 | `phoneme_frame` | Sound buttons per grapheme | Phonics — segmenting words into sounds |
-| `place_value` | Digits in labelled place columns, up to 3 decimal places | Place value, reading large numbers, decimals |
+| `place_value` | Digits in labelled place columns, up to 3 decimal places, with any columns highlighted | Place value, reading large numbers, decimals |
 | `chart` | Any Chart.js chart from a JSON spec | Richer data viz (line/pie/scatter…) — the flexible power tool |
 | `function_graph` | Plot y = f(x) on Cartesian axes, with points marked | Graphing functions, roots, intersections (KS3–A-level) |
 | `geometry` | Labelled polygon: sides, right angles, angles labelled inside the corner, heights, diagonals, rays from a point, circles with a radius or diameter | Angle rules, area of triangles and parallelograms, circles, Pythagoras, trig |

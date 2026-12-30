@@ -380,7 +380,7 @@ Even with Bot Vision enabled, you should still provide a good description, quest
 | **Base ten blocks** | Hundreds/tens/ones Dienes blocks | Place value, partitioning |
 | **Money** | Coins and notes to count; hide the total for an adding-up quiz | Counting money, change, money problems |
 | **Phoneme frame** | Sound buttons under each grapheme | Phonics — segmenting words into sounds |
-| **Place value chart** | Digits in labelled place columns, with up to 3 decimal places after the point | Place value, reading large numbers, decimals |
+| **Place value chart** | Digits in labelled place columns, with up to 3 decimal places after the point; you can highlight one or more columns | Place value, reading large numbers, decimals |
 | **Written method** | A calculation set out on squared paper: column addition and subtraction, short and long multiplication, short and long division, with the carries, exchanges and remainders worked out for you | Show a method fully worked as an example, then the same method with the answer left in boxes, or just the numbers set out for the student to do |
 | **Chart (advanced)** | Any chart from a pasted Chart.js JSON spec | Richer data viz (line/pie/scatter…), for power users & AI |
 | **Function graph** | Plot y = f(x) on Cartesian axes, with points such as the roots marked | Graphing functions, roots, where lines cross (KS3–A-level) |
