@@ -912,6 +912,11 @@ The AI Assistant saves what it recommends here too.
 **Ads and posts.** Make ads and posts for Facebook, Instagram and LinkedIn: write the words, have a picture drawn or use your own, and
 **download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself.
 
+**Reels.** Choose **New reel**, a spoken lesson from a course families can sign up for, and one of three made-up children. In about six minutes you have a short video of the child
+working something out with your tutor, with a cover and a caption. **Watch it all with the sound on**, ask for **Another take** if you like, then **download** the three
+together and post them yourself. The child isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI
+account and some of the day's made audio, and you can make up to 10 a day. **Allow share links** must be on. Reels are for organizations that teach children.
+
 **Your blog.** Under **Blog**, a marketer writes guides that answer what families search for, or asks the AI Assistant for a
 draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at
 beau.bot/your-address/blog, linked from the bottom of your homepage. Later changes stay in the draft until someone publishes
