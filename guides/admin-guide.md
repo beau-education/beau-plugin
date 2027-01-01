@@ -903,21 +903,24 @@ Anyone with the **Marketer** role also has **Marketing insights** in the menu. E
 7 before, reads the competitors' pages your marketer has chosen to watch, looks for news worth tying in with, and suggests what to do next. Nothing is
 published or sent for you.
 
-**Your plan.** Say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts and ads
+The page has three tabs: **This week** (your goal, this morning's numbers and what to do next), **Content** (everything you've made) and **Watching**
+(competitors and news). **Create** starts a post, a reel, a guide or an ad.
+
+**Your plan.** Under **Change plan**, say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts and ads
 you want to make a week. Ideas come each week to fit it, and stop when there are enough waiting. **Get ideas** looks for more now.
 
-**Suggestions.** Start the guide, post or ad from a suggestion, or choose **Work on it with AI**. **Add your own** for ideas you have yourself.
-The AI Assistant saves what it recommends here too.
+**To do.** What you've started and not finished comes first, then ideas. Choose an idea to see why it was suggested, **Work on it with AI**, or dismiss it.
+**Add your own** for ideas you have yourself. The AI Assistant saves what it recommends here too. Once an idea becomes a guide, post or ad, it's listed as that.
 
 **Ads and posts.** Make ads and posts for Facebook, Instagram and LinkedIn: write the words, have a picture drawn or use your own, and
 **download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself.
 
-**Reels.** Choose **New reel**, a spoken lesson from a course families can sign up for, and one of three made-up children. In about six minutes you have a short video of the child
+**Reels.** Choose **Create**, then **Reel**, a spoken lesson from a course families can sign up for, and one of three made-up children. In about six minutes you have a short video of the child
 working something out with your tutor, with a cover and a caption. **Watch it all with the sound on**, ask for **Another take** if you like, then **download** the three
 together and post them yourself. The child isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI
 account and some of the day's made audio, and you can make up to 10 a day. **Allow share links** must be on. Reels are for organizations that teach children.
 
-**Your blog.** Under **Blog**, a marketer writes guides that answer what families search for, or asks the AI Assistant for a
+**Your blog.** A marketer writes guides that answer what families search for, or asks the AI Assistant for a
 draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at
 beau.bot/your-address/blog, linked from the bottom of your homepage. Later changes stay in the draft until someone publishes
 again. **What went out** keeps every version, and **Take down** removes a guide from the public at once.
