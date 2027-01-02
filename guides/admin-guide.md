@@ -146,7 +146,7 @@ Your logo, website and privacy policy (General tab) appear on the page too.
 
 ### Policies Tab
 
-Write your **Terms of Service**, **Privacy Policy**, **Refund Policy** and **AI Privacy Policy** here, in Markdown (`# Heading`, `**bold**`, `- list item`). Use **Preview** to check how one looks. Each one you write gets its own public page (beau.bot/your-slug/policies/…), linked from the bottom of your homepage; leave one empty to leave it out. **View page** opens a saved policy.
+Write your **Terms of Service**, **Privacy Policy**, **Refund Policy** and **AI Privacy Policy** here, with headings, lists, links and tables from the toolbar. The **Markdown** tab shows the same words as Markdown, for pasting one in, and **Preview** shows how it will look. Each one you write gets its own public page (beau.bot/your-slug/policies/…), linked from the bottom of your homepage; leave one empty to leave it out. **View page** opens a saved policy.
 
 The homepage, the consent form and the students' Help links all link to the policies you write here: the AI Privacy Policy first, otherwise the Privacy Policy.
 
