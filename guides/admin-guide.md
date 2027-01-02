@@ -897,28 +897,33 @@ first paid subscription started. A free month doesn't count towards the two, and
 qualify. The **Subscribed** figure lower down is different: it is only accounts created in the dates you chose. If you pay
 someone for subscribers, leave their own household out as above.
 
-### Marketing insights
+### Marketing
 
-Anyone with the **Marketer** role also has **Marketing insights** in the menu. Each morning after 6am Beau compares the last 7 days of visitors with the
+Anyone with the **Marketer** role also has **Marketing** in the menu. Each morning after 6am Beau compares the last 7 days of visitors with the
 7 before, reads the competitors' pages your marketer has chosen to watch, looks for news worth tying in with, and suggests what to do next. Nothing is
 published or sent for you.
 
 The page has three tabs: **This week** (your goal, this morning's numbers and what to do next), **Content** (everything you've made) and **Watching**
 (competitors and news). **Create** starts a post, a reel, a guide or an ad.
 
-**Your plan.** Under **Change plan**, say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts and ads
+**Your plan.** Under **Change plan**, say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts, reels and ads
 you want to make a week. Ideas come each week to fit it, and stop when there are enough waiting. **Get ideas** looks for more now.
 
 **To do.** What you've started and not finished comes first, then ideas. Choose an idea to see why it was suggested, **Work on it with AI**, or dismiss it.
 **Add your own** for ideas you have yourself. The AI Assistant saves what it recommends here too. Once an idea becomes a guide, post or ad, it's listed as that.
 
 **Ads and posts.** Make ads and posts for Facebook, Instagram and LinkedIn: write the words, have a picture drawn or use your own, and
-**download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself.
+**download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself. Beau draws the picture for you soon
+after its idea is written, usually within 15 minutes, on your OpenAI account. If you don't like it, change the idea and draw a new one, or use your own.
 
-**Reels.** Choose **Create**, then **Reel**, a spoken lesson from a course families can sign up for, and one of three made-up children. In about six minutes you have a short video of the child
-working something out with your tutor, with a cover and a caption. **Watch it all with the sound on**, ask for **Another take** if you like, then **download** the three
-together and post them yourself. The child isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI
-account and some of the day's made audio, and you can make up to 10 a day. **Allow share links** must be on. Reels are for organizations that teach children.
+**Reels.** Choose **Create**, then **Reel**, a spoken lesson from a course people can sign up for, and a **demo student**. In about six minutes you have a
+short video of them trying the lesson with your tutor, with a cover and a caption. Watch it all with the sound on, then download the three together and post
+them yourself. The student isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI account and some of
+the day's made audio, and you can make up to 10 a day.
+
+**Demo students.** The made-up people in your reels: children, adults or both, to match who you teach. Under **Content**, choose **Demo students** to add one,
+change one or remove one: a first name, an age, a year group or level, what they're like, and a voice. Never describe a real person. They have no account and aren't
+counted in your reports.
 
 **Your blog.** A marketer writes guides that answer what families search for, or asks the AI Assistant for a
 draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at

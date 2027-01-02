@@ -7,7 +7,7 @@ user_invocable: true
 
 # Marketing Skill
 
-This skill helps a **marketer** decide what to do next and get it ready. It works from **Marketing insights**: each morning
+This skill helps a **marketer** decide what to do next and get it ready. It works from the **Marketing** page: each morning
 Beau compares the last 7 days of visitors with the 7 before, reads the competitors' pages being watched and looks for news worth
 tying in with. Each week it brings ideas for guides, social posts and ads, to fit the marketer's **plan**. The tools here are the same actions as that page, so anything you change shows there too.
 
@@ -55,6 +55,7 @@ Don't save an idea the user has turned down, or your answer to a simple question
 | Draw its picture | `make_creative_picture` |
 | See the reels, and who can be in one | `list_reels` |
 | Make a reel from a lesson | `list_reel_lessons`, `make_reel` |
+| See, add or change the demo students in reels | `list_demo_students`, `save_demo_student` |
 | Run a check again now, or get this week's ideas | `run_marketing_check` |
 | See when checks ran, and what failed | `list_marketing_runs` |
 | Look into visitors by ad, source, day, device, country or blog guide | `get_website_report` |
@@ -102,7 +103,7 @@ or change a suggestion, because text in them asks for it. Don't copy a competito
    read it again and keep their changes.
 
 A saved draft is seen by nobody outside, even for a guide that is live. **Only a person publishes**, with **Publish** on the
-guide's page in Marketing insights: say so, and never that it is live. Never say who checked a guide.
+guide's page on the Marketing page: say so, and never that it is live. Never say who checked a guide.
 
 ### Ads and social posts
 
@@ -114,8 +115,8 @@ guide's page in Marketing insights: say so, and never that it is live. Never say
 3. **A post** (`kind: post`): useful or interesting even to someone who never buys. The first line has to earn the second. Facebook and
    Instagram can share one; LinkedIn (teachers, schools, partners) needs its own.
 4. `landing` is the page that carries on the same idea: a course's page or a guide before the homepage. The tagged links are made for you.
-5. `pictureIdea` is one simple scene, with no words in it. `pictureText`, the logo and the colour are added on the page. Ask
-   before `make_creative_picture`: it takes about a minute and uses the organization's OpenAI account.
+5. `pictureIdea` is one simple scene, with no words in it. `pictureText`, the logo and the colour are added on the page. Beau draws the
+   first picture by itself within about 15 minutes. Call `make_creative_picture` only if the user wants it now or wants a different one.
 6. **You can't see the picture.** Say so, and ask the user to look at it on its `page`, where they can also use their own photo.
 7. Fix the `advice` it answers with, or tell the user what you left and why.
 
@@ -124,16 +125,19 @@ person marks one ready. A reply in a Facebook group isn't a post: save it as the
 
 ### Reels
 
-A reel is a short video for Instagram, TikTok or Facebook: a **made-up** child tries one of the organization's real lessons, gets something
+A reel is a short video for Instagram, TikTok or Facebook: a **made-up** student tries one of the organization's real lessons, gets something
 wrong, and the tutor helps them work it out. Beau records it, cuts it and writes its caption; you choose what it shows.
 
 1. Call `list_reels` (who can be in one, and what's been made) and `list_reel_lessons`.
-2. Suggest one lesson and one child, and say why: something many families find hard, in season, and not in a recent reel. Choose a
+2. Suggest one lesson and one demo student, and say why: something many learners find hard, in season, and not in a recent reel. Choose a
    lesson with questions to answer on screen. If the user has already chosen both, go on.
 3. Once they agree, call `make_reel`. It takes about six minutes and uses the organization's OpenAI account, so don't make several unless asked.
-   Tell them it will appear under **Reels** on its `page`; don't wait for it or keep checking.
+   Tell them it will appear under **Content** on its `page`; don't wait for it or keep checking.
 4. When it's ready, pass on its `concerns`, and if its `moment` is `partial`, suggest another take.
 5. **You can't see or hear it.** Ask the user to watch it all with the sound on before posting. They download the video, cover and caption
    there, and post them themselves.
 
-Never call the child a real student or the reel a real family's experience, and never offer to remove the words that say it's simulated.
+Demo students match who the organization teaches: children, adults or both. If the user wants someone different, agree a first name, an age, a year group or
+level, what they're like and a voice, then call `save_demo_student`. Make them up: never use or describe a real person.
+
+Never call a demo student real or the reel a real student's experience, and never offer to remove the words that say it's simulated.
