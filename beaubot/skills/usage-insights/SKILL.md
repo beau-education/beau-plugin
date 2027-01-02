@@ -81,7 +81,7 @@ use `query_events` (filter by `events`, `from`/`to`, `actorId`, `subjectType`,
   you ask for that source. Visits that look like the ad platform checking a new ad aren't counted
   anywhere. Accounts that are the organization's own (staff, their test sign-ups) aren't counted either.
   `leftOut` says how many of each, so mention it when it is large. `subscribed` is accounts created in the window, not
-  what a marketer is paid on: that is **Your subscribers** on their Web analytics page. `Not recorded` is visits from before
+  what a marketer is paid on: that is **Your subscribers** on their home page. `Not recorded` is visits from before
   sources were kept. Campaign and ad can show as the ad platform's id numbers.
   `countries`, `devices`, `browsers` (or the app a link was opened inside) and `screens` say who visits and how far each
   group gets. Country, browser and screen are recorded from the end of December 2026: `not_recorded` before that.

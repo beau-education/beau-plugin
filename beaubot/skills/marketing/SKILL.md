@@ -9,7 +9,7 @@ user_invocable: true
 
 This skill helps a **marketer** decide what to do next and get it ready. It works from the **Marketing** page: each morning
 Beau compares the last 7 days of visitors with the 7 before, reads the competitors' pages being watched and looks for news worth
-tying in with. Each week it brings ideas for guides, social posts and ads, to fit the marketer's **plan**. The tools here are the same actions as that page, so anything you change shows there too.
+tying in with. Each week it brings ideas for guides, posts and ads, to fit the marketer's **plan**. The tools here are the same actions as that page, so anything you change shows there too.
 
 They need the **Marketer** role. If a tool answers 403, say so and stop.
 

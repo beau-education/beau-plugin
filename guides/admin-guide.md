@@ -418,7 +418,7 @@ When editing an existing user, admins can manage their roles using the **Roles**
 |------|--------|
 | **Student** | View enrolled courses, complete resources, track own progress |
 | **Teacher** | Create resources and courses, manage enrollments, invite students, monitor student progress |
-| **Marketer** | Web analytics only: visitors, sign-ups and subscriptions, as totals. No names, students, lessons, payments or settings |
+| **Marketer** | Posts, reels, guides and ads, and visitors, sign-ups and subscriptions as totals. No names, students, lessons, payments or settings |
 | **Admin** | All teacher capabilities plus user management, bot management, and tag management |
 
 **How role changes work:**
@@ -861,79 +861,26 @@ to look, not a judgement, and are not a safeguarding procedure — if you believ
 risk, follow your organisation's safeguarding policy. See **Safeguarding** in the Teacher Guide
 for what the grader looks for and its limits.
 
-## Web analytics
+## Marketing
 
-**Web analytics** is the home page of anyone with the **Marketer** role. To see it yourself, add Marketer to your own roles
-under **Users**, then switch to **Marketer** at the top of your home page. It shows who visits your homepage and course pages: how many people came,
-where they came from, how much they read, and how many went on to sign up and subscribe. Choose the
-dates, and use **Came from** to look at one source, such as Instagram.
+Anyone with the **Marketer** role runs your marketing: posts, reels, guides and ads, and who visits your public pages. To do it
+yourself, add Marketer to your own roles under **Users**, then switch to **Marketer** at the top of your home page. The
+**Marketer Guide** (under **Help**) explains all of it. What only an admin can do:
 
-- **Who visits** groups them by country, device, browser or app, and screen size, with how far each group gets. Country,
-  browser and screen size are recorded from the end of December 2026.
-- **A visitor is one browser**, counted under the ad or link that first brought them. Nobody is named.
-- **Audience Network (Meta)** is Meta's ads inside other apps and games. Many of its visits are
-  accidental taps, so they aren't in the figures, and the top of the page says how many there were. To see them, choose it under **Came from**.
-- **Meta's checks of a new ad** can look like visitors: many arrive within seconds of the ad starting.
-  Beau leaves out the ones it can spot, and says how many at the top of the page.
-- **Not recorded** is visits from before Beau kept where people came from.
-- **Demos** shows how far people get in each lesson you share by link: how many opened it, started,
-  got as far as each question (or page), and finished. Each time one is opened counts once, your own
-  team's included.
-- **Blog guides** shows how many people read each guide on the blog, where they came from, how much they read, and how many
-  went on to the site or reached sign-up. Someone who only reads a guide isn't in the visitor figures.
-- **Campaigns** has one row for each campaign, whichever apps showed it, with every step from visitors to
-  subscribed. Open it to compare its ads. To see names rather than numbers, put your ad platform's name
-  tags in your ads' links (Meta's are `{{campaign.name}}` and `{{ad.name}}`).
-- **Test accounts are left out**: your staff, and accounts you make to test with a `+` address on your own
-  email or your own domain (such as `you+test@yourschool.org`). To leave out any other, open the family under **Families**,
+- **Turn on your public homepage** (**Settings ▸ Homepage**). Visitors are counted there, and your blog is linked from it.
+- **Add your OpenAI key** (**Settings ▸ AI**). The morning checks, ideas, pictures and reels use it. Checks and ideas run only while someone has the Marketer role.
+- **Set up ads** in **Settings ▸ Marketing**.
+- **Leave out test accounts.** Your staff are left out of the figures already, and so are accounts made with a `+` address on a staff
+  member's email or on your own domain (such as `you+test@yourschool.org`). To leave out any other, open the family under **Families**,
   choose **Edit** and turn on **Leave out of Web analytics**.
-- What your ads cost is in the ad platform. Set up ads in **Settings ▸ Marketing**.
 
 **Paying a marketer for subscribers** (organizations that sell subscriptions through Beau): in
 **Settings ▸ Marketing ▸ Pay for subscribers**, set the amount for each family and the first and last day it applies to.
-Your marketer then sees **Your subscribers** at the top of Web analytics: families who started, are pending, qualified or stopped,
+Your marketer then sees **Your subscribers** on their home page: families who started, are pending, qualified or stopped,
 and what that has earned, month by month. A family counts once, when it is still subscribed two months after its
 first paid subscription started. A free month doesn't count towards the two, and a full refund before then means it doesn't
-qualify. The **Subscribed** figure lower down is different: it is only accounts created in the dates you chose. If you pay
+qualify. The **Subscribed** figure in Web analytics is different: it is only accounts created in the dates you chose. If you pay
 someone for subscribers, leave their own household out as above.
-
-### Marketing
-
-Anyone with the **Marketer** role also has **Marketing** in the menu. Each morning after 6am Beau compares the last 7 days of visitors with the
-7 before, reads the competitors' pages your marketer has chosen to watch, looks for news worth tying in with, and suggests what to do next. Nothing is
-published or sent for you.
-
-The page has three tabs: **This week** (your goal, this morning's numbers and what to do next), **Content** (everything you've made) and **Watching**
-(competitors and news). **Create** starts a post, a reel, a guide or an ad.
-
-**Your plan.** Under **Change plan**, say what you're aiming for, who you're talking to, how it should sound, and how many blog guides, social posts, reels and ads
-you want to make a week. Ideas come each week to fit it, and stop when there are enough waiting. **Get ideas** looks for more now.
-
-**To do.** What you've started and not finished comes first, then ideas. Choose an idea to see why it was suggested, **Work on it with AI**, or dismiss it.
-**Add your own** for ideas you have yourself. The AI Assistant saves what it recommends here too. Once an idea becomes a guide, post or ad, it's listed as that.
-
-**Ads and posts.** Make ads and posts for Facebook, Instagram and LinkedIn: write the words, have a picture drawn or use your own, and
-**download** it in four shapes with your logo and colour. Copy its link too, so **Web analytics** can count who came from it. You put it out yourself. Beau draws the picture for you soon
-after its idea is written, usually within 15 minutes, on your OpenAI account. If you don't like it, change the idea and draw a new one, or use your own.
-
-**Reels.** Choose **Create**, then **Reel**, a spoken lesson from a course people can sign up for, and a **demo student**. In about six minutes you have a
-short video of them trying the lesson with your tutor, with a cover and a caption. Watch it all with the sound on, then download the three together and post
-them yourself. The student isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI account and some of
-the day's made audio, and you can make up to 10 a day.
-
-**Demo students.** The made-up people in your reels: children, adults or both, to match who you teach. Under **Content**, choose **Reels**, then **Demo students** to add one,
-change one or remove one: a first name, an age, a year group or level, what they're like, and a voice. Never describe a real person. They have no account and aren't
-counted in your reports.
-
-**Your blog.** A marketer writes guides that answer what families search for, or asks the AI Assistant for a
-draft. A guide goes out only when a person presses **Publish**, now or at a time they choose. Your blog then appears at
-beau.bot/your-address/blog, linked from the bottom of your homepage. Later changes stay in the draft until someone publishes
-again. **What went out** keeps every version, and **Take down** removes a guide from the public at once.
-
-- The checks and ideas run only while someone has the Marketer role, and use your own OpenAI key (**Settings ▸ AI**). Set a number in your plan to **None** to stop those ideas.
-- Visitors are counted on your public homepage, so turn it on first (**Settings ▸ Homepage**).
-
-To ask questions about the figures or get a chart, use **Usage insights** in the **AI Assistant**, under Overview in the menu.
 
 ## Support
 
