@@ -921,7 +921,7 @@ short video of them trying the lesson with your tutor, with a cover and a captio
 them yourself. The student isn't real and the voice is computer-made, and the video and caption always say so. Each reel uses your OpenAI account and some of
 the day's made audio, and you can make up to 10 a day.
 
-**Demo students.** The made-up people in your reels: children, adults or both, to match who you teach. Under **Content**, choose **Demo students** to add one,
+**Demo students.** The made-up people in your reels: children, adults or both, to match who you teach. Under **Content**, choose **Reels**, then **Demo students** to add one,
 change one or remove one: a first name, an age, a year group or level, what they're like, and a voice. Never describe a real person. They have no account and aren't
 counted in your reports.
 

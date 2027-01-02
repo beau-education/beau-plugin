@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Authoring and student-evaluation plugins for the Beau voice tutoring platform",
-    "version": "1.100.0"
+    "version": "1.100.1"
   },
   "plugins": [
     {
