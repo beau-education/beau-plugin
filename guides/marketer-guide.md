@@ -151,6 +151,8 @@ Add the public pages of competitors you want to keep an eye on, up to 20. Their 
 
 - **How they compare** is a table with your own offer at the top, then the cheapest plan of each competitor: its price by the month, year or lesson, any free trial, who it's for and what it teaches. A dash means
   the page doesn't say. AI fills it in from the page, so open the competitor's page before you quote a price.
+- **AI tutor** marks the sites that have one, and **Live voice** those where the student talks with it out loud and it talks back. These closest rivals come first. The site's own words are shown
+  underneath. A dash means its prices and home pages don't say, which isn't proof that it has none.
 - **What changed** sums up changes a customer would notice, with the words before and after.
 
 Some sites don't allow automatic reading, and Beau says so. Social networks can't be watched. The morning's news is on **This week**.
