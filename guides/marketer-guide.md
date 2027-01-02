@@ -92,7 +92,7 @@ Choose **Create**, then **Reel**, then a spoken lesson from a course people can 
 tutor, and the best moment becomes a short video with a cover and a caption. It usually takes six to twelve minutes, and you can leave the page.
 
 Watch it all **with the sound on** before you use it. If it says **Worth another take**, the student didn't get to a clear "I've got it" moment, so make
-another. Then download the video, cover and caption together.
+another, or open it and choose **It's good to post** if you like it as it is. Then download the video, cover and caption together.
 
 The student isn't real and the voice is computer-made. The video and the caption always say so: leave that in when you post. You can make up to 10 a day.
 
