@@ -103,7 +103,9 @@ organisation teaches. Never describe a real person. They have no account and are
 
 A guide is an article on your blog, at beau.bot/your-address/blog. Good ones answer one question that people really search for.
 
-- Write it yourself, start from an idea, or ask the AI Assistant for a draft. Use the preview to see it as readers will.
+- Write it yourself, start from an idea, or ask the AI Assistant for a draft. **Write** works like a word processor: headings, lists, links and tables are on
+  the toolbar. **Preview** shows it as readers will see it. **Markdown** is the same words as plain text, if you prefer that.
+- Guides can't have pictures yet.
 - **Publish** it now, or choose a time. Nobody sees it before then.
 - Later changes stay in your draft until you publish again.
 - **What went out** keeps every version. **Read** shows one as it was, and can put its words back in your draft.
