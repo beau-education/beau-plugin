@@ -39,7 +39,7 @@ If you have other roles too, switch between them at the top.
 | **This week** | Your goal, this morning's numbers, and everything to do |
 | **Content** | Every post, reel, guide and ad, and what state each is in |
 | **Web analytics** | Who visited, where from, and how far they got |
-| **Watching** | Competitors' pages and news |
+| **Competitors** | What each competitor charges and offers, beside your own, and what changed |
 
 **Create**, at the top, starts any of the four kinds of content:
 
@@ -145,10 +145,15 @@ If your organisation pays you for subscribers, **Your subscribers** is on your h
 A family counts once, however many students or plans it pays for, and wherever it came from. A free month doesn't count towards the two. The **Subscribed** figures elsewhere are different:
 they only count accounts created in the dates shown.
 
-## Watching
+## Competitors
 
-Add the public pages of competitors you want to keep an eye on, such as their prices. Beau reads each one every morning and sums up what changed, with the words before and after. Some sites don't
-allow it, and Beau says so. Social networks can't be watched.
+Add the public pages of competitors you want to keep an eye on, up to 20. Their prices page is the most useful. Beau reads each one every morning.
+
+- **How they compare** is a table with your own offer at the top, then the cheapest plan of each competitor: its price by the month, year or lesson, any free trial, who it's for and what it teaches. A dash means
+  the page doesn't say. AI fills it in from the page, so open the competitor's page before you quote a price.
+- **What changed** sums up changes a customer would notice, with the words before and after.
+
+Some sites don't allow automatic reading, and Beau says so. Social networks can't be watched. The morning's news is on **This week**.
 
 ## Getting help
 

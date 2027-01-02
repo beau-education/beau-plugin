@@ -46,7 +46,7 @@ Don't save an idea the user has turned down, or your answer to a simple question
 | Add an idea worth keeping | `add_marketing_suggestion` |
 | Save a draft on a suggestion, or mark it done or dismissed | `update_marketing_suggestion` |
 | See what competitors changed, before and after | `list_competitor_changes` |
-| See, add or stop the pages being watched | `list_watched_pages`, `watch_competitor_page`, `stop_watching_page` |
+| Compare competitors' prices and offers with ours (`offer`, `yours`); add or stop the pages being watched | `list_watched_pages`, `watch_competitor_page`, `stop_watching_page` |
 | See the blog's guides, or read one | `list_blog_posts`, `get_blog_post`, `get_blog_version` |
 | Start or change a guide's draft | `save_blog_draft` |
 | See or change the marketing plan | `get_marketing_plan`, `save_marketing_plan` |
